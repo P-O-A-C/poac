@@ -225,7 +225,7 @@
       return;
     }
 
-    rows.forEach((branch) => {
+    rows.forEach((branch, index) => {
       const nameText = String(branch.name || "فرع GRAND DRY CLEAN").trim();
       const mapUrl = safeWebUrl(branch.map_url) || (
         branch.address
@@ -233,23 +233,29 @@
           : ""
       );
       const menuUrl = String(branch.menu_url || "").trim();
-      const card = document.createElement("article");
-      card.className = "branch-public-card";
-      const name = document.createElement("strong");
-      name.textContent = nameText;
-      card.append(name);
+      const item = document.createElement("article");
+      item.className = "branch-accordion-item";
+
+      const toggle = document.createElement("button");
+      toggle.className = "branch-public-card";
+      toggle.type = "button";
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.innerHTML = '<span class="branch-pin" aria-hidden="true">⌖</span><strong></strong><span class="branch-chevron" aria-hidden="true">⌄</span>';
+      toggle.querySelector("strong").textContent = nameText;
+
       const actions = document.createElement("div");
       actions.className = "branch-card-actions";
+      actions.hidden = true;
       if (menuUrl && !menuUrl.startsWith("/") && !menuUrl.includes("..") && menuUrl.endsWith(".html")) {
         const menu = document.createElement("a");
         menu.className = "branch-menu-link";
         menu.href = menuUrl;
-        menu.textContent = "المنيو";
+        menu.textContent = "منيو";
         actions.append(menu);
         const express = document.createElement("a");
         express.className = "branch-express-link";
         express.href = `${menuUrl}?express=1`;
-        express.textContent = "سريع +30%";
+        express.textContent = "منيو سريع";
         actions.append(express);
       }
       if (mapUrl) {
@@ -258,11 +264,27 @@
         map.href = mapUrl;
         map.target = "_blank";
         map.rel = "noopener noreferrer";
-        map.textContent = "الموقع";
+        map.textContent = "لوكيشن";
         actions.append(map);
       }
-      card.append(actions);
-      container.append(card);
+
+      toggle.addEventListener("click", () => {
+        const willOpen = toggle.getAttribute("aria-expanded") !== "true";
+        container.querySelectorAll(".branch-public-card[aria-expanded='true']").forEach((openToggle) => {
+          openToggle.setAttribute("aria-expanded", "false");
+          const panel = openToggle.parentElement.querySelector(".branch-card-actions");
+          if (panel) panel.hidden = true;
+          openToggle.parentElement.classList.remove("is-open");
+        });
+        if (willOpen) {
+          toggle.setAttribute("aria-expanded", "true");
+          actions.hidden = false;
+          item.classList.add("is-open");
+        }
+      });
+
+      item.append(toggle, actions);
+      container.append(item);
     });
   }
 
