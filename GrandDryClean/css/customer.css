@@ -689,7 +689,7 @@ button.payment-tile:active { transform: translateY(1px); }
   .homepage-payment .payment-tile { min-height: 64px; }
 }
 @media (max-width: 699px) {
-  .promo-slider { width: calc(100% - 28px); height: clamp(170px, 43vw, 245px); margin-top: 14px; border-radius: 20px; }
+  .promo-slider { width: calc(100% - 28px); height: clamp(260px, 65vw, 380px); margin-top: 14px; border-radius: 20px; }
   .homepage-branches, .homepage-payment { width: calc(100% - 28px); padding: 11px 10px 12px; border-radius: 19px; }
   .homepage-branches { margin-top: 16px; }
   .public-branches { gap: 8px; }
