@@ -601,7 +601,7 @@ button.payment-tile:active { transform: translateY(1px); }
   border-radius: 24px;
 }
 .promo-slider .slides, .promo-slider .promo-slide { position: absolute; inset: 0; width: 100%; height: 100%; }
-.promo-slider .promo-slide img { width: 100%; height: 100%; object-fit: contain !important; object-position: center !important; background: #e9ddce; }
+.promo-slider .promo-slide img { width: 100%; height: 100%; object-fit: cover !important; object-position: center !important; background: #e9ddce; }
 .slider-dots { bottom: 12px; }
 .homepage-branches {
   width: calc(100% - 40px);
@@ -689,7 +689,7 @@ button.payment-tile:active { transform: translateY(1px); }
   .homepage-payment .payment-tile { min-height: 64px; }
 }
 @media (max-width: 699px) {
-  .promo-slider { width: calc(100% - 28px); height: clamp(260px, 65vw, 380px); margin-top: 14px; border-radius: 20px; }
+  .promo-slider { width: calc(100% - 28px); height: clamp(170px, 43vw, 245px); margin-top: 14px; border-radius: 20px; }
   .homepage-branches, .homepage-payment { width: calc(100% - 28px); padding: 11px 10px 12px; border-radius: 19px; }
   .homepage-branches { margin-top: 16px; }
   .public-branches { gap: 8px; }
@@ -725,26 +725,37 @@ button.payment-tile:active { transform: translateY(1px); }
 }
 
 
-/* Compact branch pills: branch name and map icon share one line. */
-.homepage-branches { padding: 10px 14px 12px; }
-.homepage-branches > .home-panel-heading { margin-bottom: 9px; }
-.public-branches { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.branch-location-card { direction: rtl; display: flex; align-items: center; justify-content: center; gap: 7px; min-width: 0; min-height: 48px; padding: 6px 8px; border-radius: 28px; }
-.branch-location-name { flex: 0 1 auto; min-width: 0; padding: 2px 0; font-size: clamp(10px, 2.7vw, 15px); line-height: 1.25; white-space: nowrap; }
-.branch-location-link { flex: 0 0 22px; width: 22px; min-height: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; padding: 0; }
-.branch-location-link svg { width: 20px; height: 20px; }
-.branch-location-divider, .branch-location-unavailable { display: none !important; }
-@media (max-width: 699px) {
-  .homepage-branches { padding: 9px 8px 10px; }
-  .public-branches { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
-  .branch-location-card { min-height: 42px; padding: 5px 5px; gap: 4px; border-radius: 24px; }
-  .branch-location-name { font-size: clamp(9px, 2.7vw, 12px); letter-spacing: -.15px; }
-  .branch-location-link { flex-basis: 19px; width: 19px; height: 24px; min-height: 24px; }
-  .branch-location-link svg { width: 18px; height: 18px; }
+/* 2026-11-29: make branch map control clearly actionable */
+.branch-location-link { display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:34px; padding:6px 10px; border-radius:999px; color:#fff; background:#087348; text-decoration:none; font-weight:700; }
+.branch-location-link svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.branch-location-link span { display:inline; font-size:12px; }
+@media (max-width:520px) { .branch-location-link { min-height:30px; padding:5px 8px; gap:4px; } .branch-location-link span { font-size:10px; } }
+
+
+/* Small external WhatsApp contact link below the home order buttons */
+.home-whatsapp-contact {
+  display: flex;
+  justify-content: center;
+  margin: 7px 0 13px;
+  text-align: center;
 }
-@media (max-width: 360px) {
-  .branch-location-card { gap: 3px; padding-inline: 3px; }
-  .branch-location-name { font-size: 9px; }
-  .branch-location-link { flex-basis: 17px; width: 17px; }
-  .branch-location-link svg { width: 16px; height: 16px; }
+.home-whatsapp-contact a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #477b58;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  opacity: .9;
+}
+.home-whatsapp-contact a span {
+  font-size: 10px;
+}
+.home-whatsapp-contact a:focus-visible {
+  outline: 2px solid #477b58;
+  outline-offset: 3px;
+  border-radius: 3px;
 }
