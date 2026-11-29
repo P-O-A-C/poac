@@ -363,70 +363,13 @@
     }
   }
 
-  // The homepage menu actions first ask the customer to choose the branch,
-  // so each customer lands on the correct branch-specific price list.
-  const pickerOverlay = document.getElementById("branchPickerOverlay");
-  const pickerDialog = pickerOverlay?.querySelector(".branch-picker-dialog");
-  const pickerTitle = document.getElementById("branchPickerTitle");
-  const pickerDescription = document.getElementById("branchPickerDescription");
-  const pickerOptions = document.getElementById("branchPickerOptions");
-  const pickerClose = document.getElementById("branchPickerClose");
-  let pickerMode = "menu";
-  let pickerReturnFocus = null;
-
-  function closeBranchPicker() {
-    if (!pickerOverlay || pickerOverlay.hidden) return;
-    pickerOverlay.hidden = true;
-    document.body.classList.remove("branch-picker-open");
-    pickerOptions?.replaceChildren();
-    if (pickerReturnFocus && typeof pickerReturnFocus.focus === "function") pickerReturnFocus.focus();
-  }
-
-  function openBranchPicker(mode, trigger) {
-    if (!pickerOverlay || !pickerOptions) return;
-    pickerMode = mode;
-    pickerReturnFocus = trigger || document.activeElement;
-    pickerTitle.textContent = mode === "express" ? "اختر الفرع للخدمة السريعة" : "اختر الفرع لعرض المنيو";
-    pickerDescription.textContent = mode === "express"
-      ? "اختار الفرع لعرض منيو الخدمة السريعة وزيادة 30٪."
-      : "اختار الفرع لعرض المنتجات وأسعاره الخاصة.";
-    pickerOptions.replaceChildren();
-
-    const available = currentBranches.filter(branch => safeMenuPath(branch?.menu_url));
-    available.forEach(branch => {
-      const option = document.createElement("a");
-      option.className = "branch-picker-option";
-      const menuPath = safeMenuPath(branch.menu_url);
-      option.href = mode === "express"
-        ? `${menuPath}${menuPath.includes("?") ? "&" : "?"}express=1`
-        : menuPath;
-      const label = document.createElement("strong");
-      label.textContent = displayBranchName(branch);
-      const arrow = document.createElement("span");
-      arrow.setAttribute("aria-hidden", "true");
-      arrow.textContent = "←";
-      option.append(label, arrow);
-      pickerOptions.append(option);
-    });
-
-    if (!available.length) {
-      const message = document.createElement("p");
-      message.className = "branches-empty";
-      message.textContent = "لا توجد صفحات منيو متاحة حاليًا.";
-      pickerOptions.append(message);
-    }
-
-    pickerOverlay.hidden = false;
-    document.body.classList.add("branch-picker-open");
-    pickerClose?.focus();
-  }
-
-  document.getElementById("homeMenuButton")?.addEventListener("click", (event) => openBranchPicker("menu", event.currentTarget));
-  document.getElementById("homeExpressButton")?.addEventListener("click", (event) => openBranchPicker("express", event.currentTarget));
-  pickerClose?.addEventListener("click", closeBranchPicker);
-  pickerOverlay?.addEventListener("click", (event) => { if (event.target === pickerOverlay) closeBranchPicker(); });
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && pickerOverlay && !pickerOverlay.hidden) closeBranchPicker();
+  // Homepage actions are intentionally fixed to Tagamoa First branch.
+  // Express mode is enabled by the existing order-page query parameter.
+  document.getElementById("homeMenuButton")?.addEventListener("click", () => {
+    window.location.href = "menu-tagamoa.html";
+  });
+  document.getElementById("homeExpressButton")?.addEventListener("click", () => {
+    window.location.href = "menu-tagamoa.html?express=1";
   });
 
   bindCarouselControls();
