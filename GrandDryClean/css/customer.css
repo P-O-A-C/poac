@@ -999,3 +999,19 @@ button.payment-tile:active { transform: translateY(1px); }
   .brand-header .homepage-branches .branch-location-link { width: 50px !important; min-width: 50px !important; height: 50px !important; min-height: 50px !important; }
   .brand-header .homepage-branches .branch-location-link svg { width: 34px !important; height: 34px !important; stroke-width: 2.4 !important; }
 }
+
+/* 2026-11-30: show the complete promotional slide image on all screen sizes. */
+.promo-slider .promo-slide img,
+.promo-slider .slides img {
+  object-fit: contain !important;
+  object-position: center center !important;
+  background: #f7efe4 !important;
+}
+
+@media (max-width: 600px) {
+  .promo-slider .promo-slide img,
+  .promo-slider .slides img {
+    object-fit: contain !important;
+    object-position: center center !important;
+  }
+}
