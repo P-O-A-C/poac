@@ -804,3 +804,19 @@ button.payment-tile:active { transform: translateY(1px); }
   .branch-location-name { padding: 2px 5px; font-size: clamp(12px, 3.2vw, 16px); }
   .branch-location-divider { height: 27px; }
 }
+
+
+/* Final homepage branch presentation: remove the branches label/ornament. */
+.homepage-branches > .home-panel-heading,
+.homepage-branches .home-panel-heading { display:none !important; }
+/* Keep each location control compact while preserving a full clickable map link. */
+.branch-location-card { min-height:44px; padding:3px 7px; }
+.branch-location-divider { height:27px; }
+.branch-location-link { width:54px; min-height:27px; gap:2px; padding:2px 3px; text-decoration:none; cursor:pointer; }
+.branch-location-link svg { width:13px; height:13px; flex:0 0 13px; }
+.branch-location-link span { font-size:8px; white-space:nowrap; }
+@media (max-width:520px) {
+  .branch-location-card { grid-template-columns:minmax(0,1fr) 1px 54px; min-height:42px; padding:3px 6px; }
+  .branch-location-link { width:50px; min-height:25px; }
+  .branch-location-link span { font-size:7px; }
+}
