@@ -212,6 +212,18 @@
     }
   }
 
+  let currentBranches = FALLBACK_BRANCHES.slice();
+
+  function displayBranchName(branch) {
+    const raw = String(branch?.name || "فرع GRAND DRY CLEAN").trim();
+    return (raw.split(/\s[-–]\s/, 1)[0].trim() || raw).replace("المعادى", "المعادي").replace("الاول", "الأول");
+  }
+
+  function safeMenuPath(value) {
+    const path = String(value || "").trim();
+    return path && !path.startsWith("/") && !path.includes("..") && /^[a-z0-9-]+\.html$/i.test(path) ? path : "";
+  }
+
   function renderPublicBranches(rows) {
     const container = document.getElementById("publicBranches");
     if (!container) return;
@@ -225,65 +237,39 @@
       return;
     }
 
-    rows.forEach((branch, index) => {
-      const nameText = String(branch.name || "فرع GRAND DRY CLEAN").trim();
+    rows.forEach((branch) => {
       const mapUrl = safeWebUrl(branch.map_url) || (
         branch.address
           ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(String(branch.address))}`
           : ""
       );
-      const menuUrl = String(branch.menu_url || "").trim();
       const item = document.createElement("article");
-      item.className = "branch-accordion-item";
+      item.className = "branch-location-card";
 
-      const toggle = document.createElement("button");
-      toggle.className = "branch-public-card";
-      toggle.type = "button";
-      toggle.setAttribute("aria-expanded", "false");
-      toggle.innerHTML = '<span class="branch-pin" aria-hidden="true">⌖</span><strong></strong><span class="branch-chevron" aria-hidden="true">⌄</span>';
-      toggle.querySelector("strong").textContent = nameText;
+      const name = document.createElement("strong");
+      name.className = "branch-location-name";
+      name.textContent = displayBranchName(branch);
+      item.append(name);
 
-      const actions = document.createElement("div");
-      actions.className = "branch-card-actions";
-      actions.hidden = true;
-      if (menuUrl && !menuUrl.startsWith("/") && !menuUrl.includes("..") && menuUrl.endsWith(".html")) {
-        const menu = document.createElement("a");
-        menu.className = "branch-menu-link";
-        menu.href = menuUrl;
-        menu.textContent = "منيو";
-        actions.append(menu);
-        const express = document.createElement("a");
-        express.className = "branch-express-link";
-        express.href = `${menuUrl}?express=1`;
-        express.textContent = "منيو سريع";
-        actions.append(express);
-      }
+      const divider = document.createElement("span");
+      divider.className = "branch-location-divider";
+      divider.setAttribute("aria-hidden", "true");
+      item.append(divider);
+
       if (mapUrl) {
         const map = document.createElement("a");
-        map.className = "branch-map-link";
+        map.className = "branch-location-link";
         map.href = mapUrl;
         map.target = "_blank";
         map.rel = "noopener noreferrer";
-        map.textContent = "لوكيشن";
-        actions.append(map);
+        map.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>لوكيشن</span>';
+        item.append(map);
+      } else {
+        const unavailable = document.createElement("span");
+        unavailable.className = "branch-location-unavailable";
+        unavailable.textContent = "الموقع قريبًا";
+        item.append(unavailable);
       }
-
-      toggle.addEventListener("click", () => {
-        const willOpen = toggle.getAttribute("aria-expanded") !== "true";
-        container.querySelectorAll(".branch-public-card[aria-expanded='true']").forEach((openToggle) => {
-          openToggle.setAttribute("aria-expanded", "false");
-          const panel = openToggle.parentElement.querySelector(".branch-card-actions");
-          if (panel) panel.hidden = true;
-          openToggle.parentElement.classList.remove("is-open");
-        });
-        if (willOpen) {
-          toggle.setAttribute("aria-expanded", "true");
-          actions.hidden = false;
-          item.classList.add("is-open");
-        }
-      });
-
-      item.append(toggle, actions);
       container.append(item);
     });
   }
@@ -296,10 +282,12 @@
       const activeRows = (Array.isArray(rows) ? rows : [])
         .filter(row => row && row.is_active !== false)
         .sort((a, b) => Number(a.sort_order || 0) - Number(b.sort_order || 0));
-      renderPublicBranches(activeRows.length ? activeRows : FALLBACK_BRANCHES);
+      currentBranches = activeRows.length ? activeRows : FALLBACK_BRANCHES.slice();
+      renderPublicBranches(currentBranches);
     } catch (error) {
       console.warn("GRAND DRY CLEAN local branches unavailable; using bundled branch details:", error);
-      renderPublicBranches(FALLBACK_BRANCHES);
+      currentBranches = FALLBACK_BRANCHES.slice();
+      renderPublicBranches(currentBranches);
     }
   }
 
@@ -377,18 +365,77 @@
           const number = walletLink.querySelector(".payment-copy small");
           if (number) number.textContent = phone;
         }
-        const whatsappLink = document.querySelector('.below-fold-contact a[href*="wa.me/"]');
-        if (whatsappLink) {
-          const whatsappPhone = phone.startsWith("20") ? phone : (phone.startsWith("0") ? `2${phone}` : phone);
-          whatsappLink.href = `https://wa.me/${whatsappPhone}`;
-        }
       }
-      const mapsLink = document.querySelector('.below-fold-contact a[href*="maps.app.goo.gl"]');
-      if (mapsLink && settings?.location_url) mapsLink.href = settings.location_url;
     } catch (error) {
       console.warn("GRAND DRY CLEAN local settings unavailable; keeping page defaults:", error);
     }
   }
+
+  // The homepage menu actions first ask the customer to choose the branch,
+  // so each customer lands on the correct branch-specific price list.
+  const pickerOverlay = document.getElementById("branchPickerOverlay");
+  const pickerDialog = pickerOverlay?.querySelector(".branch-picker-dialog");
+  const pickerTitle = document.getElementById("branchPickerTitle");
+  const pickerDescription = document.getElementById("branchPickerDescription");
+  const pickerOptions = document.getElementById("branchPickerOptions");
+  const pickerClose = document.getElementById("branchPickerClose");
+  let pickerMode = "menu";
+  let pickerReturnFocus = null;
+
+  function closeBranchPicker() {
+    if (!pickerOverlay || pickerOverlay.hidden) return;
+    pickerOverlay.hidden = true;
+    document.body.classList.remove("branch-picker-open");
+    pickerOptions?.replaceChildren();
+    if (pickerReturnFocus && typeof pickerReturnFocus.focus === "function") pickerReturnFocus.focus();
+  }
+
+  function openBranchPicker(mode, trigger) {
+    if (!pickerOverlay || !pickerOptions) return;
+    pickerMode = mode;
+    pickerReturnFocus = trigger || document.activeElement;
+    pickerTitle.textContent = mode === "express" ? "اختر الفرع للخدمة السريعة" : "اختر الفرع لعرض المنيو";
+    pickerDescription.textContent = mode === "express"
+      ? "اختار الفرع لعرض منيو الخدمة السريعة وزيادة 30٪."
+      : "اختار الفرع لعرض المنتجات وأسعاره الخاصة.";
+    pickerOptions.replaceChildren();
+
+    const available = currentBranches.filter(branch => safeMenuPath(branch?.menu_url));
+    available.forEach(branch => {
+      const option = document.createElement("a");
+      option.className = "branch-picker-option";
+      const menuPath = safeMenuPath(branch.menu_url);
+      option.href = mode === "express"
+        ? `${menuPath}${menuPath.includes("?") ? "&" : "?"}express=1`
+        : menuPath;
+      const label = document.createElement("strong");
+      label.textContent = displayBranchName(branch);
+      const arrow = document.createElement("span");
+      arrow.setAttribute("aria-hidden", "true");
+      arrow.textContent = "←";
+      option.append(label, arrow);
+      pickerOptions.append(option);
+    });
+
+    if (!available.length) {
+      const message = document.createElement("p");
+      message.className = "branches-empty";
+      message.textContent = "لا توجد صفحات منيو متاحة حاليًا.";
+      pickerOptions.append(message);
+    }
+
+    pickerOverlay.hidden = false;
+    document.body.classList.add("branch-picker-open");
+    pickerClose?.focus();
+  }
+
+  document.getElementById("homeMenuButton")?.addEventListener("click", (event) => openBranchPicker("menu", event.currentTarget));
+  document.getElementById("homeExpressButton")?.addEventListener("click", (event) => openBranchPicker("express", event.currentTarget));
+  pickerClose?.addEventListener("click", closeBranchPicker);
+  pickerOverlay?.addEventListener("click", (event) => { if (event.target === pickerOverlay) closeBranchPicker(); });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && pickerOverlay && !pickerOverlay.hidden) closeBranchPicker();
+  });
 
   bindCarouselControls();
 

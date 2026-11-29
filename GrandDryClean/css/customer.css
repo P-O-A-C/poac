@@ -588,3 +588,138 @@ button.payment-tile:active { transform: translateY(1px); }
   .branch-public-card strong { font-size: 9px; }
   .branch-card-actions a { font-size: 8px; }
 }
+
+
+/* GRAND DRY CLEAN homepage - full-width slider, location-only branches and bottom actions. */
+.promo-slider {
+  width: calc(100% - 40px);
+  max-width: 1120px;
+  height: clamp(176px, 37vw, 292px);
+  min-height: 0;
+  aspect-ratio: auto;
+  margin: 18px auto 0;
+  border-radius: 24px;
+}
+.promo-slider .slides, .promo-slider .promo-slide { position: absolute; inset: 0; width: 100%; height: 100%; }
+.promo-slider .promo-slide img { width: 100%; height: 100%; object-fit: cover !important; object-position: center !important; background: #e9ddce; }
+.slider-dots { bottom: 12px; }
+.homepage-branches {
+  width: calc(100% - 40px);
+  max-width: 1120px;
+  margin: 22px auto 0;
+  padding: 14px 16px 16px;
+  border-radius: 22px;
+}
+.homepage-branches > .home-panel-heading { justify-content: center; margin-bottom: 13px; }
+.homepage-branches > .home-panel-heading h2 { font-size: clamp(20px, 4vw, 26px); }
+.homepage-branches .heading-mark { order: 2; }
+.public-branches { display: flex; flex-direction: column; gap: 10px; }
+.branch-location-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1px 116px;
+  align-items: center;
+  min-height: 70px;
+  padding: 7px 12px;
+  border: 1.5px solid rgba(217,168,63,.92);
+  border-radius: 40px;
+  background: linear-gradient(110deg, #fffdf9 0%, #f8efe2 100%);
+  box-shadow: 0 4px 11px rgba(61,38,18,.08);
+  direction: ltr;
+}
+.branch-location-name { min-width: 0; padding: 4px 12px; color: var(--green); font-size: clamp(15px, 3.5vw, 23px); font-weight: 900; text-align: center; direction: rtl; line-height: 1.4; }
+.branch-location-divider { width: 1px; height: 48px; background: rgba(199,151,75,.72); }
+.branch-location-link {
+  min-height: 52px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 900;
+  direction: rtl;
+}
+.branch-location-link svg { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.branch-location-link:hover { color: #b27e1b; }
+.branch-location-unavailable { color: var(--muted); font-size: 11px; font-weight: 800; text-align: center; }
+.homepage-payment {
+  width: calc(100% - 40px);
+  max-width: 1120px;
+  margin: 16px auto 0;
+  padding: 13px 16px 15px;
+  border-radius: 22px;
+}
+.homepage-payment .payment-heading { justify-content: center; margin-bottom: 10px; }
+.homepage-payment .payment-heading h2 { font-size: clamp(18px, 3.7vw, 25px); }
+.homepage-payment .payment-stack { flex-direction: row; align-items: stretch; justify-content: center; gap: 12px; }
+.homepage-payment .payment-tile { width: auto; min-width: 0; flex: 1 1 0; max-width: 260px; min-height: 58px; padding: 8px 12px; border-radius: 16px; }
+.homepage-payment .payment-tile strong { font-size: clamp(11px, 2.5vw, 17px); }
+.homepage-payment .payment-symbol { width: 34px; height: 34px; flex-basis: 34px; border-radius: 50%; font-size: 13px; }
+.benefits-strip { max-width: 1060px; }
+.home-menu-actions { width: calc(100% - 40px); max-width: 900px; margin: 24px auto 30px; gap: 16px; }
+.home-menu-actions .main-order-button, .home-menu-actions .express-order-button { min-height: 90px; border-radius: 21px; }
+.home-menu-actions .main-order-button { color: var(--gold-light); background: linear-gradient(110deg, #07543a, #003a27); }
+.home-menu-actions .main-order-button .services-arrow { width: 42px; height: 42px; flex-basis: 42px; font-size: 28px; }
+.home-menu-actions .express-order-button { border-width: 2px; }
+.branch-picker-open { overflow: hidden; }
+.branch-picker-overlay[hidden] { display: none !important; }
+.branch-picker-overlay {
+  position: fixed; inset: 0; z-index: 100000;
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px; background: rgba(24,18,12,.58); backdrop-filter: blur(4px);
+}
+.branch-picker-dialog {
+  width: min(100%, 430px); max-height: min(80vh, 620px); overflow: auto;
+  padding: 19px; border: 1.5px solid var(--gold); border-radius: 23px;
+  background: linear-gradient(145deg, #fffdf8, #f3e7d7);
+  box-shadow: 0 18px 55px rgba(0,0,0,.25); direction: rtl;
+}
+.branch-picker-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.branch-picker-header h2 { margin: 0; color: var(--green); font-size: 21px; font-weight: 900; }
+.branch-picker-close { width: 36px; height: 36px; border: 1px solid rgba(217,168,63,.65); border-radius: 50%; color: var(--green); background: #fff; font-size: 25px; line-height: 1; cursor: pointer; }
+#branchPickerDescription { margin: 7px 0 14px; color: var(--muted); font-size: 12px; font-weight: 700; line-height: 1.8; }
+.branch-picker-options { display: grid; gap: 8px; }
+.branch-picker-option { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 54px; padding: 10px 14px; border: 1px solid rgba(217,168,63,.8); border-radius: 13px; color: var(--green); background: #fffdfa; font-size: 15px; text-decoration: none; }
+.branch-picker-option span { font-size: 21px; color: #bd8b2e; }
+.branch-picker-option:hover, .branch-picker-option:focus-visible { border-color: var(--green); background: #f3f8f3; }
+@media (min-width: 700px) {
+  .promo-slider { height: 300px; }
+  .branch-location-card { min-height: 78px; }
+  .homepage-payment .payment-tile { min-height: 64px; }
+}
+@media (max-width: 699px) {
+  .promo-slider { width: calc(100% - 28px); height: clamp(170px, 43vw, 245px); margin-top: 14px; border-radius: 20px; }
+  .homepage-branches, .homepage-payment { width: calc(100% - 28px); padding: 11px 10px 12px; border-radius: 19px; }
+  .homepage-branches { margin-top: 16px; }
+  .public-branches { gap: 8px; }
+  .branch-location-card { grid-template-columns: minmax(0,1fr) 1px 82px; min-height: 62px; padding: 5px 7px; border-radius: 30px; }
+  .branch-location-name { padding: 4px 5px; font-size: clamp(14px, 3.7vw, 18px); }
+  .branch-location-divider { height: 42px; }
+  .branch-location-link { min-height: 46px; font-size: 11px; }
+  .branch-location-link svg { width: 22px; height: 22px; }
+  .homepage-payment { margin-top: 13px; }
+  .homepage-payment .payment-stack { gap: 7px; }
+  .homepage-payment .payment-tile { min-height: 48px; padding: 6px 6px; gap: 5px; border-radius: 12px; }
+  .homepage-payment .payment-symbol { width: 27px; height: 27px; flex-basis: 27px; font-size: 10px; }
+  .homepage-payment .payment-tile strong { font-size: clamp(8px, 2.5vw, 12px); }
+  .benefits-strip { width: calc(100% - 36px); margin-top: 14px; min-height: 102px; }
+  .benefit-item svg { width: 36px; height: 36px; }
+  .benefit-item b { font-size: clamp(9px, 2.5vw, 12px); }
+  .home-menu-actions { width: calc(100% - 36px); margin: 19px auto 26px; gap: 9px; }
+  .home-menu-actions .main-order-button, .home-menu-actions .express-order-button { min-height: 78px; border-radius: 17px; padding-inline: 7px; }
+  .home-menu-actions .main-order-button strong, .home-menu-actions .express-order-button strong { font-size: clamp(13px, 3.8vw, 17px); }
+  .home-menu-actions .main-order-button .services-arrow { width: 32px; height: 32px; flex-basis: 32px; font-size: 22px; }
+  .home-menu-actions .express-order-button small { font-size: clamp(8px, 2.2vw, 10px); }
+  .express-order-tag { font-size: 9px; padding: 2px 7px 3px; }
+}
+@media (max-width: 360px) {
+  .branch-location-card { grid-template-columns: minmax(0,1fr) 1px 70px; }
+  .branch-location-name { font-size: 13px; }
+  .homepage-payment .payment-stack { gap: 5px; }
+  .homepage-payment .payment-tile { padding-inline: 3px; }
+  .homepage-payment .payment-tile strong { font-size: 8px; }
+  .homepage-payment .payment-symbol { width: 23px; height: 23px; flex-basis: 23px; }
+  .home-menu-actions { width: calc(100% - 26px); gap: 6px; }
+  .home-menu-actions .main-order-button, .home-menu-actions .express-order-button { min-height: 72px; }
+}
