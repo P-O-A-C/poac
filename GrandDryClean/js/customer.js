@@ -274,8 +274,11 @@
       const activeRows = (Array.isArray(rows) ? rows : [])
         .filter(row => row && row.is_active !== false)
         .sort((a, b) => Number(a.sort_order || 0) - Number(b.sort_order || 0));
-      currentBranches = activeRows.length ? activeRows : FALLBACK_BRANCHES.slice();
-      renderPublicBranches(currentBranches);
+      const allBranches = activeRows.length ? activeRows : FALLBACK_BRANCHES.slice();
+      const selectedBranchId = document.body.dataset.branchId || "fe04f61e-d682-4b1f-9c93-249fd63e27e4";
+      currentBranches = allBranches.filter(row => row.id === selectedBranchId);
+      if (!currentBranches.length) currentBranches = allBranches.filter(row => String(row.menu_url || "").includes("tagamoa"));
+      renderPublicBranches(currentBranches.length ? currentBranches : allBranches.slice(0, 1));
     } catch (error) {
       console.warn("GRAND DRY CLEAN local branches unavailable; using bundled branch details:", error);
       currentBranches = FALLBACK_BRANCHES.slice();
@@ -363,13 +366,16 @@
     }
   }
 
-  // Homepage actions are intentionally fixed to Tagamoa First branch.
-  // Express mode is enabled by the existing order-page query parameter.
+  // Each standalone branch homepage opens only its own menu.
+  // The branch id is set on the page body; branch menu paths remain independent.
+  const homepageBranchId = document.body.dataset.branchId || "fe04f61e-d682-4b1f-9c93-249fd63e27e4";
+  const homepageBranch = FALLBACK_BRANCHES.find(branch => branch.id === homepageBranchId);
+  const homepageMenuPath = safeMenuPath(homepageBranch?.menu_url) || "menu-tagamoa.html";
   document.getElementById("homeMenuButton")?.addEventListener("click", () => {
-    window.location.href = "menu-tagamoa.html";
+    window.location.href = homepageMenuPath;
   });
   document.getElementById("homeExpressButton")?.addEventListener("click", () => {
-    window.location.href = "menu-tagamoa.html?express=1";
+    window.location.href = `${homepageMenuPath}?express=1`;
   });
 
   bindCarouselControls();
