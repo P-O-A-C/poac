@@ -429,8 +429,14 @@
     pickerClose?.focus();
   }
 
-  document.getElementById("homeMenuButton")?.addEventListener("click", (event) => openBranchPicker("menu", event.currentTarget));
-  document.getElementById("homeExpressButton")?.addEventListener("click", (event) => openBranchPicker("express", event.currentTarget));
+  // Both homepage actions open the Tagamoa First branch directly.
+  // Express mode is enabled through the express=1 query parameter.
+  document.getElementById("homeMenuButton")?.addEventListener("click", () => {
+    window.location.href = "menu-tagamoa.html";
+  });
+  document.getElementById("homeExpressButton")?.addEventListener("click", () => {
+    window.location.href = "menu-tagamoa.html?express=1";
+  });
   pickerClose?.addEventListener("click", closeBranchPicker);
   pickerOverlay?.addEventListener("click", (event) => { if (event.target === pickerOverlay) closeBranchPicker(); });
   document.addEventListener("keydown", (event) => {
