@@ -251,24 +251,16 @@
       name.textContent = displayBranchName(branch);
       item.append(name);
 
-      const divider = document.createElement("span");
-      divider.className = "branch-location-divider";
-      divider.setAttribute("aria-hidden", "true");
-      item.append(divider);
-
       if (mapUrl) {
         const map = document.createElement("a");
         map.className = "branch-location-link";
         map.href = mapUrl;
         map.target = "_blank";
         map.rel = "noopener noreferrer";
-        map.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>لوكيشن</span>';
+        map.setAttribute("aria-label", `موقع فرع ${displayBranchName(branch)} على الخريطة`);
+        map.title = `موقع فرع ${displayBranchName(branch)}`;
+        map.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>';
         item.append(map);
-      } else {
-        const unavailable = document.createElement("span");
-        unavailable.className = "branch-location-unavailable";
-        unavailable.textContent = "الموقع قريبًا";
-        item.append(unavailable);
       }
       container.append(item);
     });
@@ -429,14 +421,8 @@
     pickerClose?.focus();
   }
 
-  // Both homepage actions open the Tagamoa First branch directly.
-  // Express mode is enabled through the express=1 query parameter.
-  document.getElementById("homeMenuButton")?.addEventListener("click", () => {
-    window.location.href = "menu-tagamoa.html";
-  });
-  document.getElementById("homeExpressButton")?.addEventListener("click", () => {
-    window.location.href = "menu-tagamoa.html?express=1";
-  });
+  document.getElementById("homeMenuButton")?.addEventListener("click", (event) => openBranchPicker("menu", event.currentTarget));
+  document.getElementById("homeExpressButton")?.addEventListener("click", (event) => openBranchPicker("express", event.currentTarget));
   pickerClose?.addEventListener("click", closeBranchPicker);
   pickerOverlay?.addEventListener("click", (event) => { if (event.target === pickerOverlay) closeBranchPicker(); });
   document.addEventListener("keydown", (event) => {
