@@ -993,11 +993,11 @@ button.payment-tile:active { transform: translateY(1px); }
   stroke-width: 2 !important;
 }
 @media (max-width: 520px) {
-  .brand-header .homepage-branches { left: 10px !important; width: 52px !important; max-width: 52px !important; }
+  .brand-header .homepage-branches { left: 10px !important; width: 70px !important; max-width: 70px !important; }
   .brand-header .homepage-branches .public-branches,
-  .brand-header .homepage-branches .branch-location-card { width: 52px !important; min-height: 52px !important; }
-  .brand-header .homepage-branches .branch-location-link { width: 50px !important; min-width: 50px !important; height: 50px !important; min-height: 50px !important; }
-  .brand-header .homepage-branches .branch-location-link svg { width: 34px !important; height: 34px !important; stroke-width: 2.4 !important; }
+  .brand-header .homepage-branches .branch-location-card { width: 70px !important; min-height: 70px !important; }
+  .brand-header .homepage-branches .branch-location-link { width: 70px !important; min-width: 70px !important; height: 70px !important; min-height: 70px !important; }
+  .brand-header .homepage-branches .branch-location-link svg { width: 34px !important; height: 50px !important; stroke-width: 2.7 !important; }
 }
 
 /* 2026-11-30: show the complete promotional slide image on all screen sizes. */
