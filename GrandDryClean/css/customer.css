@@ -759,3 +759,48 @@ button.payment-tile:active { transform: translateY(1px); }
   outline-offset: 3px;
   border-radius: 3px;
 }
+
+/* Compact branch location control: reduce its visual weight and footprint. */
+.branch-location-card {
+  grid-template-columns: minmax(0, 1fr) 1px 76px;
+  min-height: 60px;
+  padding: 5px 9px;
+}
+.branch-location-divider { height: 38px; }
+.branch-location-link {
+  width: 66px;
+  min-height: 30px;
+  justify-self: center;
+  flex-direction: row;
+  gap: 4px;
+  padding: 4px 6px;
+  border-radius: 999px;
+  font-size: 10px;
+  line-height: 1.1;
+}
+.branch-location-link svg { width: 15px; height: 15px; flex: 0 0 15px; }
+.branch-location-link span { font-size: 9px; white-space: nowrap; }
+@media (max-width: 699px) {
+  .branch-location-card { grid-template-columns: minmax(0,1fr) 1px 62px; min-height: 54px; padding: 4px 7px; }
+  .branch-location-divider { height: 32px; }
+  .branch-location-link { width: 56px; min-height: 26px; gap: 3px; padding: 3px 4px; }
+  .branch-location-link svg { width: 13px; height: 13px; flex-basis: 13px; }
+  .branch-location-link span { font-size: 8px; }
+}
+@media (max-width: 360px) {
+  .branch-location-card { grid-template-columns: minmax(0,1fr) 1px 54px; }
+  .branch-location-link { width: 50px; }
+  .branch-location-link span { font-size: 7px; }
+}
+
+/* 2026-11-30: remove branch heading and make branch cards more compact. */
+.homepage-branches { padding-top: 9px; padding-bottom: 9px; }
+.branch-location-card { min-height: 48px; padding: 3px 8px; border-radius: 26px; }
+.branch-location-name { padding: 2px 8px; font-size: clamp(13px, 2.8vw, 19px); line-height: 1.2; }
+.branch-location-divider { height: 30px; }
+@media (max-width: 699px) {
+  .homepage-branches { padding-top: 7px; padding-bottom: 7px; }
+  .branch-location-card { min-height: 44px; padding: 3px 6px; border-radius: 23px; }
+  .branch-location-name { padding: 2px 5px; font-size: clamp(12px, 3.2vw, 16px); }
+  .branch-location-divider { height: 27px; }
+}
