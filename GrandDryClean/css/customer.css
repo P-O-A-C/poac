@@ -993,9 +993,9 @@ button.payment-tile:active { transform: translateY(1px); }
   stroke-width: 2 !important;
 }
 @media (max-width: 520px) {
-  .brand-header .homepage-branches { left: 9px !important; width: 28px !important; max-width: 28px !important; }
+  .brand-header .homepage-branches { left: 10px !important; width: 38px !important; max-width: 38px !important; }
   .brand-header .homepage-branches .public-branches,
-  .brand-header .homepage-branches .branch-location-card { width: 28px !important; min-height: 28px !important; }
-  .brand-header .homepage-branches .branch-location-link { width: 26px !important; min-width: 26px !important; height: 26px !important; min-height: 26px !important; }
-  .brand-header .homepage-branches .branch-location-link svg { width: 18px !important; height: 18px !important; }
+  .brand-header .homepage-branches .branch-location-card { width: 38px !important; min-height: 38px !important; }
+  .brand-header .homepage-branches .branch-location-link { width: 36px !important; min-width: 36px !important; height: 36px !important; min-height: 36px !important; }
+  .brand-header .homepage-branches .branch-location-link svg { width: 25px !important; height: 25px !important; }
 }
