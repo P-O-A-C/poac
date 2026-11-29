@@ -246,40 +246,17 @@
       const item = document.createElement("article");
       item.className = "branch-location-card";
 
-      const toggle = document.createElement("button");
-      toggle.type = "button";
-      toggle.className = "branch-location-toggle";
-      toggle.setAttribute("aria-expanded", "false");
-      toggle.innerHTML = '<span>عرض الفرع</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
-
-      const details = document.createElement("div");
-      details.className = "branch-location-details";
-
-      const name = document.createElement("strong");
-      name.className = "branch-location-name";
-      name.textContent = displayBranchName(branch);
-      details.append(name);
-
       if (mapUrl) {
         const map = document.createElement("a");
         map.className = "branch-location-link";
         map.href = mapUrl;
         map.target = "_blank";
         map.rel = "noopener noreferrer";
-        map.setAttribute("aria-label", `موقع فرع ${displayBranchName(branch)} على الخريطة`);
-        map.title = `موقع فرع ${displayBranchName(branch)}`;
-        map.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>فتح الموقع</span>';
-        details.append(map);
+        map.setAttribute("aria-label", `فتح موقع فرع ${displayBranchName(branch)} على الخريطة`);
+        map.title = `فتح موقع فرع ${displayBranchName(branch)}`;
+        map.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>';
+        item.append(map);
       }
-
-      toggle.addEventListener("click", () => {
-        const expanded = toggle.getAttribute("aria-expanded") === "true";
-        toggle.setAttribute("aria-expanded", String(!expanded));
-        details.hidden = expanded;
-        toggle.querySelector("span").textContent = expanded ? "عرض الفرع" : "إخفاء الفرع";
-      });
-
-      item.append(toggle, details);
       container.append(item);
     });
   }

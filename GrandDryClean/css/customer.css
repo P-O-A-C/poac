@@ -915,3 +915,25 @@ button.payment-tile:active { transform: translateY(1px); }
   .homepage-branches .branch-location-link { min-height: 23px !important; padding: 2px 6px !important; }
   .homepage-branches .branch-location-link span { font-size: 8px !important; }
 }
+
+
+/* Location-only branch control: no branch label, reveal toggle, or card frame. */
+.homepage-branches .branch-location-card {
+  display: flex !important; align-items: center !important; justify-content: center !important;
+  min-height: 0 !important; width: auto !important; padding: 0 !important;
+  border: 0 !important; background: transparent !important; box-shadow: none !important;
+}
+.homepage-branches .branch-location-link {
+  display: inline-flex !important; align-items: center !important; justify-content: center !important;
+  width: 28px !important; min-width: 28px !important; height: 28px !important; min-height: 28px !important;
+  padding: 0 !important; margin: 0 !important; border: 0 !important; border-radius: 50% !important;
+  background: transparent !important; color: #087348 !important; box-shadow: none !important;
+  text-decoration: none !important; cursor: pointer;
+}
+.homepage-branches .branch-location-link svg {
+  display: block !important; width: 18px !important; height: 18px !important;
+  fill: none !important; stroke: currentColor !important; stroke-width: 1.9 !important;
+}
+.homepage-branches .branch-location-link span { display: none !important; }
+.homepage-branches .branch-location-toggle,
+.homepage-branches .branch-location-details { display: none !important; }
