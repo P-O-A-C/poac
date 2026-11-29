@@ -885,3 +885,33 @@ button.payment-tile:active { transform: translateY(1px); }
   .homepage-branches .branch-location-link span { font-size: 8px !important; }
   .promo-slider { margin-top: 7px !important; }
 }
+
+
+/* Mobile branch control: one small button reveals the branch name and map link. */
+.homepage-branches .branch-location-card {
+  display: flex !important; align-items: center !important; justify-content: flex-start !important;
+  min-height: 0 !important; padding: 0 !important; border: 0 !important; background: transparent !important;
+  box-shadow: none !important;
+}
+.homepage-branches .branch-location-toggle { display: none; }
+.homepage-branches .branch-location-details { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; }
+.homepage-branches .branch-location-details[hidden] { display: none !important; }
+@media (max-width: 520px) {
+  .homepage-branches { width: auto !important; margin: 3px 18px 0 !important; }
+  .homepage-branches .branch-location-card { justify-content: center !important; }
+  .homepage-branches .branch-location-toggle {
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    min-height: 27px; padding: 4px 11px; border: 0; border-radius: 999px;
+    background: rgba(8,115,72,.09); color: #075b3b; font: inherit; font-size: 11px;
+    font-weight: 700; line-height: 1; box-shadow: none; cursor: pointer;
+  }
+  .homepage-branches .branch-location-toggle svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2; transition: transform .18s ease; }
+  .homepage-branches .branch-location-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .homepage-branches .branch-location-details {
+    width: auto; margin-inline-start: 8px; padding: 4px 0; gap: 8px;
+    justify-content: center;
+  }
+  .homepage-branches .branch-location-name { font-size: 12px !important; padding: 0 !important; }
+  .homepage-branches .branch-location-link { min-height: 23px !important; padding: 2px 6px !important; }
+  .homepage-branches .branch-location-link span { font-size: 8px !important; }
+}
