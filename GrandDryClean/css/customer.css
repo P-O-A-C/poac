@@ -949,8 +949,8 @@ button.payment-tile:active { transform: translateY(1px); }
   transform: translateY(-50%) !important;
   z-index: 5 !important;
   display: block !important;
-  width: 30px !important;
-  max-width: 30px !important;
+  width: 48px !important;
+  max-width: 48px !important;
   margin: 0 !important;
   padding: 0 !important;
 }
@@ -959,8 +959,8 @@ button.payment-tile:active { transform: translateY(1px); }
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-  width: 30px !important;
-  min-height: 30px !important;
+  width: 48px !important;
+  min-height: 48px !important;
   margin: 0 !important;
   padding: 0 !important;
   border: 0 !important;
@@ -972,10 +972,10 @@ button.payment-tile:active { transform: translateY(1px); }
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
-  width: 28px !important;
-  min-width: 28px !important;
-  height: 28px !important;
-  min-height: 28px !important;
+  width: 46px !important;
+  min-width: 46px !important;
+  height: 46px !important;
+  min-height: 46px !important;
   margin: 0 !important;
   padding: 0 !important;
   border: 0 !important;
@@ -986,16 +986,16 @@ button.payment-tile:active { transform: translateY(1px); }
 }
 .brand-header .homepage-branches .branch-location-link svg {
   display: block !important;
-  width: 20px !important;
-  height: 20px !important;
+  width: 32px !important;
+  height: 32px !important;
   fill: none !important;
   stroke: currentColor !important;
   stroke-width: 2 !important;
 }
 @media (max-width: 520px) {
-  .brand-header .homepage-branches { left: 10px !important; width: 38px !important; max-width: 38px !important; }
+  .brand-header .homepage-branches { left: 10px !important; width: 52px !important; max-width: 52px !important; }
   .brand-header .homepage-branches .public-branches,
-  .brand-header .homepage-branches .branch-location-card { width: 38px !important; min-height: 38px !important; }
-  .brand-header .homepage-branches .branch-location-link { width: 36px !important; min-width: 36px !important; height: 36px !important; min-height: 36px !important; }
-  .brand-header .homepage-branches .branch-location-link svg { width: 25px !important; height: 25px !important; }
+  .brand-header .homepage-branches .branch-location-card { width: 52px !important; min-height: 52px !important; }
+  .brand-header .homepage-branches .branch-location-link { width: 50px !important; min-width: 50px !important; height: 50px !important; min-height: 50px !important; }
+  .brand-header .homepage-branches .branch-location-link svg { width: 34px !important; height: 34px !important; stroke-width: 2.4 !important; }
 }
