@@ -939,18 +939,18 @@ button.payment-tile:active { transform: translateY(1px); }
 .homepage-branches .branch-location-details { display: none !important; }
 
 
-/* 2026-11-30: place the location-only control at the upper-left of the brand header on all branch homepages. */
+/* 2026-11-30: prominent green location button at the upper-left of every branch header. */
 .brand-header { position: relative !important; }
 .brand-header .homepage-branches {
   position: absolute !important;
-  left: 12px !important;
+  left: 14px !important;
   right: auto !important;
   top: 50% !important;
   transform: translateY(-50%) !important;
-  z-index: 5 !important;
+  z-index: 8 !important;
   display: block !important;
-  width: 48px !important;
-  max-width: 48px !important;
+  width: 76px !important;
+  max-width: 76px !important;
   margin: 0 !important;
   padding: 0 !important;
 }
@@ -959,12 +959,12 @@ button.payment-tile:active { transform: translateY(1px); }
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-  width: 48px !important;
-  min-height: 48px !important;
+  width: 76px !important;
+  min-height: 76px !important;
   margin: 0 !important;
   padding: 0 !important;
   border: 0 !important;
-  border-radius: 0 !important;
+  border-radius: 50% !important;
   background: transparent !important;
   box-shadow: none !important;
 }
@@ -972,46 +972,48 @@ button.payment-tile:active { transform: translateY(1px); }
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
-  width: 46px !important;
-  min-width: 46px !important;
-  height: 46px !important;
-  min-height: 46px !important;
+  width: 70px !important;
+  min-width: 70px !important;
+  height: 70px !important;
+  min-height: 70px !important;
   margin: 0 !important;
   padding: 0 !important;
-  border: 0 !important;
+  border: 3px solid #d9b24b !important;
   border-radius: 50% !important;
-  color: #087348 !important;
-  background: transparent !important;
-  box-shadow: none !important;
+  color: #ffffff !important;
+  background: #087348 !important;
+  box-shadow: 0 3px 9px rgba(0,0,0,.22) !important;
+  text-decoration: none !important;
+  -webkit-tap-highlight-color: transparent;
 }
 .brand-header .homepage-branches .branch-location-link svg {
   display: block !important;
-  width: 32px !important;
-  height: 32px !important;
+  width: 43px !important;
+  height: 43px !important;
   fill: none !important;
   stroke: currentColor !important;
-  stroke-width: 2 !important;
+  stroke-width: 2.5 !important;
 }
 @media (max-width: 520px) {
-  .brand-header .homepage-branches { left: 10px !important; width: 70px !important; max-width: 70px !important; }
+  .brand-header .homepage-branches {
+    left: 10px !important;
+    width: 72px !important;
+    max-width: 72px !important;
+  }
   .brand-header .homepage-branches .public-branches,
-  .brand-header .homepage-branches .branch-location-card { width: 70px !important; min-height: 70px !important; }
-  .brand-header .homepage-branches .branch-location-link { width: 70px !important; min-width: 70px !important; height: 70px !important; min-height: 70px !important; }
-  .brand-header .homepage-branches .branch-location-link svg { width: 34px !important; height: 50px !important; stroke-width: 2.7 !important; }
-}
-
-/* 2026-11-30: show the complete promotional slide image on all screen sizes. */
-.promo-slider .promo-slide img,
-.promo-slider .slides img {
-  object-fit: contain !important;
-  object-position: center center !important;
-  background: #f7efe4 !important;
-}
-
-@media (max-width: 600px) {
-  .promo-slider .promo-slide img,
-  .promo-slider .slides img {
-    object-fit: contain !important;
-    object-position: center center !important;
+  .brand-header .homepage-branches .branch-location-card {
+    width: 72px !important;
+    min-height: 72px !important;
+  }
+  .brand-header .homepage-branches .branch-location-link {
+    width: 66px !important;
+    min-width: 66px !important;
+    height: 66px !important;
+    min-height: 66px !important;
+  }
+  .brand-header .homepage-branches .branch-location-link svg {
+    width: 41px !important;
+    height: 41px !important;
+    stroke-width: 2.6 !important;
   }
 }
