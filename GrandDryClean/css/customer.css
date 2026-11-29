@@ -820,3 +820,68 @@ button.payment-tile:active { transform: translateY(1px); }
   .branch-location-link { width:50px; min-height:25px; }
   .branch-location-link span { font-size:7px; }
 }
+
+
+/* 2026-11-30: compact branch/location row above the homepage slider. */
+.homepage-branches {
+  width: calc(100% - 40px);
+  max-width: 1120px;
+  margin: 8px auto 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.homepage-branches .public-branches { gap: 0 !important; }
+.homepage-branches .branch-location-card {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  min-height: 38px !important;
+  padding: 0 4px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  direction: rtl !important;
+}
+.homepage-branches .branch-location-name {
+  flex: 1 1 auto;
+  padding: 0 6px !important;
+  text-align: right !important;
+  font-size: clamp(13px, 3.2vw, 17px) !important;
+  line-height: 1.25 !important;
+}
+.homepage-branches .branch-location-divider { display: none !important; }
+.homepage-branches .branch-location-link {
+  flex: 0 0 auto;
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 3px !important;
+  width: auto !important;
+  min-width: 0 !important;
+  min-height: 25px !important;
+  padding: 3px 7px !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  color: #087348 !important;
+  background: rgba(8,115,72,.08) !important;
+  font-size: 9px !important;
+  font-weight: 800 !important;
+  text-decoration: none !important;
+}
+.homepage-branches .branch-location-link svg { width: 13px !important; height: 13px !important; }
+.homepage-branches .branch-location-link span { font-size: 9px !important; white-space: nowrap; }
+.promo-slider { margin-top: 8px !important; }
+@media (max-width: 520px) {
+  .homepage-branches { width: calc(100% - 48px); margin-top: 5px !important; }
+  .homepage-branches .branch-location-card { min-height: 34px !important; }
+  .homepage-branches .branch-location-link { min-height: 23px !important; padding: 2px 6px !important; }
+  .homepage-branches .branch-location-link svg { width: 12px !important; height: 12px !important; }
+  .homepage-branches .branch-location-link span { font-size: 8px !important; }
+  .promo-slider { margin-top: 7px !important; }
+}
