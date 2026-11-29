@@ -4,7 +4,7 @@
   const CFG = window.POAC_GITHUB_ADMIN_CONFIG;
   const $ = (id) => document.getElementById(id);
   const state = { owner:"", repo:"", branch:"main", token:"", project:"dina", path:"", data:null, sha:"", original:"", collection:null, invalid:0 };
-  const labels = {id:"المعرف",category_id:"معرف القسم",category_name:"القسم",name:"الاسم",item_name:"اسم الصنف",description:"الوصف",price:"السعر",price_display:"طريقة عرض السعر",image_url:"مسار الصورة",image_path:"مسار الصورة الداخلي",image_name:"اسم الصورة",icon:"الأيقونة",sort_order:"ترتيب العرض",status:"الحالة",is_active:"نشط",is_featured:"مميز في الرئيسية",phone:"رقم الهاتف",city:"المدينة",address:"العنوان",maps_url:"رابط الخرائط",map_url:"رابط الخرائط",latitude:"خط العرض",longitude:"خط الطول",note:"ملاحظة",alt_text:"وصف الصورة",business_name:"اسم النشاط",currency:"العملة",location_url:"رابط الموقع",updated_at:"آخر تحديث",created_at:"تاريخ الإضافة",ingredients:"المكونات",sizes:"الأحجام",extras:"الإضافات",allergen_notes:"ملاحظات الحساسية"};
+  const labels = {id:"المعرف",category_id:"معرف القسم",category_name:"القسم",item_id:"معرف المنتج",item_name:"اسم المنتج",name:"الاسم",item_name:"اسم الصنف",description:"الوصف",price:"السعر",price_display:"طريقة عرض السعر",image_url:"مسار الصورة",image_path:"مسار الصورة الداخلي",image_name:"اسم الصورة",icon:"الأيقونة",sort_order:"ترتيب العرض",status:"الحالة",is_active:"نشط",is_featured:"مميز في الرئيسية",phone:"رقم الهاتف",city:"المدينة",address:"العنوان",maps_url:"رابط الخرائط",map_url:"رابط الخرائط",latitude:"خط العرض",longitude:"خط الطول",note:"ملاحظة",alt_text:"وصف الصورة",business_name:"اسم النشاط",currency:"العملة",location_url:"رابط الموقع",updated_at:"آخر تحديث",created_at:"تاريخ الإضافة",ingredients:"المكونات",sizes:"الأحجام",extras:"الإضافات",allergen_notes:"ملاحظات الحساسية"};
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const now = () => new Date().toISOString();
   const isArrayData = () => Array.isArray(state.data);
@@ -117,12 +117,23 @@
     state.path=path;state.collection=collectionFor(path);renderCollections();
     $("collectionTitle").textContent=state.collection?.title||path;$("filePath").textContent=path;
     $("rows").innerHTML="";$("emptyState").hidden=false;$("emptyState").textContent="جارٍ تحميل بيانات GitHub…";
-    $("saveBtn").disabled=true;$("addRowBtn").disabled=true;$("reloadBtn").disabled=true;notify("");
+    $("saveBtn").disabled=true;$("addRowBtn").hidden=!!state.collection?.noAdd;$("addRowBtn").disabled=true;$("reloadBtn").disabled=true;notify("");
     try{
-      const result=await getFile(path);state.data=result.value;state.sha=result.sha;state.original=JSON.stringify(state.data);state.invalid=0;
+      const result=await getFile(path);state.sha=result.sha;
+      if(state.collection?.type==="branch-prices"){
+        const shared=await getFile("GrandDryClean/data/service-items.json");
+        if(!Array.isArray(result.value)||!Array.isArray(shared.value)) throw new Error("ملف أسعار الفرع أو ملف المنتجات المشتركة ليس بصيغة قائمة.");
+        const byItem=new Map(result.value.map(row=>[String(row.item_id||row.id||""),row]));
+        state.data=shared.value.map(item=>{
+          const saved=byItem.get(String(item.id));
+          return {item_id:item.id,item_name:item.name,category_name:item.category_name,price:saved&&Object.prototype.hasOwnProperty.call(saved,"price")?saved.price:item.price};
+        });
+      }else state.data=result.value;
+      state.original=JSON.stringify(state.data);state.invalid=0;
       if(!Array.isArray(state.data)&&(!state.data||typeof state.data!=="object")) throw new Error("صيغة البيانات غير مدعومة.");
-      renderRows();$("reloadBtn").disabled=false;$("addRowBtn").disabled=!Array.isArray(state.data);updateSaveState();
-      $("statusLine").textContent="تم تحميل الملف من المستودع.";
+      renderRows();$("reloadBtn").disabled=false;$("addRowBtn").hidden=!!state.collection?.noAdd;$("addRowBtn").disabled=!Array.isArray(state.data)||!!state.collection?.noAdd;updateSaveState();
+      $("statusLine").textContent=state.collection?.type==="branch-prices"?"المنتجات متزامنة مع القائمة المشتركة؛ تعديل السعر هنا يخص هذا الفرع فقط.":"تم تحميل الملف من المستودع.";
+      if(state.collection?.note)notify(state.collection.note);
     }catch(error){state.data=null;state.sha="";$("emptyState").textContent=error.message;notify(error.message,true);$("statusLine").textContent="تعذر تحميل الملف.";}
   }
   function updateSaveState(){
@@ -136,8 +147,8 @@
   function fieldInput(index,key,value){
     const type=Array.isArray(value)|| (value!==null&&typeof value==="object")?"json":value===null?"nullable":typeof value;
     const long=(typeof value==="string"&& (value.length>90||["description","address","ingredients","allergen_notes","note"].includes(key)))||type==="json"||key==="sizes"||key==="extras";
-    const disabled=["id","created_at"].includes(key);
-    const label=labels[key]||key;
+    const disabled=["id","created_at"].includes(key) || (state.collection?.type==="branch-prices" && ["item_id","item_name","category_name"].includes(key));
+    const label=key==="price" && state.collection?.id==="service-items" ? "السعر الأساسي (للمنتجات الجديدة)" : (labels[key]||key);
     if(type==="boolean") return `<label class="field check"><input type="checkbox" data-i="${index}" data-k="${esc(key)}" data-kind="boolean" ${value?"checked":""}><span>${esc(label)}</span></label>`;
     const raw=type==="json"?JSON.stringify(value,null,2):value===null?"":String(value);
     const cls=(long?"wide ":"")+(disabled?"readonly":"");
@@ -153,7 +164,7 @@
       const canUpload=Boolean(state.collection?.images)&&(Object.prototype.hasOwnProperty.call(row||{},"image_url")||Object.prototype.hasOwnProperty.call(row||{},"image_path"));
       const imageBlock=canUpload?`<div class="image-tools">${image?`<img src="${esc(image)}" alt="" loading="lazy">`:"<span>لا توجد صورة مرتبطة بهذا السجل.</span>"}<span>${esc(image)}</span><label class="mini">رفع / استبدال الصورة<input type="file" accept="image/*" data-upload="${i}" hidden></label></div>`:"";
       const title=row?.name||row?.item_name||row?.business_name||row?.alt_text||`سجل ${i+1}`;
-      return `<article class="record"><div class="record-top"><strong>${esc(title)}</strong><div class="record-actions">${Array.isArray(state.data)?`<button type="button" class="mini danger" data-delete="${i}">حذف السجل</button>`:""}</div></div><div class="fields">${fields}</div>${imageBlock}</article>`;
+      return `<article class="record"><div class="record-top"><strong>${esc(title)}</strong><div class="record-actions">${Array.isArray(state.data)&&!state.collection?.noDelete?`<button type="button" class="mini danger" data-delete="${i}">حذف السجل</button>`:""}</div></div><div class="fields">${fields}</div>${imageBlock}</article>`;
     }).join("");
     $("rows").querySelectorAll("[data-i]").forEach(el=>el.addEventListener("change",()=>updateField(el)));
     $("rows").querySelectorAll("[data-delete]").forEach(el=>el.addEventListener("click",()=>{const i=Number(el.dataset.delete);const row=list()[i];const title=row?.name||row?.item_name||"هذا السجل";if(!confirm(`هل تريد حذف ${title} من ملف GitHub؟`))return;state.data.splice(i,1);renderRows();updateSaveState();}));
@@ -220,6 +231,6 @@
   $("reloadBtn").addEventListener("click",()=>state.path&&loadCollection(state.path));
   $("addRowBtn").addEventListener("click",addRow);
   $("saveBtn").addEventListener("click",save);
-  document.querySelectorAll("[data-project]").forEach(btn=>btn.addEventListener("click",()=>{state.project=btn.dataset.project;state.path="";state.data=null;state.sha="";$("rows").innerHTML="";$("emptyState").hidden=false;$("emptyState").textContent="اختر ملف بيانات من القائمة.";$("collectionTitle").textContent="اختر ملفًا";$("filePath").textContent="";$("saveBtn").disabled=true;$("addRowBtn").disabled=true;$("reloadBtn").disabled=true;notify("");renderCollections();}));
+  document.querySelectorAll("[data-project]").forEach(btn=>btn.addEventListener("click",()=>{state.project=btn.dataset.project;state.path="";state.data=null;state.sha="";$("rows").innerHTML="";$("emptyState").hidden=false;$("emptyState").textContent="اختر ملف بيانات من القائمة.";$("collectionTitle").textContent="اختر ملفًا";$("filePath").textContent="";$("saveBtn").disabled=true;$("addRowBtn").disabled=true;$("addRowBtn").hidden=false;$("reloadBtn").disabled=true;notify("");renderCollections();}));
   window.addEventListener("pagehide",()=>{state.token="";});
 })();

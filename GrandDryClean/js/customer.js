@@ -9,36 +9,39 @@
   const FALLBACK_BRANCHES = [
   {
     "id": "c8d9bc98-6699-43d2-8a3c-4775f726c3d8",
-    "name": "جراند دراي كلين (1) – كارفور جراند سيتي",
+    "name": "زهراء المعادي",
     "phone": "01141262821",
     "address": "زهراء المعادي، عمارة C10، جراند سيتي – معمار المرشدي، شارع السعادة، القاهرة، مصر",
     "map_url": "https://maps.app.goo.gl/o4SEa5YtgdVmok287",
+    "menu_url": "menu-zahraa.html",
     "is_active": true,
     "sort_order": 10
   },
   {
     "id": "bcbb92b6-4029-4ad1-b179-0bf7424c9e48",
-    "name": "جراند دراي كلين (2) – أمام شبانة",
+    "name": "المقطم",
     "phone": "",
-    "address": "زهراء المعادي، عمارة 1، بلوك 42، الشطر الثامن، شارع الخمسين، أمام شبانة، القاهرة، مصر",
-    "map_url": "https://maps.app.goo.gl/3rMbgmgMvmLA5yym7",
+    "address": "كمبوند البارون، عمارة 72، الطريق الدائري، الهضبة الوسطى، المقطم، القاهرة، مصر",
+    "map_url": "https://maps.app.goo.gl/yqoUbbj5pyeP9DDD9",
+    "menu_url": "menu-mokattam.html",
     "is_active": true,
     "sort_order": 20
   },
   {
     "id": "fe04f61e-d682-4b1f-9c93-249fd63e27e4",
-    "name": "التجمع حي البنفسج",
+    "name": "التجمع الأول",
     "phone": "01141262821",
-    "address": "2FM9+J8V امام مدرسة بدايه - هايبر كارفور البنفسج، التجمع الاول-حي البنفسج، محافظة القاهرة",
+    "address": "حي البنفسج، التجمع الأول، القاهرة، مصر",
     "map_url": "https://maps.app.goo.gl/bqkd76f4tntXbjje9",
+    "menu_url": "menu-tagamoa.html",
     "is_active": true,
-    "sort_order": 20
+    "sort_order": 30
   }
 ];
 
   let activeSlide = 0;
   let rotationTimer = null;
-  const rotationDelay = 2000;
+  const rotationDelay = 1000;
 
   function showSlide(index) {
     if (!slides.length) return;
@@ -229,26 +232,36 @@
           ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(String(branch.address))}`
           : ""
       );
-
-      // Compact branch button: show the branch name only; open its map on click.
-      const card = mapUrl ? document.createElement("a") : document.createElement("button");
+      const menuUrl = String(branch.menu_url || "").trim();
+      const card = document.createElement("article");
       card.className = "branch-public-card";
-      if (mapUrl) {
-        card.href = mapUrl;
-        card.target = "_blank";
-        card.rel = "noopener noreferrer";
-        card.setAttribute("aria-label", `عرض موقع ${nameText} على الخريطة`);
-      } else {
-        card.type = "button";
-        card.disabled = true;
-        card.setAttribute("aria-label", `${nameText} - الموقع غير متاح`);
-      }
-
       const name = document.createElement("strong");
       name.textContent = nameText;
       card.append(name);
-      // Public branch cards intentionally show the branch name only.
-      // The full location remains available by opening the map link.
+      const actions = document.createElement("div");
+      actions.className = "branch-card-actions";
+      if (menuUrl && !menuUrl.startsWith("/") && !menuUrl.includes("..") && menuUrl.endsWith(".html")) {
+        const menu = document.createElement("a");
+        menu.className = "branch-menu-link";
+        menu.href = menuUrl;
+        menu.textContent = "المنيو";
+        actions.append(menu);
+        const express = document.createElement("a");
+        express.className = "branch-express-link";
+        express.href = `${menuUrl}?express=1`;
+        express.textContent = "سريع +30%";
+        actions.append(express);
+      }
+      if (mapUrl) {
+        const map = document.createElement("a");
+        map.className = "branch-map-link";
+        map.href = mapUrl;
+        map.target = "_blank";
+        map.rel = "noopener noreferrer";
+        map.textContent = "الموقع";
+        actions.append(map);
+      }
+      card.append(actions);
       container.append(card);
     });
   }

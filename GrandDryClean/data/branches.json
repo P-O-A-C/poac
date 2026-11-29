@@ -8,7 +8,8 @@
     "is_active": true,
     "sort_order": 10,
     "created_at": "2026-11-19 16:04:42.977087+00",
-    "updated_at": "2026-11-21 00:48:15.182292+00"
+    "updated_at": "2026-11-21 00:48:15.182292+00",
+    "menu_url": "menu-zahraa.html"
   },
   {
     "id": "bcbb92b6-4029-4ad1-b179-0bf7424c9e48",
@@ -19,7 +20,8 @@
     "is_active": true,
     "sort_order": 20,
     "created_at": "2026-11-21 00:29:50.897834+00",
-    "updated_at": "2026-11-21 00:48:15.182292+00"
+    "updated_at": "2026-11-21 00:48:15.182292+00",
+    "menu_url": "menu-mokattam.html"
   },
   {
     "id": "fe04f61e-d682-4b1f-9c93-249fd63e27e4",
@@ -30,6 +32,7 @@
     "is_active": true,
     "sort_order": 20,
     "created_at": "2026-11-21 02:18:31.428236+00",
-    "updated_at": "2026-11-21 02:18:31.428236+00"
+    "updated_at": "2026-11-21 02:18:31.428236+00",
+    "menu_url": "menu-tagamoa.html"
   }
 ]

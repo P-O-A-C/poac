@@ -6,6 +6,18 @@
   const status = document.getElementById("catalogStatus");
   const expressBanner = document.getElementById("expressModeBanner");
   const EXPRESS_MODE = new URLSearchParams(window.location.search).get("express") === "1";
+  const BRANCH_ID = String(document.body.dataset.branch || "").trim();
+  const BRANCH_PRICE_FILES = {
+    zahraa: "data/branch-prices/zahraa.json",
+    mokattam: "data/branch-prices/mokattam.json",
+    tagamoa: "data/branch-prices/tagamoa.json"
+  };
+  const BRANCH_LABELS = { zahraa: "زهراء المعادي", mokattam: "المقطم", tagamoa: "التجمع الأول" };
+  const BRANCH_MAPS = {
+    zahraa: "https://maps.app.goo.gl/o4SEa5YtgdVmok287",
+    mokattam: "https://maps.app.goo.gl/yqoUbbj5pyeP9DDD9",
+    tagamoa: "https://maps.app.goo.gl/bqkd76f4tntXbjje9"
+  };
   if (!grid || !tabs) return;
   if (expressBanner) expressBanner.hidden = !EXPRESS_MODE;
   if (EXPRESS_MODE) document.body.classList.add("is-express-menu");
@@ -236,13 +248,14 @@
     renderProducts();
   }
 
-  function normalizeProduct(row, displayCategory) {
+  function normalizeProduct(row, displayCategory, branchPrice) {
+    const rawPrice = branchPrice && Object.prototype.hasOwnProperty.call(branchPrice, "price") ? branchPrice.price : row.price;
     return {
       id: String(row.id || `${row.category_name || ""}-${row.name || ""}`),
       name: cleanName(row.name),
       category: displayCategory || canonicalCategory(row.category_name),
       description: String(row.description || ""),
-      price: row.price === undefined || row.price === null || row.price === "" ? null : Number(row.price),
+      price: rawPrice === undefined || rawPrice === null || rawPrice === "" ? null : Number(rawPrice),
       image: String(row.image_url || "").trim() || localImageFor({
         name: row.name,
         category: displayCategory || canonicalCategory(row.category_name)
@@ -254,17 +267,23 @@
 
   async function loadManagedCatalog() {
     try {
-      const [categoryResponse, itemResponse] = await Promise.all([
+      const requests = [
         fetch("data/service-categories.json", { cache: "no-cache" }),
         fetch("data/service-items.json", { cache: "no-cache" })
-      ]);
+      ];
+      if (BRANCH_ID) {
+        if (!BRANCH_PRICE_FILES[BRANCH_ID]) throw new Error("معرف الفرع غير معروف.");
+        requests.push(fetch(BRANCH_PRICE_FILES[BRANCH_ID], { cache: "no-cache" }));
+      }
+      const responses = await Promise.all(requests);
+      const [categoryResponse, itemResponse, branchPriceResponse] = responses;
       if (!categoryResponse.ok) throw new Error(`service-categories.json: HTTP ${categoryResponse.status}`);
       if (!itemResponse.ok) throw new Error(`service-items.json: HTTP ${itemResponse.status}`);
+      if (BRANCH_ID && !branchPriceResponse?.ok) throw new Error(`تعذر تحميل أسعار فرع ${BRANCH_LABELS[BRANCH_ID] || BRANCH_ID}. لا يمكن عرض أسعار الفرع بدقة الآن.`);
 
-      const [categoryRows, itemRows] = await Promise.all([
-        categoryResponse.json(),
-        itemResponse.json()
-      ]);
+      const categoryRows = await categoryResponse.json();
+      const itemRows = await itemResponse.json();
+      const branchPriceRows = branchPriceResponse ? await branchPriceResponse.json() : [];
 
       managedCategories = (Array.isArray(categoryRows) ? categoryRows : [])
         .filter(row => row && row.is_active !== false)
@@ -279,6 +298,9 @@
       });
       const allowed = new Set(displayByKey.keys());
 
+      const branchPrices = new Map((Array.isArray(branchPriceRows) ? branchPriceRows : [])
+        .filter(row => row && (row.item_id || row.id))
+        .map(row => [String(row.item_id || row.id), row]));
       const managedProducts = (Array.isArray(itemRows) ? itemRows : [])
         .filter(row => row && row.is_active !== false)
         .filter(row => allowed.has(categoryKey(row.category_name)) && categoryKey(row.category_name) !== "express-service")
@@ -288,12 +310,24 @@
         )
         .map(row => normalizeProduct(
           row,
-          displayByKey.get(categoryKey(row.category_name)) || canonicalCategory(row.category_name)
+          displayByKey.get(categoryKey(row.category_name)) || canonicalCategory(row.category_name),
+          BRANCH_ID ? branchPrices.get(String(row.id)) : null
         ));
 
       if (!managedProducts.length) throw new Error("لم يتم العثور على أصناف نشطة في ملفات البيانات المحلية.");
 
       products = managedProducts;
+      if (BRANCH_ID) {
+        const heading = document.getElementById("servicesHeading");
+        if (heading) heading.textContent = `منيو فرع ${BRANCH_LABELS[BRANCH_ID] || "GRAND DRY CLEAN"}`;
+        const intro = document.querySelector(".section-intro p");
+        if (intro) intro.textContent = "المنتجات موحدة بين الفروع، والأسعار المعروضة خاصة بهذا الفرع.";
+        const branchMap = document.querySelector(".order-footer a:last-child");
+        if (branchMap && BRANCH_MAPS[BRANCH_ID]) {
+          branchMap.href = BRANCH_MAPS[BRANCH_ID];
+          branchMap.textContent = `موقع فرع ${BRANCH_LABELS[BRANCH_ID]} على الخريطة ↗`;
+        }
+      }
       const availableCategories = categoryList();
       if (!availableCategories.some(name => categoryKey(name) === categoryKey(activeCategory))) {
         activeCategory = availableCategories[0] || "";
@@ -301,9 +335,15 @@
       render();
       status.textContent = "";
     } catch (error) {
-      console.error("GRAND DRY CLEAN local catalogue could not be loaded; using bundled fallback catalogue:", error);
-      status.textContent = "تُعرض قائمة الأسعار الاحتياطية؛ تعذر قراءة ملفات البيانات المحلية.";
-      render();
+      console.error("GRAND DRY CLEAN local catalogue could not be loaded:", error);
+      if (BRANCH_ID) {
+        products = [];
+        render();
+        status.textContent = `تعذر تحميل أسعار هذا الفرع. ${error.message} أعد تحميل الصفحة لاحقًا.`;
+      } else {
+        status.textContent = "تُعرض قائمة الأسعار الاحتياطية؛ تعذر قراءة ملفات البيانات المحلية.";
+        render();
+      }
     }
   }
 

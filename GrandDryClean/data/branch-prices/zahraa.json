@@ -1,0 +1,656 @@
+[
+  {
+    "item_id": "5bc8e0a6-6d88-4b4a-89dc-86991c7b06a0",
+    "item_name": "قميص",
+    "category_name": "مكواة فقط",
+    "price": 15
+  },
+  {
+    "item_id": "9c8503d8-e5f7-46c1-b0de-17de5d31b3ab",
+    "item_name": "بطانيه فرد",
+    "category_name": "مفروشات",
+    "price": 135
+  },
+  {
+    "item_id": "4c9179ad-8941-457d-83b7-a5c73355dc0e",
+    "item_name": "قميص",
+    "category_name": "غسيل و مكواة",
+    "price": 60
+  },
+  {
+    "item_id": "77beff2b-e85d-4d20-8aed-ddc9b7f92727",
+    "item_name": "بالطو جوخ",
+    "category_name": "تنظيف جاف",
+    "price": " 220"
+  },
+  {
+    "item_id": "e0e421d1-ce1c-4804-8809-5a550c70b3bf",
+    "item_name": "تيشيرت",
+    "category_name": "مكواة فقط",
+    "price": 15
+  },
+  {
+    "item_id": "ad081af7-c2dd-4a3e-8b66-f61b89916b52",
+    "item_name": "بطانية (فردين)",
+    "category_name": "مفروشات",
+    "price": 165
+  },
+  {
+    "item_id": "6d2e4754-9483-40cc-91cc-09f3b846a901",
+    "item_name": "تيشيرت",
+    "category_name": "غسيل و مكواة",
+    "price": 50
+  },
+  {
+    "item_id": "643a8d06-3a41-40f3-8691-a98a9d8a5dd8",
+    "item_name": "بلوزة",
+    "category_name": "مكواة فقط",
+    "price": 20
+  },
+  {
+    "item_id": "f117df20-b088-4f5d-ae1f-ffa0a3c026fd",
+    "item_name": "لحاف فايبر (كبير)",
+    "category_name": "مفروشات",
+    "price": 205
+  },
+  {
+    "item_id": "ccfa1a2f-8ea3-41a9-9f2c-8ef69888c56e",
+    "item_name": "بلوزة",
+    "category_name": "غسيل و مكواة",
+    "price": 60
+  },
+  {
+    "item_id": "58fe235e-78fa-4c13-80c3-1764fc3be8d1",
+    "item_name": "بدلة 2 قطعة",
+    "category_name": "تنظيف جاف",
+    "price": "185"
+  },
+  {
+    "item_id": "5975010c-447a-4efb-8088-557e6121a94a",
+    "item_name": "بنطلون جينز",
+    "category_name": "مكواة فقط",
+    "price": 20
+  },
+  {
+    "item_id": "6efc5098-08c3-452d-873f-7351f6d4c15b",
+    "item_name": "لحاف فايبر (صغير)",
+    "category_name": "مفروشات",
+    "price": 150
+  },
+  {
+    "item_id": "9dd6d5b0-66d0-4873-a941-cab3a5c674ed",
+    "item_name": "بنطلون جينز",
+    "category_name": "غسيل و مكواة",
+    "price": 65
+  },
+  {
+    "item_id": "c2768017-3b58-4541-a92a-367a63550296",
+    "item_name": "بدلة 3 قطع",
+    "category_name": "تنظيف جاف",
+    "price": "235"
+  },
+  {
+    "item_id": "9a3b4369-2a3d-4fa3-8e16-e842e5e4c13e",
+    "item_name": "بنطلون جبردين",
+    "category_name": "مكواة فقط",
+    "price": 20
+  },
+  {
+    "item_id": "b71fb7b1-89d4-4afd-b9ed-31c369bdb733",
+    "item_name": "كوفرتة",
+    "category_name": "مفروشات",
+    "price": 80
+  },
+  {
+    "item_id": "17f26557-bcc7-4af4-ae75-45465ec0d785",
+    "item_name": "بنطلون عادى",
+    "category_name": "غسيل و مكواة",
+    "price": 55
+  },
+  {
+    "item_id": "dddb7a84-bbe9-4fe7-9ef6-55eb74059c03",
+    "item_name": "فستان كاجوال",
+    "category_name": "مكواة فقط",
+    "price": 60
+  },
+  {
+    "item_id": "bb90d40f-b63b-48f2-a7f9-955ca984bca4",
+    "item_name": "مفرش سرير",
+    "category_name": "مفروشات",
+    "price": 60
+  },
+  {
+    "item_id": "db5e8081-bb06-47e3-8d6d-1a1707587885",
+    "item_name": "فستان كاجوال",
+    "category_name": "غسيل و مكواة",
+    "price": 155
+  },
+  {
+    "item_id": "4df285d2-dce9-4547-baee-a34486275127",
+    "item_name": "جيبة",
+    "category_name": "مكواة فقط",
+    "price": 40
+  },
+  {
+    "item_id": "e67983e4-5fc7-4229-acfe-3b5d49ff3b0f",
+    "item_name": "مخدة كبيرة",
+    "category_name": "مفروشات",
+    "price": 160
+  },
+  {
+    "item_id": "b7997830-6956-4a03-9bd7-c99d3a71feca",
+    "item_name": "جيبة",
+    "category_name": "غسيل و مكواة",
+    "price": 90
+  },
+  {
+    "item_id": "a1f1316b-0171-41ae-9920-97c8aa6ad31d",
+    "item_name": "عباية حريمي",
+    "category_name": "مكواة فقط",
+    "price": 65
+  },
+  {
+    "item_id": "a684bae7-40b4-4f33-b9d3-8caf2a3079e6",
+    "item_name": "خددية صغيرة",
+    "category_name": "مفروشات",
+    "price": 90
+  },
+  {
+    "item_id": "da8cab5f-cb71-4d5b-8917-cceb95032193",
+    "item_name": "عباية حريمي",
+    "category_name": "غسيل و مكواة",
+    "price": 165
+  },
+  {
+    "item_id": "65e4b181-f01c-43c9-98b3-ef83173a26b0",
+    "item_name": "جلابية",
+    "category_name": "مكواة فقط",
+    "price": 55
+  },
+  {
+    "item_id": "957b7195-bc7a-456e-8cf5-dc655c234173",
+    "item_name": "جلابية",
+    "category_name": "غسيل و مكواة",
+    "price": 165
+  },
+  {
+    "item_id": "300fb80e-70ec-43fb-9225-56ed75bc6fe0",
+    "item_name": "سويت شيرت",
+    "category_name": "مكواة فقط",
+    "price": 35
+  },
+  {
+    "item_id": "1dc06fc1-7bca-4264-bd3b-4615cf891046",
+    "item_name": "سويت شيرت",
+    "category_name": "غسيل و مكواة",
+    "price": 85
+  },
+  {
+    "item_id": "f228f812-3165-4afb-b284-2f48743232dc",
+    "item_name": "بلوفر",
+    "category_name": "مكواة فقط",
+    "price": 20
+  },
+  {
+    "item_id": "d755415c-3378-4945-9336-07e74aaf73a4",
+    "item_name": "بلوفر",
+    "category_name": "غسيل و مكواة",
+    "price": 80
+  },
+  {
+    "item_id": "cc3125ae-30ee-436c-9b42-bc265790f7eb",
+    "item_name": "هودي",
+    "category_name": "مكواة فقط",
+    "price": 35
+  },
+  {
+    "item_id": "9625e477-062e-4d86-8686-3083408d9468",
+    "item_name": "هودي",
+    "category_name": "غسيل و مكواة",
+    "price": 85
+  },
+  {
+    "item_id": "29ed5394-3bbe-493b-ba19-fcd480cdbab2",
+    "item_name": "بيجامة (قطعتين)",
+    "category_name": "مكواة فقط",
+    "price": 50
+  },
+  {
+    "item_id": "7a9ee21b-15e6-4aa6-88ec-e2f194f26d11",
+    "item_name": "بيجامة (قطعتين)",
+    "category_name": "غسيل و مكواة",
+    "price": 110
+  },
+  {
+    "item_id": "bfe835b9-600b-4b9b-a292-051ebce68364",
+    "item_name": "ترينج رياضي (قطعتين)",
+    "category_name": "مكواة فقط",
+    "price": 50
+  },
+  {
+    "item_id": "5858cdaf-18e7-45ed-beec-7cfb9f1aa2fb",
+    "item_name": "ترينج رياضي (قطعتين)",
+    "category_name": "غسيل و مكواة",
+    "price": 110
+  },
+  {
+    "item_id": "570c3e3d-008a-46eb-aba0-f5aaa0bda42c",
+    "item_name": "جاكيت جلد",
+    "category_name": "تنظيف جاف",
+    "price": " 270"
+  },
+  {
+    "item_id": "d1c05040-78c1-45e9-a140-16bcdfe17a75",
+    "item_name": "بدلة (قطعتين)",
+    "category_name": "مكواة فقط",
+    "price": 85
+  },
+  {
+    "item_id": "43722a61-293a-4e23-94f7-ed317c39fb42",
+    "item_name": "جاكيت بامب",
+    "category_name": "تنظيف جاف",
+    "price": "270"
+  },
+  {
+    "item_id": "fdf0e4fd-59a7-4bdd-8fbe-d98eac727fd8",
+    "item_name": "بدلة (3 قطع)",
+    "category_name": "مكواة فقط",
+    "price": 120
+  },
+  {
+    "item_id": "f4931118-c458-4884-9055-3a946d282bdb",
+    "item_name": "جاكيت بدلة",
+    "category_name": "مكواة فقط",
+    "price": 45
+  },
+  {
+    "item_id": "00e0822b-6492-45bf-9eae-6a350a999570",
+    "item_name": "متر السجاد العادي",
+    "category_name": "مفروشات",
+    "price": 35
+  },
+  {
+    "item_id": "4bec824d-4a46-4cbd-8ccd-cabbd4aacccc",
+    "item_name": "جاكيت بامب",
+    "category_name": "مكواة فقط",
+    "price": 55
+  },
+  {
+    "item_id": "5a3910d9-96f9-4bab-80ee-75c58ff1393d",
+    "item_name": "متر السجاد شاج أو فرو",
+    "category_name": "مفروشات",
+    "price": 45
+  },
+  {
+    "item_id": "20a3d239-81f4-4593-b024-5ab6b0f15ff2",
+    "item_name": "جاكيت جوخ",
+    "category_name": "مكواة فقط",
+    "price": 65
+  },
+  {
+    "item_id": "e16e8e28-3dd2-4d72-82be-5dc0815204ab",
+    "item_name": "بالطو طويل",
+    "category_name": "مكواة فقط",
+    "price": 65
+  },
+  {
+    "item_id": "9d2651f3-4850-464c-ac67-060077e81fe4",
+    "item_name": "فستان سواريه",
+    "category_name": "مكواة فقط",
+    "price": 120
+  },
+  {
+    "item_id": "de2ad9ca-ab33-4870-ad8a-1653de810731",
+    "item_name": "فستان زفاف",
+    "category_name": "مكواة فقط",
+    "price": null
+  },
+  {
+    "item_id": "29edb3e4-847e-47c4-9ad2-18251e3bf4b8",
+    "item_name": "طرحة",
+    "category_name": "غسيل ومكواة",
+    "price": "40"
+  },
+  {
+    "item_id": "bbc24f33-c0f3-4f1d-b1cd-761da99e776a",
+    "item_name": "كرافتة",
+    "category_name": "مكواة فقط",
+    "price": 15
+  },
+  {
+    "item_id": "b51606b4-ee78-48a7-87a3-eb096f4739ff",
+    "item_name": "طرحه",
+    "category_name": "مكواة فقط",
+    "price": 15
+  },
+  {
+    "item_id": "3809f324-06e6-4b96-b87e-2ad4c6798810",
+    "item_name": "بلوفر",
+    "category_name": "تنظيف جاف",
+    "price": 20
+  },
+  {
+    "item_id": "58dde42b-1e61-44a9-9175-b310de0a979a",
+    "item_name": "تونيك",
+    "category_name": "غسيل ومكواة",
+    "price": 150
+  },
+  {
+    "item_id": "70e4a74c-08b6-42b8-9c1c-d3ceb037656e",
+    "item_name": "روب ",
+    "category_name": "غسيل ومكواة",
+    "price": 160
+  },
+  {
+    "item_id": "baf28599-b578-4847-aa29-40eba157860c",
+    "item_name": "جاكيت ووتر بروف",
+    "category_name": "غسيل ومكواة",
+    "price": 145
+  },
+  {
+    "item_id": "18a1b0c5-d75c-49d4-8617-75bff8e7fc5d",
+    "item_name": "فيست",
+    "category_name": "مكواة فقط",
+    "price": 30
+  },
+  {
+    "item_id": "a46cd712-4adc-416b-8d90-3e96821ad7ac",
+    "item_name": "ملابس اطفال",
+    "category_name": "مكواة فقط",
+    "price": 12
+  },
+  {
+    "item_id": "8d6da6a5-d9e1-4fbc-a111-dee5351faeb5",
+    "item_name": "جيبه أطفال",
+    "category_name": "مكواة فقط",
+    "price": 15
+  },
+  {
+    "item_id": "5d6d034a-6b78-4e03-bcc0-c450ff5abf3c",
+    "item_name": "ملايه سرير",
+    "category_name": "مكواة فقط",
+    "price": 35
+  },
+  {
+    "item_id": "03273840-4fd8-4ce8-a760-6d6b1869e5e7",
+    "item_name": "ملابس إحرام",
+    "category_name": "مكواة فقط",
+    "price": 45
+  },
+  {
+    "item_id": "7a9ad369-7908-4a2e-94fb-07f24fde04d5",
+    "item_name": "شال",
+    "category_name": "مكواة فقط",
+    "price": 25
+  },
+  {
+    "item_id": "dc7e39cb-0ce1-4f32-b073-17af81532fa0",
+    "item_name": "جيبه جلد ",
+    "category_name": "مكواة فقط",
+    "price": 55
+  },
+  {
+    "item_id": "80888a51-2ece-4674-8d31-e2a1663d5627",
+    "item_name": "شورت",
+    "category_name": "مكواة فقط",
+    "price": 15
+  },
+  {
+    "item_id": "baa4124c-258a-4ba8-a3e0-0804d7cb79ba",
+    "item_name": "كاب",
+    "category_name": "مكواة فقط",
+    "price": 10
+  },
+  {
+    "item_id": "74c7c5c1-27b7-474d-9379-cbf02bedda40",
+    "item_name": "بالطو  صوف",
+    "category_name": "مكواة فقط",
+    "price": 85
+  },
+  {
+    "item_id": "dc3629ef-9f7e-4aa1-bf49-e9e7d58bb966",
+    "item_name": "جاكيت جينس",
+    "category_name": "مكواة فقط",
+    "price": 65
+  },
+  {
+    "item_id": "e5d98b5b-8230-4309-9e96-b622fde62f1f",
+    "item_name": "ملايه سرير كبير ",
+    "category_name": "مكواة فقط",
+    "price": 55
+  },
+  {
+    "item_id": "c37db82c-d6bb-4b9a-b509-eb5e8af28a01",
+    "item_name": "كيس مخدة",
+    "category_name": "مكواة فقط",
+    "price": 15
+  },
+  {
+    "item_id": "158fec5f-c89c-4133-96b1-7b5be6fe8a73",
+    "item_name": "ستارة ",
+    "category_name": "مكواة فقط",
+    "price": 20
+  },
+  {
+    "item_id": "d7f57aea-748f-420a-8cd8-a326de40248c",
+    "item_name": "نقاب ",
+    "category_name": "مكواة فقط",
+    "price": 15
+  },
+  {
+    "item_id": "6f6f870f-1b75-40c9-bfe5-06584534dc84",
+    "item_name": "فيست",
+    "category_name": "غسيل ومكواة",
+    "price": 60
+  },
+  {
+    "item_id": "c96928ef-1250-42f2-95ec-194061566cf2",
+    "item_name": "بدله 2 قطعه",
+    "category_name": "غسيل ومكواة",
+    "price": 180
+  },
+  {
+    "item_id": "f853c23d-4613-44a2-a29c-f3444a84a948",
+    "item_name": "جاكيت بدله",
+    "category_name": "غسيل ومكواة",
+    "price": 85
+  },
+  {
+    "item_id": "62532f77-4809-4708-a74b-5b5164897915",
+    "item_name": "كرافتة",
+    "category_name": "غسيل ومكواة",
+    "price": 35
+  },
+  {
+    "item_id": "4eb8bcaf-e0b9-45c7-b755-988359eed098",
+    "item_name": "تي شيرت داخلي",
+    "category_name": "غسيل ومكواة",
+    "price": 40
+  },
+  {
+    "item_id": "b0ea79ba-b2dc-46b0-a24d-61da9bc98a92",
+    "item_name": "فستان زفاف ",
+    "category_name": "غسيل ومكواة",
+    "price": null
+  },
+  {
+    "item_id": "4fcfc5e1-ad73-4c1c-ad36-378f3ac5506b",
+    "item_name": "ملايه صغيرة",
+    "category_name": "غسيل ومكواة",
+    "price": 85
+  },
+  {
+    "item_id": "07c3beee-bede-408b-881c-682373dbc46a",
+    "item_name": "ملايه كبيرة",
+    "category_name": "غسيل ومكواة",
+    "price": 125
+  },
+  {
+    "item_id": "6bb20c74-6470-429b-b5c5-08d3b46519fa",
+    "item_name": "فوطه كبيرة",
+    "category_name": "غسيل ومكواة",
+    "price": 85
+  },
+  {
+    "item_id": "50c70586-8191-43fc-a4f8-cfc72d7a6d52",
+    "item_name": "فوطه وسط",
+    "category_name": "غسيل ومكواة",
+    "price": 55
+  },
+  {
+    "item_id": "4b80ee4e-afa3-478b-a58c-86ef2a791280",
+    "item_name": "ملابس إحرام",
+    "category_name": "غسيل ومكواة",
+    "price": 90
+  },
+  {
+    "item_id": "441994f3-dfad-45fd-96f0-b869d98dc381",
+    "item_name": "شال",
+    "category_name": "غسيل ومكواة",
+    "price": 65
+  },
+  {
+    "item_id": "497a0488-2188-419e-ab02-e114fcad5db7",
+    "item_name": "جيبه جلد",
+    "category_name": "غسيل ومكواة",
+    "price": 150
+  },
+  {
+    "item_id": "48eff3e9-c405-4704-a939-323458a0a5c0",
+    "item_name": "شورت",
+    "category_name": "غسيل ومكواة",
+    "price": 15
+  },
+  {
+    "item_id": "d5d30aae-f56d-4702-a206-d212541cef1c",
+    "item_name": "كاب",
+    "category_name": "غسيل ومكواة",
+    "price": 40
+  },
+  {
+    "item_id": "997a9631-ea40-4335-930d-a7e069355f2f",
+    "item_name": "بالطو",
+    "category_name": "غسيل ومكواة",
+    "price": 150
+  },
+  {
+    "item_id": "3faf59b7-70e7-44ea-bc4f-680da8364138",
+    "item_name": "بالطو صوف",
+    "category_name": "غسيل ومكواة",
+    "price": 250
+  },
+  {
+    "item_id": "38394183-9c71-432b-beb6-94b153dd6604",
+    "item_name": "جاكيت",
+    "category_name": "غسيل ومكواة",
+    "price": 130
+  },
+  {
+    "item_id": "50db9d2f-77de-4a5b-8f80-88eade00f4fc",
+    "item_name": "جاكيت جينس",
+    "category_name": "غسيل ومكواة",
+    "price": 115
+  },
+  {
+    "item_id": "42df51f0-897e-4a89-8a9b-5667c1394611",
+    "item_name": "جاكيت جلد",
+    "category_name": "غسيل ومكواة",
+    "price": null
+  },
+  {
+    "item_id": "80c71879-7f46-4d17-bf23-f9d93cd5a3f8",
+    "item_name": "برا داخلي",
+    "category_name": "غسيل ومكواة",
+    "price": 45
+  },
+  {
+    "item_id": "955a8e81-2191-4225-95c8-d6caa9d6d807",
+    "item_name": "جوارب ",
+    "category_name": "غسيل ومكواة",
+    "price": 20
+  },
+  {
+    "item_id": "78df2056-1d63-4ac7-9ec1-140894c24d16",
+    "item_name": "ملابس داخليه",
+    "category_name": "غسيل ومكواة",
+    "price": 30
+  },
+  {
+    "item_id": "29579695-1cc6-490b-8fd2-707cb2d16f0d",
+    "item_name": "فستان سواريه",
+    "category_name": "غسيل ومكواة",
+    "price": null
+  },
+  {
+    "item_id": "2636e4d7-4899-44d6-81c5-9dcc2a3fecb7",
+    "item_name": "جاكيت أطفال",
+    "category_name": "غسيل ومكواة",
+    "price": 55
+  },
+  {
+    "item_id": "87b27bfc-0342-4920-8d7d-1016d1487f8b",
+    "item_name": "شورت أطفال",
+    "category_name": "غسيل ومكواة",
+    "price": 30
+  },
+  {
+    "item_id": "3f20e1f0-6f31-420a-ba7d-74210ea7fa15",
+    "item_name": "بلوفر/ سويتشيرت أطفال",
+    "category_name": "غسيل ومكواة",
+    "price": 40
+  },
+  {
+    "item_id": "42d1d038-a702-4aa1-9c55-4e3c52007f4f",
+    "item_name": "بنطلون أطفال",
+    "category_name": "غسيل ومكواة",
+    "price": 35
+  },
+  {
+    "item_id": "70c97e65-a5dd-4876-be6a-f92932d721b5",
+    "item_name": "ستارة",
+    "category_name": "غسيل ومكواة",
+    "price": null
+  },
+  {
+    "item_id": "a5f2063c-2929-4aa1-8b8a-4a31093c9028",
+    "item_name": "أنتريه",
+    "category_name": "مفروشات",
+    "price": null
+  },
+  {
+    "item_id": "a09aec53-fc3b-49d8-b114-80377dbd196a",
+    "item_name": "صالون",
+    "category_name": "مفروشات",
+    "price": null
+  },
+  {
+    "item_id": "cd6afc98-5b53-4f7a-9e4d-2241f0cc2c90",
+    "item_name": "سفرة",
+    "category_name": "مفروشات",
+    "price": null
+  },
+  {
+    "item_id": "fd6352b9-2431-4883-915c-50b388626da7",
+    "item_name": "2 ستارة بسعر واحدة",
+    "category_name": "عروض الشتاء",
+    "price": null
+  },
+  {
+    "item_id": "034c3c34-074f-4ff6-b007-0d50344bfe3a",
+    "item_name": "5 سجاد +2 سجاد من اختيارك ",
+    "category_name": "عروض الشتاء",
+    "price": null
+  },
+  {
+    "item_id": "09341b84-dd31-4371-a526-e41a36b69309",
+    "item_name": "7 قطع ملابس + قطعتين من اختيارك ",
+    "category_name": "عروض الشتاء",
+    "price": null
+  },
+  {
+    "item_id": "0ce50945-ac6c-4ce9-9284-b82d8c04fff0",
+    "item_name": "2 بطانيه + بطانيه من اختيارك ",
+    "category_name": "عروض الشتاء",
+    "price": null
+  }
+]
