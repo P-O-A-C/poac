@@ -1,91 +1,128 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f7f9">
-  <meta name="description" content="عملاء POAC وشركاء النجاح في الحلول الرقمية وتطوير الأعمال.">
-  <title>عملاؤنا | POAC</title>
-  <link rel="stylesheet" href="assets/our-clients.css">
+  <meta name="theme-color" content="#0b1728">
+  <meta name="description" content="POAC — Point of Attraction Customers. Digital experiences and business solutions for ambitious brands.">
+  <title>POAC | Point of Attraction Customers</title>
+  <link rel="preload" as="image" href="assets/clients/poac-intro-poster.jpg">
+  <link rel="stylesheet" href="assets/our-clients.css?v=20261130-v1">
+  <script defer src="assets/our-clients.js?v=20261130-v1"></script>
 </head>
 <body>
   <header class="site-header">
+    <a class="brand" href="#top" aria-label="POAC home">
       <span class="brand-mark">P</span>
-      <span class="brand-copy"><strong>POAC</strong><small>DIGITAL SOLUTIONS</small></span>
+      <span class="brand-copy"><strong>POAC</strong><small>POINT OF ATTRACTION CUSTOMERS</small></span>
     </a>
-      <a class="active" href="our-clients.html" aria-current="page">عملاؤنا</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open navigation"><span></span><span></span><span></span></button>
+    <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#clients">Clients</a>
+      <a href="#work">Our Work</a>
     </nav>
+    <a class="header-cta" href="https://wa.me/201005854115" target="_blank" rel="noopener noreferrer">START CONVERSATION <span aria-hidden="true">↗</span></a>
   </header>
 
-  <main>
-    <section class="hero">
-      <div class="hero-glow hero-glow-one" aria-hidden="true"></div>
-      <div class="hero-glow hero-glow-two" aria-hidden="true"></div>
-      <div class="hero-inner">
-        <p class="eyebrow"><span></span> POAC / OUR CLIENTS</p>
-        <h1>شركاء النجاح،<br><em>وقصص تستحق أن تُروى.</em></h1>
-        <p class="hero-description">نفخر بالعمل مع أنشطة تجارية متنوعة، ونعتز بالثقة التي منحتنا الفرصة للمساهمة في حضورها الرقمي وتطوير تجربتها.</p>
-        <div class="hero-foot">
-          <span class="hero-line"></span>
-          <span> نفخر بكل شراكة تبدأ بالثقة </span>
+  <main id="top">
+    <section class="hero section-shell" id="about">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> DIGITAL SOLUTIONS FOR AMBITIOUS BUSINESSES</p>
+        <h1>Make your business<br><em>impossible to ignore.</em></h1>
+        <p class="hero-text">POAC stands for <strong>Point of Attraction Customers</strong>. We create digital experiences that help businesses get noticed, connect with people, and move forward.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="https://wa.me/201005854115" target="_blank" rel="noopener noreferrer">START CONVERSATION <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="#work">Explore our work <span aria-hidden="true">↓</span></a>
         </div>
+        <div class="hero-proof"><span class="proof-line"></span><span>Strategy-minded. Design-led. Built for business.</span></div>
       </div>
-      <div class="hero-side-note" aria-hidden="true">BUILDING DIGITAL EXPERIENCES</div>
+      <div class="hero-art" aria-label="POAC digital solutions graphic">
+        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+        <div class="art-core"><span class="core-cross">✳</span><strong>POAC</strong><small>ATTRACT · ENGAGE · GROW</small></div>
+        <span class="floating-chip chip-one"><i></i> DIGITAL PRESENCE</span>
+        <span class="floating-chip chip-two"><i></i> CUSTOMER EXPERIENCE</span>
+        <span class="floating-chip chip-three">IDEAS → IMPACT</span>
+      </div>
+      <div class="hero-bottom"><span>01 / ABOUT POAC</span><span>SCROLL TO DISCOVER <b>↓</b></span></div>
     </section>
 
-    <section class="clients-section" aria-labelledby="clients-title">
-      <div class="section-heading">
-        <div>
-          <p class="section-kicker">THE PEOPLE BEHIND THE PROJECTS</p>
-          <h2 id="clients-title">عملاؤنا</h2>
-        </div>
-        <p>كل نشاط له هويته واحتياجاته.<br>ودورنا أن نصمم له الحل المناسب.</p>
+    <section class="intro-video section-shell" aria-labelledby="video-title">
+      <div class="video-copy">
+        <p class="section-kicker">A QUICK INTRODUCTION</p>
+        <h2 id="video-title">A little about<br><em>what moves us.</em></h2>
+        <p>Get to know POAC in a short visual introduction. Discover how thoughtful digital work can bring a business closer to its customers.</p>
+        <div class="video-meta"><span class="meta-ring">▶</span><span><strong>POAC INTRODUCTION</strong><small>Company overview</small></span></div>
       </div>
+      <div class="video-frame">
+        <video id="poac-intro-video" preload="metadata" playsinline poster="assets/clients/poac-intro-poster.jpg">
+          <source src="assets/clients/poac-intro.mp4" type="video/mp4">
+          Your browser does not support embedded video.
+        </video>
+        <button class="video-play" id="video-play" type="button" aria-label="Play POAC introduction video"><span>▶</span></button>
+        <div class="video-caption"><span>POAC / INTRO FILM</span><span>PLAY FILM <b>↗</b></span></div>
+      </div>
+    </section>
 
+    <section class="services section-shell" id="services">
+      <div class="section-heading">
+        <div><p class="section-kicker">WHAT WE DO</p><h2>Digital tools for<br><em>real-world growth.</em></h2></div>
+        <p>From the first impression to the everyday customer journey, we help businesses build a stronger digital presence.</p>
+      </div>
+      <div class="service-grid">
+        <article class="service-card"><span class="service-no">01</span><div class="service-icon icon-browser">⌘</div><h3>Business Websites</h3><p>Clear, responsive websites that introduce your brand and make it easier for customers to reach you.</p><a href="#work" aria-label="Explore business website projects">EXPLORE <b>↗</b></a></article>
+        <article class="service-card featured-service"><span class="service-no">02</span><div class="service-icon icon-systems">▦</div><h3>Digital Business Systems</h3><p>Practical ordering, service, and management experiences designed around the way your business works.</p><a href="#work" aria-label="Explore digital business systems">EXPLORE <b>↗</b></a></article>
+        <article class="service-card"><span class="service-no">03</span><div class="service-icon icon-customer">◎</div><h3>Customer Experience</h3><p>Useful digital touchpoints that keep your services accessible and your customers informed.</p><a href="#work" aria-label="Explore customer experience projects">EXPLORE <b>↗</b></a></article>
+      </div>
+    </section>
+
+    <section class="clients section-shell" id="clients">
+      <div class="clients-heading"><div><p class="section-kicker">TRUSTED PARTNERS</p><h2>Our clients.<br><em>Our shared progress.</em></h2></div><p>Every collaboration is a chance to make a business more visible, accessible, and connected.</p></div>
       <div class="client-grid">
         <article class="client-card client-dina">
-          <div class="card-topline"><span>01 / FOOD &amp; BEVERAGE</span><span class="card-dot"></span></div>
-          <div class="logo-stage dina-stage">
-            <img src="assets/clients/dina-corner-logo.png" alt="الشعار الأصلي لدينا كورنر" class="client-logo dina-logo">
-          </div>
-          <div class="card-content">
-            <div class="client-title-row">
-              <div><h3>Dina’s Corner</h3><p class="client-category">Healthy Bakery &amp; Café</p></div>
-              <span class="client-number">01</span>
-            </div>
-            <p class="client-description">مخبز وكافيه يقدم تجربة تجمع بين المنتجات الصحية والأجواء المميزة. ساهمت POAC في بناء حضور رقمي يساعد العملاء على اكتشاف المكان وخدماته.</p>
-            <a class="project-link" href="welcome.html">استكشف المشروع <span aria-hidden="true">↗</span></a>
-          </div>
+          <div class="client-logo-wrap"><img src="assets/clients/dina-corner-logo.png" alt="Dina's Corner official logo" loading="lazy"></div>
+          <div class="client-info"><span class="client-type">BAKERY &amp; CAFÉ</span><h3>Dina’s Corner</h3><p>A warm food and café brand with a digital experience for exploring the menu, discovering products, and reaching the business.</p><a href="welcome.html" target="_blank" rel="noopener noreferrer">VISIT PROJECT <b>↗</b></a></div>
+          <span class="client-index">CLIENT 01</span>
         </article>
-
         <article class="client-card client-grand">
-          <div class="card-topline"><span>02 / LAUNDRY SERVICES</span><span class="card-dot"></span></div>
-          <div class="logo-stage grand-stage">
-            <img src="assets/clients/grand-dry-clean-logo.png" alt="الشعار الأصلي لمغسلة جراند دراي كلين" class="client-logo grand-logo">
-          </div>
-          <div class="card-content">
-            <div class="client-title-row">
-              <div><h3>Grand Dry Clean</h3><p class="client-category">Laundry &amp; Dry Cleaning</p></div>
-              <span class="client-number">02</span>
-            </div>
-            <p class="client-description">مغسلة متخصصة في خدمات العناية بالملابس والتنظيف. طورت POAC واجهة رقمية تعرض الخدمات وتسهّل وصول العملاء إلى المعلومات والطلب.</p>
-            <a class="project-link" href="GrandDryClean/index.html">استكشف المشروع <span aria-hidden="true">↗</span></a>
-          </div>
+          <div class="client-logo-wrap"><img src="assets/clients/grand-dry-clean-logo.png" alt="Grand Dry Clean official logo" loading="lazy"></div>
+          <div class="client-info"><span class="client-type">LAUNDRY SERVICES</span><h3>Grand Dry Clean</h3><p>A service-focused website that presents laundry offerings and gives customers a direct path to explore and request services.</p><a href="GrandDryClean/index.html" target="_blank" rel="noopener noreferrer">VISIT PROJECT <b>↗</b></a></div>
+          <span class="client-index">CLIENT 02</span>
         </article>
       </div>
+    </section>
 
-      <div class="closing-note">
-        <span class="closing-symbol" aria-hidden="true">✳</span>
-        <div><strong>هل يمكن أن تكون قصتك القادمة هنا؟</strong><p>دعنا نتحدث عن الطريقة التي يمكن أن تساعد بها الحلول الرقمية نشاطك التجاري.</p></div>
-        <a href="index.html" class="closing-link" aria-label="العودة إلى موقع POAC">موقع POAC <span aria-hidden="true">↗</span></a>
+    <section class="work section-shell" id="work">
+      <div class="section-heading work-heading">
+        <div><p class="section-kicker">SELECTED WORK</p><h2>Made for the way<br><em>business happens.</em></h2></div>
+        <p>Explore live project views in desktop and mobile frames. Use the project links to open each customer experience in a new tab.</p>
       </div>
+      <article class="work-project">
+        <div class="work-project-head"><div><span class="work-label">01 / WEBSITE EXPERIENCE</span><h3>Dina’s Corner</h3></div><a href="welcome.html" target="_blank" rel="noopener noreferrer">OPEN LIVE WEBSITE ↗</a></div>
+        <div class="device-stage stage-dina">
+          <div class="desktop-device"><div class="browser-bar"><span class="browser-dots"><i></i><i></i><i></i></span><span class="browser-address">p-o-a-c.github.io / poac / welcome.html</span><span class="browser-menu">•••</span></div><iframe src="welcome.html" title="Dina's Corner desktop website preview" loading="lazy"></iframe></div>
+          <div class="phone-device"><div class="phone-speaker"></div><iframe src="menu.html" title="Dina's Corner mobile menu preview" loading="lazy"></iframe></div>
+        </div>
+        <div class="work-tags"><span>RESPONSIVE WEBSITE</span><span>MENU EXPERIENCE</span><span>WHATSAPP ORDERING</span></div>
+      </article>
+      <article class="work-project work-project-grand">
+        <div class="work-project-head"><div><span class="work-label">02 / SERVICE WEBSITE</span><h3>Grand Dry Clean</h3></div><a href="GrandDryClean/index.html" target="_blank" rel="noopener noreferrer">OPEN LIVE WEBSITE ↗</a></div>
+        <div class="device-stage stage-grand">
+          <div class="desktop-device"><div class="browser-bar"><span class="browser-dots"><i></i><i></i><i></i></span><span class="browser-address">p-o-a-c.github.io / poac / GrandDryClean</span><span class="browser-menu">•••</span></div><iframe src="GrandDryClean/index.html" title="Grand Dry Clean desktop website preview" loading="lazy"></iframe></div>
+          <div class="phone-device"><div class="phone-speaker"></div><iframe src="GrandDryClean/order.html" title="Grand Dry Clean mobile order preview" loading="lazy"></iframe></div>
+        </div>
+        <div class="work-tags"><span>SERVICE PRESENTATION</span><span>ORDER EXPERIENCE</span><span>MOBILE-FIRST DESIGN</span></div>
+      </article>
+    </section>
+
+    <section class="contact section-shell" id="contact">
+      <div class="contact-glow"></div>
+      <div class="contact-content"><p class="section-kicker">HAVE A PROJECT IN MIND?</p><h2>Let’s make your business<br><em>the point of attraction.</em></h2><p>Tell us what you are building. Let’s start a conversation about the right digital solution for your business.</p><a class="button button-light" href="https://wa.me/201005854115" target="_blank" rel="noopener noreferrer">START CONVERSATION <span>↗</span></a></div>
+      <div class="contact-mark"><span>POAC</span><small>POINT OF ATTRACTION CUSTOMERS</small><i>✳</i></div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <a class="footer-brand" href="index.html">POAC<span> · DIGITAL SOLUTIONS</span></a>
-    <p>© <span id="year">2026</span> POAC. جميع الحقوق محفوظة.</p>
-  </footer>
-  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <footer class="site-footer"><a class="footer-brand" href="#top">POAC <small>POINT OF ATTRACTION CUSTOMERS</small></a><span>Digital solutions shaped around your business.</span><a href="https://wa.me/201005854115" target="_blank" rel="noopener noreferrer">LET’S TALK ↗</a><small>© <span id="current-year"></span> POAC. All rights reserved.</small></footer>
 </body>
 </html>
