@@ -1,4 +1,4 @@
-const CACHE = "al-noor-loyalty-v4-menu-embedded-final";
+const CACHE = "al-noor-loyalty-v5-unified-login";
 const SHELL = [
   "./",
   "./index.html",

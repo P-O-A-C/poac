@@ -166,8 +166,7 @@ async function getStaffProfile() {
 async function guardRole(allowedRoles) {
   const session = await getSession();
   if (!session) {
-    const role = allowedRoles[0];
-    location.href = role === "customer" ? "customer-login.html" : role === "gm" ? "gm-login.html" : role === "admin" ? "admin-login.html" : "staff-login.html";
+    location.href = "../index.html";
     return null;
   }
 
@@ -184,10 +183,11 @@ async function guardRole(allowedRoles) {
 }
 
 function routeForRole(role) {
-  if (role === "admin") return "admin-dashboard.html";
-  if (role === "gm") return "gm-dashboard.html";
-  if (role === "staff") return "staff-scan.html";
-  return "customer-home.html";
+  if (role === "admin") return "admin/admin-dashboard.html";
+  if (role === "gm") return "gm/gm-dashboard.html";
+  if (role === "staff") return "staff/staff-scan.html";
+  if (role === "customer") return "customer/customer-home.html";
+  return null;
 }
 
 async function login(role) {
@@ -235,6 +235,52 @@ async function login(role) {
     if (msg) msg.textContent = e.message || "Login failed.";
   }
 }
+
+async function loginUnified() {
+  const identifier = $("email")?.value.trim();
+  const password = $("password")?.value;
+  const msg = $("msg");
+  if (!identifier || !password) {
+    if (msg) msg.textContent = "اكتب البريد الإلكتروني أو اسم المستخدم وكلمة المرور.";
+    return;
+  }
+
+  if (msg) msg.textContent = "جارٍ التحقق من بيانات الدخول…";
+
+  // Legacy customer accounts use a generated Supabase email based on username.
+  // Keep that mapping so existing customer accounts continue to work.
+  const candidates = identifier.includes("@")
+    ? [identifier.toLowerCase()]
+    : [`${identifier.toLowerCase().replace(/[^a-z0-9._-]/g, "")}@customer.alnoor.local`];
+
+  let authResult = null;
+  let authError = null;
+  for (const email of candidates) {
+    const result = await sb.auth.signInWithPassword({ email, password });
+    if (!result.error) {
+      authResult = result;
+      break;
+    }
+    authError = result.error;
+  }
+
+  if (!authResult) {
+    if (msg) msg.textContent = "بيانات الدخول غير صحيحة. راجع البريد الإلكتروني أو اسم المستخدم وكلمة المرور.";
+    return;
+  }
+
+  try {
+    const profile = await getProfile();
+    if (!profile || !profile.role) throw new Error("تعذر تحديد صلاحية الحساب. تواصل مع إدارة الكافيه.");
+    const destination = routeForRole(profile.role);
+    if (!destination) throw new Error("نوع الحساب غير مدعوم.");
+    location.href = destination;
+  } catch (e) {
+    await sb.auth.signOut();
+    if (msg) msg.textContent = e.message || "تعذر تسجيل الدخول.";
+  }
+}
+
 async function registerCustomer() {
   const name = $("name")?.value.trim();
   const usernameRaw = $("username")?.value.trim();
@@ -303,7 +349,7 @@ async function logout() {
 
   // Customer logout must stay inside the Customer portal.
   if (window.AL_NOOR_PORTAL === "customer") {
-    location.href = "customer-login.html";
+    location.href = "../index.html";
     return;
   }
 
@@ -1370,7 +1416,12 @@ async function init() {
   const page = document.body.dataset.page;
   bindCustomerNav(page);
   try {
-    if (page === "admin-login") {
+    if (page === "unified-login") {
+      $("loginBtn").onclick = loginUnified;
+      $("password").addEventListener("keydown", event => {
+        if (event.key === "Enter") loginUnified();
+      });
+    } else if (page === "admin-login") {
       $("loginBtn").onclick = () => login("admin");
     } else if (page === "admin-dashboard") {
       await loadAdminDashboard();

@@ -1,2 +1,63 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#073a2b"><link rel="manifest" href="manifest.webmanifest"><title>Al Noor Loyalty</title><link rel="stylesheet" href="assets/style.css"></head><body><main class="container"><div class="auth" style="min-height:calc(100vh - 48px);padding:0;background:transparent"><div class="authbox center"><div class="logo"><img class="official-logo" src="assets/al-noor-approved-logo.png" alt="AL NOOR BAKERY & CAFE"></div><h2>AL NOOR LOYALTY</h2><p class="sub">Good Food • Brighter Moments</p><div class="grid" style="margin-top:22px"><a class="btn primary block" href="customer/customer-login.html">CUSTOMER</a><a class="btn soft block" href="staff/staff-login.html">STAFF</a><a class="btn gold block" href="gm/gm-login.html">GM</a><a class="btn soft block" href="admin/admin-login.html">ADMIN</a></div><div class="note">Customer, Staff, GM and Admin are separate portals.</div></div></div></main><script src="assets/config.js"></script>
-<script src="assets/app.js?v=20261006-role-isolation"></script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));}</script></body></html>
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#21170f">
+<meta name="description" content="بوابة الولاء الموحدة للنور كافيه">
+<link rel="manifest" href="manifest.webmanifest">
+<title>النور كافيه | AL NOOR CAFE</title>
+<link rel="stylesheet" href="assets/style.css?v=20261130-unified-login">
+<style>
+:root{--noor-ink:#21170f;--noor-coffee:#382519;--noor-gold:#c9a45e;--noor-cream:#fbf7ef}
+body.noor-login{margin:0;min-height:100vh;background:radial-gradient(ellipse at 18% 15%,#68462b 0,transparent 38%),linear-gradient(135deg,#17110d,#342216 58%,#17110d);color:var(--noor-cream);font-family:Arial,Tahoma,sans-serif}
+.noor-shell{min-height:100vh;display:grid;place-items:center;padding:28px 18px;box-sizing:border-box;position:relative;overflow:hidden}
+.noor-shell:before,.noor-shell:after{content:"";position:absolute;width:340px;height:340px;border:1px solid #c9a45e24;border-radius:50%;pointer-events:none}
+.noor-shell:before{top:-190px;right:-110px}.noor-shell:after{bottom:-220px;left:-90px;width:440px;height:440px}
+.noor-card{position:relative;width:min(100%,440px);box-sizing:border-box;padding:38px 34px 30px;border:1px solid #c9a45e66;border-radius:26px;background:linear-gradient(160deg,#fffdf8 0%,#f4ead9 100%);color:#2b1d13;box-shadow:0 28px 90px #0008;text-align:center}
+.noor-logo{width:152px;height:112px;margin:0 auto 14px;display:grid;place-items:center}
+.noor-logo img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.noor-ar{font-size:30px;font-weight:800;letter-spacing:.2px;margin:0;color:#392518}
+.noor-en{direction:ltr;font-size:13px;letter-spacing:4px;font-weight:700;color:#98743b;margin:8px 0 6px}
+.noor-tag{font-size:13px;color:#806d5a;margin:0 0 26px}
+.noor-divider{height:1px;background:linear-gradient(90deg,transparent,#c9a45e,transparent);margin:0 0 24px}
+.noor-field{text-align:right;margin:0 0 16px}
+.noor-field label{display:block;font-size:13px;font-weight:700;color:#4c3829;margin:0 0 8px}
+.noor-field input{width:100%;height:51px;box-sizing:border-box;border:1px solid #dfd0b8;border-radius:12px;background:#fffdfa;padding:0 15px;font-size:15px;color:#2b1d13;outline:none;direction:ltr;text-align:left}
+.noor-field input:focus{border-color:#b18a48;box-shadow:0 0 0 3px #c9a45e24}
+.noor-submit{width:100%;height:52px;border:0;border-radius:12px;background:linear-gradient(100deg,#8d642c,#c9a45e);color:white;font-size:15px;font-weight:800;letter-spacing:.5px;cursor:pointer;box-shadow:0 8px 18px #8d642c33}
+.noor-submit:hover{filter:brightness(1.05)}
+.noor-message{min-height:22px;margin:12px 0 0;font-size:13px;color:#9b3529}
+.noor-foot{font-size:11px;color:#8a7866;margin:20px 0 0}
+@media(max-width:480px){.noor-shell{padding:16px}.noor-card{padding:30px 23px 24px;border-radius:22px}.noor-ar{font-size:27px}.noor-logo{width:136px;height:100px}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.105.0"></script>
+</head>
+<body class="noor-login" data-page="unified-login">
+<main class="noor-shell">
+  <section class="noor-card" aria-label="تسجيل الدخول">
+    <div class="noor-logo"><img src="assets/al-noor-approved-logo.png" alt="شعار النور كافيه"></div>
+    <h1 class="noor-ar">النور كافيه</h1>
+    <p class="noor-en">AL NOOR CAFE</p>
+    <p class="noor-tag">أهلاً بيك في عالم مكافآت النور</p>
+    <div class="noor-divider"></div>
+    <form id="loginForm" onsubmit="return false">
+      <div class="noor-field">
+        <label for="email">البريد الإلكتروني أو اسم المستخدم</label>
+        <input id="email" type="text" autocomplete="username" placeholder="Email or username" autocapitalize="none" required>
+      </div>
+      <div class="noor-field">
+        <label for="password">كلمة المرور</label>
+        <input id="password" type="password" autocomplete="current-password" placeholder="Password" required>
+      </div>
+      <button id="loginBtn" class="noor-submit" type="button">تسجيل الدخول</button>
+      <div id="msg" class="noor-message" role="status" aria-live="polite"></div>
+    </form>
+    <p class="noor-foot">بوابة دخول موحدة وآمنة لجميع أعضاء النور كافيه</p>
+  </section>
+</main>
+<script src="assets/config.js?v=20261130-unified-login"></script>
+<script src="assets/app.js?v=20261130-unified-login"></script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));}</script>
+</body>
+</html>
