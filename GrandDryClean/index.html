@@ -12,7 +12,7 @@
   <meta name="theme-color" content="#0A513A">
   <meta name="description" content="GRAND DRY CLEAN - نظافة وعناية وأناقة بخدمات الغسيل والتنظيف الجاف والمفروشات.">
   <title>POAC</title>
-  <link rel="stylesheet" href="css/customer.css?v=20261130-top-location-button-v1">
+  <link rel="stylesheet" href="css/customer.css?v=20261130-home-layout-v2">
 </head>
 <body>
   <div class="page-shell" id="top">
@@ -33,9 +33,7 @@
       </a>
     </header>
 
-    <main>
-      <section class="home-feature-grid" aria-label="الفيديو والفروع ووسائل الدفع">
-        <div class="home-media-column">
+    <main class="home-layout-v2">
       <section class="promo-slider" aria-label="عروض وخدمات GRAND DRY CLEAN" aria-roledescription="carousel">
         <div class="slides" id="promoSlides">
           <article class="promo-slide is-active" aria-hidden="false">
@@ -56,35 +54,39 @@
         </div>
       </section>
 
+      <div class="home-menu-actions" aria-label="اختيار قائمة الأسعار">
+        <a class="main-order-button" href="order.html" aria-label="استعرض المنيو بالأسعار العادية">
+          <strong>المنيو</strong>
+          <span class="menu-grid-icon" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        </a>
+        <a class="express-order-button" href="order.html?express=1" aria-label="افتح المنيو بالخدمة السريعة مع زيادة 30 بالمئة">
+          <span class="express-order-tag">+30%</span>
+          <strong>الخدمة السريعة</strong>
+          <small>المنيو كامل بزيادة 30%</small>
+        </a>
+      </div>
+
+      <div class="below-fold-contact">
+        <a href="https://wa.me/201037626070" target="_blank" rel="noopener noreferrer">تواصل معنا عبر واتساب</a>
+      </div>
+
+      <section class="payment-panel payment-panel-home" aria-label="وسائل الدفع">
+        <div class="home-panel-heading"><span class="heading-mark">◇</span><h2>وسائل الدفع</h2></div>
+        <div class="payment-stack">
+          <button class="payment-tile instapay-tile" type="button" data-copy-number="01037626070" aria-label="نسخ رقم InstaPay الخاص بالمغسلة">
+            <span class="payment-symbol">IP</span>
+            <span class="payment-copy"><strong>InstaPay</strong><small class="payment-copy-status" aria-live="polite">01037626070</small></span>
+          </button>
+          <a class="payment-tile vodafone-tile" href="https://vf.eg/vfcash?id=mt" target="_blank" rel="noopener noreferrer" data-wallet-number="01037626070" aria-label="نسخ رقم محفظة GRAND DRY CLEAN وفتح Vodafone Cash Send Money">
+            <span class="payment-symbol">V</span>
+            <span class="payment-copy"><strong>Vodafone Cash</strong></span>
+          </a>
+          <a class="payment-tile flash-tile" href="https://lets.useflash.app/pay/static/7065d967-aa0e-4ec7-b88e-3d19902ce120" target="_blank" rel="noopener noreferrer" aria-label="الدفع عبر Flash">
+            <span class="payment-symbol">F</span>
+            <strong>Flash</strong>
+          </a>
         </div>
-        <aside class="home-info-column" aria-label="الفروع ووسائل الدفع">
-          <section class="branches-panel" aria-labelledby="branchesHeading">
-            <div class="home-panel-heading"><span class="heading-mark">⌖</span><h2 id="branchesHeading">فروعنا</h2></div>
-            <div class="public-branches" id="publicBranches" aria-live="polite">
-              <p class="branches-loading">جارٍ تحميل الفروع…</p>
-            </div>
-          </section>
-          <section class="payment-panel" aria-label="وسائل الدفع">
-            <div class="home-panel-heading"><span class="heading-mark">◇</span><h2>وسائل الدفع</h2></div>
-            <div class="payment-stack">
-              <button class="payment-tile instapay-tile" type="button" data-copy-number="01037626070" aria-label="نسخ رقم InstaPay الخاص بالمغسلة">
-                <span class="payment-symbol">IP</span>
-                <span class="payment-copy"><strong>InstaPay</strong><small class="payment-copy-status" aria-live="polite"></small></span>
-              </button>
-              <a class="payment-tile vodafone-tile" href="https://vf.eg/vfcash?id=mt" target="_blank" rel="noopener noreferrer" data-wallet-number="01037626070" aria-label="نسخ رقم محفظة GRAND DRY CLEAN وفتح Vodafone Cash Send Money">
-                <span class="payment-symbol">V</span>
-                <span class="payment-copy"><strong>Vodafone Cash</strong></span>
-              </a>
-              <a class="payment-tile flash-tile" href="https://lets.useflash.app/pay/static/7065d967-aa0e-4ec7-b88e-3d19902ce120" target="_blank" rel="noopener noreferrer" aria-label="الدفع عبر Flash">
-                <span class="payment-symbol">F</span>
-                <strong>Flash</strong>
-              </a>
-            </div>
-          </section>
-        </aside>
       </section>
-
-
 
       <section class="benefits-strip" aria-label="مميزات GRAND DRY CLEAN">
         <div class="benefit-item">
@@ -104,26 +106,8 @@
           <b>توصيل سريع</b>
         </div>
       </section>
-
-
-
-      <div class="home-menu-actions" aria-label="اختيار قائمة الأسعار">
-        <a class="main-order-button" href="order.html" aria-label="استعرض المنيو بالأسعار العادية">
-          <strong>استعرض المنيو</strong>
-          <span class="services-arrow" aria-hidden="true">←</span>
-        </a>
-        <a class="express-order-button" href="order.html?express=1" aria-label="افتح المنيو بالخدمة السريعة مع زيادة 30 بالمئة">
-          <span class="express-order-tag">+30%</span>
-          <strong>الخدمة السريعة</strong>
-          <small>المنيو كامل بزيادة 30%</small>
-        </a>
-      </div>
-
-      <div class="below-fold-contact">
-        <a href="https://wa.me/201037626070" target="_blank" rel="noopener noreferrer">تواصل معنا عبر واتساب</a>
-      </div>
     </main>
   </div>
-<script src="js/customer.js?v=20261130-top-location-button-v1"></script>
+<script src="js/customer.js?v=20261130-home-layout-v2"></script>
 </body>
 </html>

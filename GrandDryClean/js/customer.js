@@ -5,37 +5,6 @@
   let dots = Array.from(document.querySelectorAll(".slider-dot"));
   const slider = document.querySelector(".promo-slider");
 
-  // Offline fallback matching the latest exported branch records.
-  const FALLBACK_BRANCHES = [
-  {
-    "id": "c8d9bc98-6699-43d2-8a3c-4775f726c3d8",
-    "name": "جراند دراي كلين (1) – كارفور جراند سيتي",
-    "phone": "01141262821",
-    "address": "زهراء المعادي، عمارة C10، جراند سيتي – معمار المرشدي، شارع السعادة، القاهرة، مصر",
-    "map_url": "https://maps.app.goo.gl/o4SEa5YtgdVmok287",
-    "is_active": true,
-    "sort_order": 10
-  },
-  {
-    "id": "bcbb92b6-4029-4ad1-b179-0bf7424c9e48",
-    "name": "جراند دراي كلين (2) – أمام شبانة",
-    "phone": "",
-    "address": "زهراء المعادي، عمارة 1، بلوك 42، الشطر الثامن، شارع الخمسين، أمام شبانة، القاهرة، مصر",
-    "map_url": "https://maps.app.goo.gl/3rMbgmgMvmLA5yym7",
-    "is_active": true,
-    "sort_order": 20
-  },
-  {
-    "id": "fe04f61e-d682-4b1f-9c93-249fd63e27e4",
-    "name": "التجمع حي البنفسج",
-    "phone": "01141262821",
-    "address": "2FM9+J8V امام مدرسة بدايه - هايبر كارفور البنفسج، التجمع الاول-حي البنفسج، محافظة القاهرة",
-    "map_url": "https://maps.app.goo.gl/bqkd76f4tntXbjje9",
-    "is_active": true,
-    "sort_order": 20
-  }
-];
-
   let activeSlide = 0;
   let rotationTimer = null;
   const rotationDelay = 2000;
@@ -105,65 +74,6 @@
       return url.protocol === "https:" || url.protocol === "http:" ? url.href : "";
     } catch (_) {
       return "";
-    }
-  }
-
-  function renderPublicBranches(rows) {
-    const container = document.getElementById("publicBranches");
-    if (!container) return;
-    container.replaceChildren();
-
-    if (!rows.length) {
-      const empty = document.createElement("p");
-      empty.className = "branches-empty";
-      empty.textContent = "سيتم إضافة بيانات الفروع قريبًا.";
-      container.append(empty);
-      return;
-    }
-
-    rows.forEach((branch) => {
-      const nameText = String(branch.name || "فرع GRAND DRY CLEAN").trim();
-      const mapUrl = safeWebUrl(branch.map_url) || (
-        branch.address
-          ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(String(branch.address))}`
-          : ""
-      );
-
-      // Compact branch button: show the branch name only; open its map on click.
-      const card = mapUrl ? document.createElement("a") : document.createElement("button");
-      card.className = "branch-public-card";
-      if (mapUrl) {
-        card.href = mapUrl;
-        card.target = "_blank";
-        card.rel = "noopener noreferrer";
-        card.setAttribute("aria-label", `عرض موقع ${nameText} على الخريطة`);
-      } else {
-        card.type = "button";
-        card.disabled = true;
-        card.setAttribute("aria-label", `${nameText} - الموقع غير متاح`);
-      }
-
-      const name = document.createElement("strong");
-      name.textContent = nameText;
-      card.append(name);
-      // Public branch cards intentionally show the branch name only.
-      // The full location remains available by opening the map link.
-      container.append(card);
-    });
-  }
-
-  async function loadPublicBranches() {
-    const container = document.getElementById("publicBranches");
-    if (!container) return;
-    try {
-      const rows = await readLocalJson("data/branches.json");
-      const activeRows = (Array.isArray(rows) ? rows : [])
-        .filter(row => row && row.is_active !== false)
-        .sort((a, b) => Number(a.sort_order || 0) - Number(b.sort_order || 0));
-      renderPublicBranches(activeRows.length ? activeRows : FALLBACK_BRANCHES);
-    } catch (error) {
-      console.warn("GRAND DRY CLEAN local branches unavailable; using bundled branch details:", error);
-      renderPublicBranches(FALLBACK_BRANCHES);
     }
   }
 
@@ -261,7 +171,6 @@
   showSlide(0);
   startRotation();
   loadManagedSlides();
-  loadPublicBranches();
   loadBusinessSettings();
 
 
