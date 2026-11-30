@@ -41,3 +41,93 @@
   .menu-toggle span{background:#62788b}
   .header-cta{font-size:6.5px;padding:9px 10px;gap:7px;letter-spacing:.055em}
 }
+
+
+/* Larger, static phone previews: show the actual mobile layout at a legible scale. */
+.device-stage{
+  min-height:490px;
+  grid-template-columns:minmax(0,1fr) 226px;
+  align-items:end;
+  gap:28px;
+  padding:24px 40px 14px 28px;
+}
+.phone-device{
+  width:216px;
+  height:450px;
+  border:7px solid #172737;
+  border-radius:34px;
+  padding:0;
+  background:#fff;
+  justify-self:center;
+  align-self:end;
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 18px 34px rgba(16,35,55,.22);
+}
+.phone-speaker{
+  top:7px;
+  width:48px;
+  height:7px;
+  border-radius:8px;
+}
+.phone-device iframe{
+  position:absolute;
+  top:17px;
+  left:9px;
+  display:block;
+  width:430px;
+  height:870px;
+  border:0;
+  background:#fff;
+  transform:scale(.46);
+  transform-origin:top left;
+  pointer-events:none;
+  scrollbar-width:none;
+}
+@media(max-width:980px){
+  .device-stage{
+    min-height:440px;
+    grid-template-columns:minmax(0,1fr) 202px;
+    gap:18px;
+    padding-inline:20px;
+  }
+  .phone-device{width:192px;height:404px;border-radius:30px}
+  .phone-device iframe{top:15px;left:8px;transform:scale(.409)}
+  .phone-speaker{top:6px;width:43px;height:6px}
+}
+@media(max-width:760px){
+  .device-stage{
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    gap:22px;
+    min-height:0;
+    padding:18px 14px 26px;
+  }
+  .desktop-device{
+    width:100%;
+    height:220px;
+    align-self:stretch;
+  }
+  .phone-device{
+    width:216px;
+    height:450px;
+    border-width:7px;
+    border-radius:34px;
+    align-self:center;
+    margin:0 auto;
+  }
+  .phone-device iframe{
+    top:17px;
+    left:9px;
+    width:430px;
+    height:870px;
+    transform:scale(.46);
+  }
+  .phone-speaker{top:7px;width:48px;height:7px}
+}
+@media(max-width:380px){
+  .phone-device{width:204px;height:425px;border-radius:31px}
+  .phone-device iframe{top:16px;left:8px;transform:scale(.434)}
+  .phone-speaker{top:6px;width:44px;height:6px}
+}
