@@ -7,7 +7,7 @@
 <meta name="description" content="بوابة الولاء الموحدة للنور كافيه">
 <link rel="manifest" href="manifest.webmanifest">
 <title>النور كافيه | AL NOOR CAFE</title>
-<link rel="stylesheet" href="assets/style.css?v=20261130-unified-login">
+<link rel="stylesheet" href="assets/style.css?v=20261130-unified-login-register">
 <style>
 :root{--noor-ink:#21170f;--noor-coffee:#382519;--noor-gold:#c9a45e;--noor-cream:#fbf7ef}
 body.noor-login{margin:0;min-height:100vh;background:radial-gradient(ellipse at 18% 15%,#68462b 0,transparent 38%),linear-gradient(135deg,#17110d,#342216 58%,#17110d);color:var(--noor-cream);font-family:Arial,Tahoma,sans-serif}
@@ -27,6 +27,10 @@ body.noor-login{margin:0;min-height:100vh;background:radial-gradient(ellipse at 
 .noor-field input:focus{border-color:#b18a48;box-shadow:0 0 0 3px #c9a45e24}
 .noor-submit{width:100%;height:52px;border:0;border-radius:12px;background:linear-gradient(100deg,#8d642c,#c9a45e);color:white;font-size:15px;font-weight:800;letter-spacing:.5px;cursor:pointer;box-shadow:0 8px 18px #8d642c33}
 .noor-submit:hover{filter:brightness(1.05)}
+.noor-register-wrap{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;margin:16px 0 2px;font-size:13px;color:#806d5a}
+.noor-register-link{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 18px;border:1px solid #b18a48;border-radius:11px;color:#795624;text-decoration:none;font-weight:800;background:#fffaf1;transition:background .15s,border-color .15s}
+.noor-register-link:hover{background:#f5ead7;border-color:#8d642c}
+.noor-register-link:focus-visible{outline:3px solid #c9a45e66;outline-offset:3px}
 .noor-message{min-height:22px;margin:12px 0 0;font-size:13px;color:#9b3529}
 .noor-foot{font-size:11px;color:#8a7866;margin:20px 0 0}
 @media(max-width:480px){.noor-shell{padding:16px}.noor-card{padding:30px 23px 24px;border-radius:22px}.noor-ar{font-size:27px}.noor-logo{width:136px;height:100px}}
@@ -51,13 +55,14 @@ body.noor-login{margin:0;min-height:100vh;background:radial-gradient(ellipse at 
         <input id="password" type="password" autocomplete="current-password" placeholder="Password" required>
       </div>
       <button id="loginBtn" class="noor-submit" type="button">تسجيل الدخول</button>
+      <div class="noor-register-wrap"><span>عميل جديد؟</span><a class="noor-register-link" href="customer/customer-register.html">إنشاء حساب جديد</a></div>
       <div id="msg" class="noor-message" role="status" aria-live="polite"></div>
     </form>
     <p class="noor-foot">بوابة دخول موحدة وآمنة لجميع أعضاء النور كافيه</p>
   </section>
 </main>
-<script src="assets/config.js?v=20261130-unified-login"></script>
-<script src="assets/app.js?v=20261130-unified-login"></script>
+<script src="assets/config.js?v=20261130-unified-login-register"></script>
+<script src="assets/app.js?v=20261130-unified-login-register"></script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));}</script>
 </body>
 </html>
