@@ -4,27 +4,29 @@
 <script src="../assets/github-only-cleanup.js?v=1"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#2D1912">
-  <meta name="description" content="GRAND DRY CLEAN - فرع التجمع الأول">
-  <title>GRAND DRY CLEAN | التجمع الأول</title>
-  <link rel="stylesheet" href="css/customer.css?v=20261130-location-header-left-v2">
+  <meta name="application-name" content="POAC">
+  <meta name="apple-mobile-web-app-title" content="POAC">
+  <link rel="manifest" href="manifest.webmanifest?v=poac-brand-20261130">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/poac-app-icon-192.png">
+  <link rel="apple-touch-icon" href="assets/poac-app-icon-192.png">
+  <meta name="theme-color" content="#0A513A">
+  <meta name="description" content="GRAND DRY CLEAN - نظافة وعناية وأناقة بخدمات الغسيل والتنظيف الجاف والمفروشات.">
+  <title>POAC</title>
+  <link rel="stylesheet" href="css/customer.css?v=20261126-instapay-copy-feedback-v2">
 </head>
-<body data-branch-id="fe04f61e-d682-4b1f-9c93-249fd63e27e4">
+<body>
   <div class="page-shell" id="top">
     <header class="brand-header">
-      <a class="brand-lockup" href="index.html" aria-label="GRAND DRY CLEAN الرئيسية">
+<a class="brand-lockup" href="index.html" aria-label="GRAND DRY CLEAN الرئيسية">
         <img class="brand-logo-image" src="assets/grand-dry-clean-logo.png" alt="شعار GRAND DRY CLEAN">
         <span class="brand-type"><strong>GRAND</strong><b>DRY CLEAN</b><small>المغسلة الفاخرة</small></span>
       </a>
-      <section class="branches-panel homepage-branches" aria-labelledby="branchesHeading">
-        
-        <div class="public-branches" id="publicBranches" aria-live="polite">
-          <p class="branches-loading">جارٍ تحميل الفروع…</p>
-        </div>
-      </section>
+
     </header>
 
     <main>
+      <section class="home-feature-grid" aria-label="الفيديو والفروع ووسائل الدفع">
+        <div class="home-media-column">
       <section class="promo-slider" aria-label="عروض وخدمات GRAND DRY CLEAN" aria-roledescription="carousel">
         <div class="slides" id="promoSlides">
           <article class="promo-slide is-active" aria-hidden="false">
@@ -37,6 +39,7 @@
             <img src="assets/gdc-slide-3.jpg" alt="ملابس ومناشف نظيفة ومرتبة" loading="lazy">
           </article>
         </div>
+
         <div class="slider-dots" id="sliderDots" aria-label="اختيار صورة العرض">
           <button class="slider-dot is-active" type="button" aria-label="الصورة 1" aria-current="true"></button>
           <button class="slider-dot" type="button" aria-label="الصورة 2" aria-current="false"></button>
@@ -44,43 +47,35 @@
         </div>
       </section>
 
-
-
-
-
-      <section class="home-menu-actions" aria-label="اختيار المنيو">
-        <button class="main-order-button" id="homeMenuButton" type="button">
-          <span class="services-arrow" aria-hidden="true">☷</span>
-          <strong>المنيو</strong>
-        </button>
-        <button class="express-order-button" id="homeExpressButton" type="button">
-          <span class="express-order-tag">+30%</span>
-          <strong>الخدمة السريعة</strong>
-          <small>زيادة 30% على أسعار الفرع</small>
-        </button>
-      </section>
-
-      <div class="home-whatsapp-contact">
-        <a href="https://wa.me/201037626070" target="_blank" rel="noopener noreferrer" aria-label="تواصل مع GRAND DRY CLEAN عبر واتساب">تواصل معنا عبر واتساب <span aria-hidden="true">↗</span></a>
-      </div>
-
-      <section class="payment-panel homepage-payment" aria-label="وسائل الدفع">
-        <div class="home-panel-heading payment-heading"><span class="heading-mark" aria-hidden="true">◇</span><h2>وسائل الدفع</h2></div>
-        <div class="payment-stack">
-          <button class="payment-tile instapay-tile" type="button" data-copy-number="01037626070" aria-label="نسخ رقم InstaPay الخاص بالمغسلة">
-            <span class="payment-symbol">IP</span>
-            <span class="payment-copy"><strong>InstaPay</strong><small class="payment-copy-status" aria-live="polite"></small></span>
-          </button>
-          <a class="payment-tile vodafone-tile" href="https://vf.eg/vfcash?id=mt" target="_blank" rel="noopener noreferrer" data-wallet-number="01037626070" aria-label="نسخ رقم محفظة GRAND DRY CLEAN وفتح Vodafone Cash Send Money">
-            <span class="payment-symbol">V</span>
-            <span class="payment-copy"><strong>Vodafone Cash</strong></span>
-          </a>
-          <a class="payment-tile flash-tile" href="https://lets.useflash.app/pay/static/7065d967-aa0e-4ec7-b88e-3d19902ce120" target="_blank" rel="noopener noreferrer" aria-label="الدفع عبر Flash">
-            <span class="payment-symbol">F</span>
-            <strong>Flash</strong>
-          </a>
         </div>
+        <aside class="home-info-column" aria-label="الفروع ووسائل الدفع">
+          <section class="branches-panel" aria-labelledby="branchesHeading">
+            <div class="home-panel-heading"><span class="heading-mark">⌖</span><h2 id="branchesHeading">فروعنا</h2></div>
+            <div class="public-branches" id="publicBranches" aria-live="polite">
+              <p class="branches-loading">جارٍ تحميل الفروع…</p>
+            </div>
+          </section>
+          <section class="payment-panel" aria-label="وسائل الدفع">
+            <div class="home-panel-heading"><span class="heading-mark">◇</span><h2>وسائل الدفع</h2></div>
+            <div class="payment-stack">
+              <button class="payment-tile instapay-tile" type="button" data-copy-number="01037626070" aria-label="نسخ رقم InstaPay الخاص بالمغسلة">
+                <span class="payment-symbol">IP</span>
+                <span class="payment-copy"><strong>InstaPay</strong><small class="payment-copy-status" aria-live="polite"></small></span>
+              </button>
+              <a class="payment-tile vodafone-tile" href="https://vf.eg/vfcash?id=mt" target="_blank" rel="noopener noreferrer" data-wallet-number="01037626070" aria-label="نسخ رقم محفظة GRAND DRY CLEAN وفتح Vodafone Cash Send Money">
+                <span class="payment-symbol">V</span>
+                <span class="payment-copy"><strong>Vodafone Cash</strong></span>
+              </a>
+              <a class="payment-tile flash-tile" href="https://lets.useflash.app/pay/static/7065d967-aa0e-4ec7-b88e-3d19902ce120" target="_blank" rel="noopener noreferrer" aria-label="الدفع عبر Flash">
+                <span class="payment-symbol">F</span>
+                <strong>Flash</strong>
+              </a>
+            </div>
+          </section>
+        </aside>
       </section>
+
+
 
       <section class="benefits-strip" aria-label="مميزات GRAND DRY CLEAN">
         <div class="benefit-item">
@@ -103,9 +98,24 @@
 
 
 
+      <div class="home-menu-actions" aria-label="اختيار قائمة الأسعار">
+        <a class="main-order-button" href="order.html" aria-label="استعرض المنيو بالأسعار العادية">
+          <strong>استعرض المنيو</strong>
+          <span class="services-arrow" aria-hidden="true">←</span>
+        </a>
+        <a class="express-order-button" href="order.html?express=1" aria-label="افتح المنيو بالخدمة السريعة مع زيادة 30 بالمئة">
+          <span class="express-order-tag">+30%</span>
+          <strong>الخدمة السريعة</strong>
+          <small>المنيو كامل بزيادة 30%</small>
+        </a>
+      </div>
 
+      <div class="below-fold-contact">
+        <a href="https://wa.me/201037626070" target="_blank" rel="noopener">تواصل معنا عبر واتساب</a>
+        <a href="https://maps.app.goo.gl/o4SEa5YtgdVmok287" target="_blank" rel="noopener">موقع المغسلة على الخريطة</a>
+      </div>
     </main>
   </div>
-  <script src="js/customer.js?v=20261129-location-and-order-v2"></script>
+<script src="js/customer.js?v=20261126-instapay-copy-feedback-v2"></script>
 </body>
 </html>
