@@ -64,39 +64,6 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--gold-light); ou
   color: #0753a4;
 }
 .brand-logo-image { display: block; width: 88px; height: 88px; flex: 0 0 88px; object-fit: contain; }
-
-/* Primary map shortcut: fixed in the upper-left of the customer header. */
-.top-location-button {
-  position: absolute;
-  z-index: 5;
-  top: 22px;
-  left: 18px;
-  width: 68px;
-  height: 68px;
-  display: grid;
-  place-items: center;
-  border: 3px solid var(--gold);
-  border-radius: 50%;
-  color: #fff;
-  background: linear-gradient(145deg, #08754d 0%, #00643f 52%, #064630 100%);
-  box-shadow: 0 4px 11px rgba(25, 44, 30, .24), inset 0 1px 3px rgba(255,255,255,.18);
-  transition: transform .16s ease, box-shadow .16s ease;
-}
-.top-location-button:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 6px 14px rgba(25, 44, 30, .28), inset 0 1px 3px rgba(255,255,255,.2);
-}
-.top-location-button:active { transform: scale(.97); }
-.top-location-button svg {
-  display: block;
-  width: 19px;
-  height: 19px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
 .brand-type { display: flex; flex-direction: column; align-items: flex-start; line-height: .94; }
 .brand-type strong { font: 800 25px/1 Georgia, "Times New Roman", serif; letter-spacing: 1px; color: #0753a4; }
 .brand-type b { margin-top: 3px; color: #078fc4; font: 800 19px/1.05 Georgia, "Times New Roman", serif; letter-spacing: .3px; }
@@ -118,9 +85,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--gold-light); ou
 .slides, .promo-slide { position: absolute; inset: 0; }
 .promo-slide { opacity: 0; visibility: hidden; transition: opacity .75s ease, visibility .75s ease; }
 .promo-slide.is-active { opacity: 1; visibility: visible; }
-.promo-slide img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: center; }
-.promo-slide:nth-child(2) img { object-position: 52% center; }
-.promo-slide:nth-child(3) img { object-position: 74% center; }
+.promo-slide img { width: 100%; height: 100%; display: block; object-fit: contain; object-position: center; cursor: zoom-in; background: #171717; }
 .slide-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(34, 18, 12, .30), rgba(35, 20, 14, .76) 38%, rgba(32, 17, 11, .43)); }
 .slide-copy {
   position: absolute;
@@ -200,6 +165,13 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--gold-light); ou
 .branch-public-card strong { display: block; max-width: 100%; color: var(--green); font-size: 12px; font-weight: 900; line-height: 1.45; white-space: normal; }
 .branch-public-card small { display: block; max-width: 100%; color: var(--muted); font-size: 9px; font-weight: 700; line-height: 1.5; text-align: right; }
 .branch-public-card:disabled { opacity: .62; cursor: default; box-shadow: none; }
+.branch-card-actions { display:flex; flex-wrap:wrap; gap:6px; width:100%; margin-top:5px; }
+.branch-card-actions a { display:inline-flex; align-items:center; justify-content:center; min-height:26px; padding:5px 8px; border-radius:7px; font-size:9px; font-weight:900; text-decoration:none; }
+.branch-menu-link { background:var(--green); color:#fff; border:1px solid var(--green); }
+.branch-express-link { background:#a52c24; color:#fff; border:1px solid #a52c24; }
+.branch-map-link { background:#fff; color:var(--green); border:1px solid rgba(7,84,58,.25); }
+.branch-card-actions a:hover,.branch-card-actions a:focus-visible { outline:2px solid rgba(211,161,61,.45); outline-offset:1px; }
+
 .branches-loading, .branches-empty { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.8; }
 .payment-stack { display: flex; flex-direction: column; align-items: center; gap: 7px; }
 .payment-tile { width: min(100%, 190px); box-sizing: border-box; min-height: 46px; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 7px 10px; border: 1px solid; border-radius: 12px; background: #fff; text-align: center; }
@@ -372,15 +344,8 @@ button.payment-tile:active { transform: translateY(1px); }
   .main-order-button { min-height: 88px; }
 }
 
-@media (max-width: 699px) {
-  .top-location-button { top: 18px; left: 12px; width: 60px; height: 60px; }
-  .top-location-button svg { width: 18px; height: 18px; }
-}
-
 @media (max-width: 370px) {
   .brand-header { height: 94px; padding-inline: 15px; }
-  .top-location-button { top: 19px; left: 10px; width: 54px; height: 54px; }
-  .top-location-button svg { width: 17px; height: 17px; }
   .brand-lockup { gap: 5px; }
   .brand-logo-image { width: 66px; height: 66px; flex-basis: 66px; }
   .brand-type strong { font-size: 20px; }
@@ -533,176 +498,553 @@ button.payment-tile:active { transform: translateY(1px); }
 }
 
 
-/* Homepage v2 — wide promotional slider, compact actions, horizontal payments. */
-.home-layout-v2 { display: flex; flex-direction: column; align-items: stretch; }
-.home-layout-v2 > .promo-slider {
-  width: calc(100% - 30px);
+/* Full-screen promotional image viewer */
+.gdc-viewer-open { overflow: hidden; }
+.gdc-image-viewer[hidden] { display: none !important; }
+.gdc-image-viewer { position: fixed; inset: 0; z-index: 99999; display: flex; align-items: center; justify-content: center; padding: 68px 64px 54px; background: rgba(0,0,0,.94); }
+.gdc-viewer-stage { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; overflow: auto; }
+.gdc-viewer-stage img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; transform-origin: center; transition: transform .15s ease; }
+.gdc-viewer-toolbar { position: absolute; z-index: 2; top: 12px; left: 14px; right: 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.gdc-viewer-tools { display: flex; align-items: center; gap: 8px; }
+.gdc-image-viewer button { min-width: 42px; min-height: 42px; border: 1px solid rgba(255,255,255,.45); border-radius: 12px; color: #fff; background: rgba(35,35,35,.88); font: 700 20px/1 Arial,sans-serif; cursor: pointer; }
+.gdc-image-viewer .gdc-viewer-close { font-size: 30px; }
+.gdc-image-viewer .gdc-viewer-zoom-reset { min-width: 64px; font-size: 13px; }
+.gdc-viewer-prev, .gdc-viewer-next { position: absolute; z-index: 2; top: 50%; transform: translateY(-50%); font-size: 32px !important; }
+.gdc-viewer-prev { left: 12px; }
+.gdc-viewer-next { right: 12px; }
+.gdc-viewer-counter { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); color: #fff; background: rgba(0,0,0,.55); padding: 6px 14px; border-radius: 20px; font: 600 13px Arial,sans-serif; }
+@media (max-width: 520px) { .gdc-image-viewer { padding: 66px 48px 52px; } .gdc-viewer-prev { left: 4px; } .gdc-viewer-next { right: 4px; } .gdc-image-viewer button { min-width: 38px; min-height: 38px; } }
+
+/* Mobile image fit: keep the complete promotional photo visible on phones. */
+@media screen and (max-width: 699px) {
+  .promo-slider .slides,
+  .promo-slider .promo-slide {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+  .promo-slider .promo-slide img {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain !important;
+    object-position: center center !important;
+    background: #f6eee2;
+  }
+}
+
+
+/* Homepage refinement: branch accordion on the right, payment row under the slider. */
+.home-media-column { flex-direction: column; gap: 12px; }
+.payment-under-slider { width: 100%; padding: 12px 14px; }
+.payment-under-slider .home-panel-heading { justify-content: center; margin-bottom: 9px; }
+.payment-under-slider .payment-stack { flex-direction: row; align-items: stretch; justify-content: space-between; gap: 9px; }
+.payment-under-slider .payment-tile { width: auto; min-width: 0; flex: 1 1 0; min-height: 48px; padding: 7px 8px; }
+.home-info-column { align-self: start; }
+.branches-panel { width: 100%; }
+.public-branches { display: flex; flex-direction: column; gap: 10px; }
+.branch-accordion-item { width: 100%; overflow: hidden; border: 1.5px solid rgba(217,168,63,.78); border-radius: 16px; background: linear-gradient(145deg,#fffdf8,#f6ecdf); box-shadow: 0 4px 11px rgba(61,38,18,.08); }
+.branch-public-card { width: 100%; min-height: 58px; display: grid; grid-template-columns: 28px minmax(0,1fr) 22px; align-items: center; gap: 8px; padding: 10px 13px; border: 0; border-radius: 0; background: transparent; box-shadow: none; text-align: right; }
+.branch-public-card strong { font-size: clamp(13px,1.7vw,17px); color: var(--green); }
+.branch-pin { display: grid; place-items: center; width: 27px; height: 27px; border-radius: 50%; color: #fff; background: #b9332d; font-size: 18px; }
+.branch-chevron { color: var(--green); font-size: 23px; line-height: 1; transition: transform .2s ease; }
+.branch-public-card[aria-expanded="true"] { color: #fff; background: var(--green); }
+.branch-public-card[aria-expanded="true"] strong,.branch-public-card[aria-expanded="true"] .branch-chevron { color: #fff; }
+.branch-public-card[aria-expanded="true"] .branch-chevron { transform: rotate(180deg); }
+.branch-card-actions { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 7px; padding: 9px 10px 11px; margin: 0; }
+.branch-card-actions[hidden] { display: none; }
+.branch-card-actions a { min-height: 43px; padding: 8px 5px; border-radius: 11px; font-size: clamp(10px,1.25vw,13px); }
+.branch-menu-link,.branch-express-link,.branch-map-link { display:flex; align-items:center; justify-content:center; }
+.branch-menu-link { background: #fff; color: var(--green); border: 1px solid rgba(7,84,58,.35); }
+.branch-express-link { background: #fff8eb; color: #a52c24; border: 1px solid rgba(217,168,63,.6); }
+.branch-map-link { background: var(--green); color: #fff; border: 1px solid var(--green); }
+@media (max-width:699px) {
+  .home-feature-grid { grid-template-columns: minmax(0,1.12fr) minmax(0,.88fr); gap: 10px; align-items: start; }
+  .home-media-column { gap: 8px; }
+  .home-media-column .promo-slider { min-height: 210px; aspect-ratio: 4 / 5; }
+  .branches-panel { padding: 9px; }
+  .public-branches { gap: 7px; }
+  .branch-public-card { min-height: 43px; grid-template-columns: 21px minmax(0,1fr) 16px; gap: 5px; padding: 7px 7px; }
+  .branch-public-card strong { font-size: clamp(10px,2.5vw,13px); }
+  .branch-pin { width: 21px; height: 21px; font-size: 14px; }
+  .branch-chevron { font-size: 18px; }
+  .branch-card-actions { gap: 4px; padding: 7px 6px 8px; }
+  .branch-card-actions a { min-height: 34px; font-size: clamp(8px,2vw,10px); padding: 5px 2px; }
+  .payment-under-slider { padding: 8px 7px; }
+  .payment-under-slider .home-panel-heading { margin-bottom: 6px; }
+  .payment-under-slider .home-panel-heading h2 { font-size: 12px; }
+  .payment-under-slider .payment-stack { gap: 4px; }
+  .payment-under-slider .payment-tile { min-height: 36px; gap: 4px; padding: 4px 3px; border-radius: 8px; }
+  .payment-under-slider .payment-symbol { width: 19px; height: 19px; flex-basis: 19px; font-size: 8px; }
+  .payment-under-slider .payment-tile strong { font-size: clamp(7px,1.9vw,10px); }
+}
+@media (max-width:390px) {
+  .home-feature-grid { width: calc(100% - 18px); grid-template-columns: minmax(0,1.02fr) minmax(0,.98fr); gap: 6px; }
+  .branches-panel { padding: 6px; }
+  .home-panel-heading h2 { font-size: 12px; }
+  .branch-public-card { grid-template-columns: 18px minmax(0,1fr) 13px; gap: 3px; padding-inline: 5px; }
+  .branch-public-card strong { font-size: 9px; }
+  .branch-card-actions a { font-size: 8px; }
+}
+
+
+/* GRAND DRY CLEAN homepage - full-width slider, location-only branches and bottom actions. */
+.promo-slider {
+  width: calc(100% - 40px);
   max-width: 1120px;
-  height: clamp(170px, 29vw, 235px);
+  height: clamp(176px, 37vw, 292px);
   min-height: 0;
-  aspect-ratio: 2.8 / 1;
-  margin: 8px auto 0;
-  border-radius: 19px;
+  aspect-ratio: auto;
+  margin: 18px auto 0;
+  border-radius: 24px;
 }
-.home-layout-v2 .slides,
-.home-layout-v2 .promo-slide { position: absolute; }
-.home-layout-v2 .slider-dots { bottom: 9px; gap: 7px; }
-.home-layout-v2 .slider-dot { width: 9px; height: 9px; }
-
-.home-layout-v2 .home-menu-actions {
-  width: calc(100% - 30px);
+.promo-slider .slides, .promo-slider .promo-slide { position: absolute; inset: 0; width: 100%; height: 100%; }
+.promo-slider .promo-slide img { width: 100%; height: 100%; object-fit: cover !important; object-position: center !important; background: #e9ddce; }
+.slider-dots { bottom: 12px; }
+.homepage-branches {
+  width: calc(100% - 40px);
   max-width: 1120px;
-  margin: 16px auto 10px;
-  gap: 10px;
+  margin: 22px auto 0;
+  padding: 14px 16px 16px;
+  border-radius: 22px;
 }
-.home-layout-v2 .home-menu-actions .main-order-button,
-.home-layout-v2 .home-menu-actions .express-order-button {
-  min-height: 60px;
-  border-radius: 16px;
-}
-.home-layout-v2 .home-menu-actions .main-order-button {
-  justify-content: center;
-  gap: 9px;
-}
-.home-layout-v2 .home-menu-actions .main-order-button strong {
-  font-size: clamp(16px, 3vw, 20px);
-}
-.menu-grid-icon {
-  width: 30px;
-  height: 30px;
-  flex: 0 0 30px;
+.homepage-branches > .home-panel-heading { justify-content: center; margin-bottom: 13px; }
+.homepage-branches > .home-panel-heading h2 { font-size: clamp(20px, 4vw, 26px); }
+.homepage-branches .heading-mark { order: 2; }
+.public-branches { display: flex; flex-direction: column; gap: 10px; }
+.branch-location-card {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  grid-template-rows: repeat(3, 1fr);
-  gap: 2px;
-  place-content: center;
-  padding: 6px;
-  border-radius: 50%;
-  color: var(--green);
-  background: linear-gradient(140deg, #ffe59b, #dca632);
+  grid-template-columns: minmax(0, 1fr) 1px 116px;
+  align-items: center;
+  min-height: 70px;
+  padding: 7px 12px;
+  border: 1.5px solid rgba(217,168,63,.92);
+  border-radius: 40px;
+  background: linear-gradient(110deg, #fffdf9 0%, #f8efe2 100%);
+  box-shadow: 0 4px 11px rgba(61,38,18,.08);
+  direction: ltr;
 }
-.menu-grid-icon i { display: block; border-radius: 1px; background: currentColor; }
-.home-layout-v2 .express-order-button strong { font-size: clamp(15px, 3vw, 19px); }
-.home-layout-v2 .express-order-button small { font-size: clamp(9px, 2vw, 11px); }
-.home-layout-v2 .express-order-tag { font-size: 10px; }
-
-.home-layout-v2 .below-fold-contact {
-  margin: 0 auto 9px;
-  padding: 0 12px;
-  min-height: 15px;
-}
-.home-layout-v2 .below-fold-contact a { font-size: 9px; font-weight: 700; }
-
-.home-layout-v2 .payment-panel-home {
-  width: calc(100% - 30px);
-  max-width: 1120px;
-  min-width: 0;
-  margin: 0 auto;
-  padding: 9px 10px 10px;
-  border: 1px solid rgba(217,168,63,.62);
-  border-radius: 17px;
-  background: linear-gradient(145deg, #fffaf2, #f1e5d5);
-  box-shadow: 0 7px 17px rgba(61,38,18,.10);
-}
-.home-layout-v2 .payment-panel-home .home-panel-heading {
-  justify-content: center;
-  margin: 0 0 7px;
-  gap: 8px;
-}
-.home-layout-v2 .payment-panel-home .home-panel-heading h2 { font-size: 16px; }
-.home-layout-v2 .payment-panel-home .heading-mark { width: 23px; height: 23px; font-size: 16px; }
-.home-layout-v2 .payment-panel-home .payment-stack {
+.branch-location-name { min-width: 0; padding: 4px 12px; color: var(--green); font-size: clamp(15px, 3.5vw, 23px); font-weight: 900; text-align: center; direction: rtl; line-height: 1.4; }
+.branch-location-divider { width: 1px; height: 48px; background: rgba(199,151,75,.72); }
+.branch-location-link {
+  min-height: 52px;
   display: flex;
-  flex-direction: row;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 900;
   direction: rtl;
-  align-items: stretch;
-  justify-content: stretch;
-  gap: 8px;
-  width: 100%;
 }
-.home-layout-v2 .payment-panel-home .payment-tile,
-.home-layout-v2 .payment-panel-home button.payment-tile {
-  width: 0;
-  min-width: 0;
-  min-height: 44px;
-  flex: 1 1 0;
-  padding: 6px 5px;
-  gap: 6px;
-  border-radius: 12px;
+.branch-location-link svg { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.branch-location-link:hover { color: #b27e1b; }
+.branch-location-unavailable { color: var(--muted); font-size: 11px; font-weight: 800; text-align: center; }
+.homepage-payment {
+  width: calc(100% - 40px);
+  max-width: 1120px;
+  margin: 16px auto 0;
+  padding: 13px 16px 15px;
+  border-radius: 22px;
 }
-.home-layout-v2 .payment-panel-home .payment-symbol {
-  width: 23px;
-  height: 23px;
-  flex-basis: 23px;
-  border-radius: 50%;
-  font-size: 9px;
+.homepage-payment .payment-heading { justify-content: center; margin-bottom: 10px; }
+.homepage-payment .payment-heading h2 { font-size: clamp(18px, 3.7vw, 25px); }
+.homepage-payment .payment-stack { flex-direction: row; align-items: stretch; justify-content: center; gap: 12px; }
+.homepage-payment .payment-tile { width: auto; min-width: 0; flex: 1 1 0; max-width: 260px; min-height: 58px; padding: 8px 12px; border-radius: 16px; }
+.homepage-payment .payment-tile strong { font-size: clamp(11px, 2.5vw, 17px); }
+.homepage-payment .payment-symbol { width: 34px; height: 34px; flex-basis: 34px; border-radius: 50%; font-size: 13px; }
+.benefits-strip { max-width: 1060px; }
+.home-menu-actions { width: calc(100% - 40px); max-width: 900px; margin: 24px auto 30px; gap: 16px; }
+.home-menu-actions .main-order-button, .home-menu-actions .express-order-button { min-height: 90px; border-radius: 21px; }
+.home-menu-actions .main-order-button { color: var(--gold-light); background: linear-gradient(110deg, #07543a, #003a27); }
+.home-menu-actions .main-order-button .services-arrow { width: 42px; height: 42px; flex-basis: 42px; font-size: 28px; }
+.home-menu-actions .express-order-button { border-width: 2px; }
+.branch-picker-open { overflow: hidden; }
+.branch-picker-overlay[hidden] { display: none !important; }
+.branch-picker-overlay {
+  position: fixed; inset: 0; z-index: 100000;
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px; background: rgba(24,18,12,.58); backdrop-filter: blur(4px);
 }
-.home-layout-v2 .payment-panel-home .payment-tile strong { font-size: clamp(9px, 1.8vw, 12px); }
-.home-layout-v2 .payment-panel-home .payment-copy-status { font-size: 8px; }
-
-.home-layout-v2 .benefits-strip {
-  width: calc(100% - 44px);
-  max-width: 1100px;
-  min-height: 80px;
-  margin: 12px auto 18px;
-  padding: 5px 2px;
-  border-radius: 18px;
+.branch-picker-dialog {
+  width: min(100%, 430px); max-height: min(80vh, 620px); overflow: auto;
+  padding: 19px; border: 1.5px solid var(--gold); border-radius: 23px;
+  background: linear-gradient(145deg, #fffdf8, #f3e7d7);
+  box-shadow: 0 18px 55px rgba(0,0,0,.25); direction: rtl;
 }
-.home-layout-v2 .benefit-item { gap: 2px; }
-.home-layout-v2 .benefit-item svg { width: 35px; height: 35px; stroke-width: 1.8; }
-.home-layout-v2 .benefit-item b { font-size: clamp(9px, 2vw, 12px); }
-
-.brand-header { height: 86px; padding: 6px 72px; }
-.brand-logo-image { width: 66px; height: 66px; flex-basis: 66px; }
-.brand-type strong { font-size: 22px; }
-.brand-type b { font-size: 16px; }
-.brand-type small { margin-top: 4px; font-size: 10px; }
-.top-location-button { top: 14px; left: 14px; width: 56px; height: 56px; border-width: 2px; }
-.top-location-button svg { width: 17px; height: 17px; }
-
+.branch-picker-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.branch-picker-header h2 { margin: 0; color: var(--green); font-size: 21px; font-weight: 900; }
+.branch-picker-close { width: 36px; height: 36px; border: 1px solid rgba(217,168,63,.65); border-radius: 50%; color: var(--green); background: #fff; font-size: 25px; line-height: 1; cursor: pointer; }
+#branchPickerDescription { margin: 7px 0 14px; color: var(--muted); font-size: 12px; font-weight: 700; line-height: 1.8; }
+.branch-picker-options { display: grid; gap: 8px; }
+.branch-picker-option { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 54px; padding: 10px 14px; border: 1px solid rgba(217,168,63,.8); border-radius: 13px; color: var(--green); background: #fffdfa; font-size: 15px; text-decoration: none; }
+.branch-picker-option span { font-size: 21px; color: #bd8b2e; }
+.branch-picker-option:hover, .branch-picker-option:focus-visible { border-color: var(--green); background: #f3f8f3; }
 @media (min-width: 700px) {
-  .page-shell { max-width: 900px; }
-  .brand-header { height: 92px; }
-  .brand-logo-image { width: 70px; height: 70px; flex-basis: 70px; }
-  .top-location-button { top: 16px; left: 18px; }
-  .home-layout-v2 > .promo-slider { height: 255px; margin-top: 10px; }
-  .home-layout-v2 .home-menu-actions { margin-top: 17px; }
-  .home-layout-v2 .home-menu-actions .main-order-button,
-  .home-layout-v2 .home-menu-actions .express-order-button { min-height: 68px; }
-  .home-layout-v2 .payment-panel-home { padding: 10px 12px 12px; }
-  .home-layout-v2 .payment-panel-home .payment-tile,
-  .home-layout-v2 .payment-panel-home button.payment-tile { min-height: 48px; }
-  .home-layout-v2 .benefits-strip { min-height: 92px; }
+  .promo-slider { height: 300px; }
+  .branch-location-card { min-height: 78px; }
+  .homepage-payment .payment-tile { min-height: 64px; }
 }
-@media (max-width: 480px) {
-  .brand-header { height: 82px; padding-inline: 65px; }
-  .brand-logo-image { width: 59px; height: 59px; flex-basis: 59px; }
-  .brand-type strong { font-size: 20px; }
-  .brand-type b { font-size: 15px; }
-  .brand-type small { font-size: 9px; }
-  .top-location-button { top: 13px; left: 12px; width: 54px; height: 54px; }
-  .home-layout-v2 > .promo-slider { width: calc(100% - 24px); height: clamp(160px, 36vw, 190px); margin-top: 8px; border-radius: 16px; }
-  .home-layout-v2 .home-menu-actions { width: calc(100% - 24px); margin-top: 13px; gap: 8px; }
-  .home-layout-v2 .home-menu-actions .main-order-button,
-  .home-layout-v2 .home-menu-actions .express-order-button { min-height: 58px; padding-inline: 7px; border-radius: 14px; }
-  .home-layout-v2 .home-menu-actions .main-order-button strong,
-  .home-layout-v2 .express-order-button strong { font-size: 14px; }
-  .home-layout-v2 .express-order-button small { font-size: 8px; }
-  .home-layout-v2 .home-menu-actions .main-order-button .menu-grid-icon { width: 27px; height: 27px; flex-basis: 27px; padding: 5px; }
-  .home-layout-v2 .below-fold-contact { margin-bottom: 7px; }
-  .home-layout-v2 .payment-panel-home { width: calc(100% - 24px); padding: 8px; border-radius: 15px; }
-  .home-layout-v2 .payment-panel-home .home-panel-heading h2 { font-size: 14px; }
-  .home-layout-v2 .payment-panel-home .payment-stack { gap: 6px; }
-  .home-layout-v2 .payment-panel-home .payment-tile,
-  .home-layout-v2 .payment-panel-home button.payment-tile { min-height: 42px; padding-inline: 4px; gap: 4px; border-radius: 10px; }
-  .home-layout-v2 .payment-panel-home .payment-symbol { width: 21px; height: 21px; flex-basis: 21px; }
-  .home-layout-v2 .payment-panel-home .payment-tile strong { font-size: 9px; }
-  .home-layout-v2 .benefits-strip { width: calc(100% - 38px); min-height: 76px; margin-top: 11px; border-radius: 15px; }
-  .home-layout-v2 .benefit-item svg { width: 31px; height: 31px; }
-  .home-layout-v2 .benefit-item b { font-size: 9px; }
+@media (max-width: 699px) {
+  .promo-slider { width: calc(100% - 28px); height: clamp(170px, 43vw, 245px); margin-top: 14px; border-radius: 20px; }
+  .homepage-branches, .homepage-payment { width: calc(100% - 28px); padding: 11px 10px 12px; border-radius: 19px; }
+  .homepage-branches { margin-top: 16px; }
+  .public-branches { gap: 8px; }
+  .branch-location-card { grid-template-columns: minmax(0,1fr) 1px 82px; min-height: 62px; padding: 5px 7px; border-radius: 30px; }
+  .branch-location-name { padding: 4px 5px; font-size: clamp(14px, 3.7vw, 18px); }
+  .branch-location-divider { height: 42px; }
+  .branch-location-link { min-height: 46px; font-size: 11px; }
+  .branch-location-link svg { width: 22px; height: 22px; }
+  .homepage-payment { margin-top: 13px; }
+  .homepage-payment .payment-stack { gap: 7px; }
+  .homepage-payment .payment-tile { min-height: 48px; padding: 6px 6px; gap: 5px; border-radius: 12px; }
+  .homepage-payment .payment-symbol { width: 27px; height: 27px; flex-basis: 27px; font-size: 10px; }
+  .homepage-payment .payment-tile strong { font-size: clamp(8px, 2.5vw, 12px); }
+  .benefits-strip { width: calc(100% - 36px); margin-top: 14px; min-height: 102px; }
+  .benefit-item svg { width: 36px; height: 36px; }
+  .benefit-item b { font-size: clamp(9px, 2.5vw, 12px); }
+  .home-menu-actions { width: calc(100% - 36px); margin: 19px auto 26px; gap: 9px; }
+  .home-menu-actions .main-order-button, .home-menu-actions .express-order-button { min-height: 78px; border-radius: 17px; padding-inline: 7px; }
+  .home-menu-actions .main-order-button strong, .home-menu-actions .express-order-button strong { font-size: clamp(13px, 3.8vw, 17px); }
+  .home-menu-actions .main-order-button .services-arrow { width: 32px; height: 32px; flex-basis: 32px; font-size: 22px; }
+  .home-menu-actions .express-order-button small { font-size: clamp(8px, 2.2vw, 10px); }
+  .express-order-tag { font-size: 9px; padding: 2px 7px 3px; }
 }
-@media (max-width: 340px) {
-  .home-layout-v2 .payment-panel-home .payment-stack { gap: 4px; }
-  .home-layout-v2 .payment-panel-home .payment-symbol { display: none; }
-  .home-layout-v2 .payment-panel-home .payment-tile strong { font-size: 8px; }
+@media (max-width: 360px) {
+  .branch-location-card { grid-template-columns: minmax(0,1fr) 1px 70px; }
+  .branch-location-name { font-size: 13px; }
+  .homepage-payment .payment-stack { gap: 5px; }
+  .homepage-payment .payment-tile { padding-inline: 3px; }
+  .homepage-payment .payment-tile strong { font-size: 8px; }
+  .homepage-payment .payment-symbol { width: 23px; height: 23px; flex-basis: 23px; }
+  .home-menu-actions { width: calc(100% - 26px); gap: 6px; }
+  .home-menu-actions .main-order-button, .home-menu-actions .express-order-button { min-height: 72px; }
+}
+
+
+/* 2026-11-29: make branch map control clearly actionable */
+.branch-location-link { display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:34px; padding:6px 10px; border-radius:999px; color:#fff; background:#087348; text-decoration:none; font-weight:700; }
+.branch-location-link svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.branch-location-link span { display:inline; font-size:12px; }
+@media (max-width:520px) { .branch-location-link { min-height:30px; padding:5px 8px; gap:4px; } .branch-location-link span { font-size:10px; } }
+
+
+/* Small external WhatsApp contact link below the home order buttons */
+.home-whatsapp-contact {
+  display: flex;
+  justify-content: center;
+  margin: 7px 0 13px;
+  text-align: center;
+}
+.home-whatsapp-contact a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #477b58;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  opacity: .9;
+}
+.home-whatsapp-contact a span {
+  font-size: 10px;
+}
+.home-whatsapp-contact a:focus-visible {
+  outline: 2px solid #477b58;
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+/* Compact branch location control: reduce its visual weight and footprint. */
+.branch-location-card {
+  grid-template-columns: minmax(0, 1fr) 1px 76px;
+  min-height: 60px;
+  padding: 5px 9px;
+}
+.branch-location-divider { height: 38px; }
+.branch-location-link {
+  width: 66px;
+  min-height: 30px;
+  justify-self: center;
+  flex-direction: row;
+  gap: 4px;
+  padding: 4px 6px;
+  border-radius: 999px;
+  font-size: 10px;
+  line-height: 1.1;
+}
+.branch-location-link svg { width: 15px; height: 15px; flex: 0 0 15px; }
+.branch-location-link span { font-size: 9px; white-space: nowrap; }
+@media (max-width: 699px) {
+  .branch-location-card { grid-template-columns: minmax(0,1fr) 1px 62px; min-height: 54px; padding: 4px 7px; }
+  .branch-location-divider { height: 32px; }
+  .branch-location-link { width: 56px; min-height: 26px; gap: 3px; padding: 3px 4px; }
+  .branch-location-link svg { width: 13px; height: 13px; flex-basis: 13px; }
+  .branch-location-link span { font-size: 8px; }
+}
+@media (max-width: 360px) {
+  .branch-location-card { grid-template-columns: minmax(0,1fr) 1px 54px; }
+  .branch-location-link { width: 50px; }
+  .branch-location-link span { font-size: 7px; }
+}
+
+/* 2026-11-30: remove branch heading and make branch cards more compact. */
+.homepage-branches { padding-top: 9px; padding-bottom: 9px; }
+.branch-location-card { min-height: 48px; padding: 3px 8px; border-radius: 26px; }
+.branch-location-name { padding: 2px 8px; font-size: clamp(13px, 2.8vw, 19px); line-height: 1.2; }
+.branch-location-divider { height: 30px; }
+@media (max-width: 699px) {
+  .homepage-branches { padding-top: 7px; padding-bottom: 7px; }
+  .branch-location-card { min-height: 44px; padding: 3px 6px; border-radius: 23px; }
+  .branch-location-name { padding: 2px 5px; font-size: clamp(12px, 3.2vw, 16px); }
+  .branch-location-divider { height: 27px; }
+}
+
+
+/* Final homepage branch presentation: remove the branches label/ornament. */
+.homepage-branches > .home-panel-heading,
+.homepage-branches .home-panel-heading { display:none !important; }
+/* Keep each location control compact while preserving a full clickable map link. */
+.branch-location-card { min-height:44px; padding:3px 7px; }
+.branch-location-divider { height:27px; }
+.branch-location-link { width:54px; min-height:27px; gap:2px; padding:2px 3px; text-decoration:none; cursor:pointer; }
+.branch-location-link svg { width:13px; height:13px; flex:0 0 13px; }
+.branch-location-link span { font-size:8px; white-space:nowrap; }
+@media (max-width:520px) {
+  .branch-location-card { grid-template-columns:minmax(0,1fr) 1px 54px; min-height:42px; padding:3px 6px; }
+  .branch-location-link { width:50px; min-height:25px; }
+  .branch-location-link span { font-size:7px; }
+}
+
+
+/* 2026-11-30: compact branch/location row above the homepage slider. */
+.homepage-branches {
+  width: calc(100% - 40px);
+  max-width: 1120px;
+  margin: 8px auto 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.homepage-branches .public-branches { gap: 0 !important; }
+.homepage-branches .branch-location-card {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  min-height: 38px !important;
+  padding: 0 4px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  direction: rtl !important;
+}
+.homepage-branches .branch-location-name {
+  flex: 1 1 auto;
+  padding: 0 6px !important;
+  text-align: right !important;
+  font-size: clamp(13px, 3.2vw, 17px) !important;
+  line-height: 1.25 !important;
+}
+.homepage-branches .branch-location-divider { display: none !important; }
+.homepage-branches .branch-location-link {
+  flex: 0 0 auto;
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 3px !important;
+  width: auto !important;
+  min-width: 0 !important;
+  min-height: 25px !important;
+  padding: 3px 7px !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  color: #087348 !important;
+  background: rgba(8,115,72,.08) !important;
+  font-size: 9px !important;
+  font-weight: 800 !important;
+  text-decoration: none !important;
+}
+.homepage-branches .branch-location-link svg { width: 13px !important; height: 13px !important; }
+.homepage-branches .branch-location-link span { font-size: 9px !important; white-space: nowrap; }
+.promo-slider { margin-top: 8px !important; }
+@media (max-width: 520px) {
+  .homepage-branches { width: calc(100% - 48px); margin-top: 5px !important; }
+  .homepage-branches .branch-location-card { min-height: 34px !important; }
+  .homepage-branches .branch-location-link { min-height: 23px !important; padding: 2px 6px !important; }
+  .homepage-branches .branch-location-link svg { width: 12px !important; height: 12px !important; }
+  .homepage-branches .branch-location-link span { font-size: 8px !important; }
+  .promo-slider { margin-top: 7px !important; }
+}
+
+
+/* Mobile branch control: one small button reveals the branch name and map link. */
+.homepage-branches .branch-location-card {
+  display: flex !important; align-items: center !important; justify-content: flex-start !important;
+  min-height: 0 !important; padding: 0 !important; border: 0 !important; background: transparent !important;
+  box-shadow: none !important;
+}
+.homepage-branches .branch-location-toggle { display: none; }
+.homepage-branches .branch-location-details { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; }
+.homepage-branches .branch-location-details[hidden] { display: none !important; }
+@media (max-width: 520px) {
+  .homepage-branches { width: auto !important; margin: 3px 18px 0 !important; }
+  .homepage-branches .branch-location-card { justify-content: center !important; }
+  .homepage-branches .branch-location-toggle {
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    min-height: 27px; padding: 4px 11px; border: 0; border-radius: 999px;
+    background: rgba(8,115,72,.09); color: #075b3b; font: inherit; font-size: 11px;
+    font-weight: 700; line-height: 1; box-shadow: none; cursor: pointer;
+  }
+  .homepage-branches .branch-location-toggle svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2; transition: transform .18s ease; }
+  .homepage-branches .branch-location-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .homepage-branches .branch-location-details {
+    width: auto; margin-inline-start: 8px; padding: 4px 0; gap: 8px;
+    justify-content: center;
+  }
+  .homepage-branches .branch-location-name { font-size: 12px !important; padding: 0 !important; }
+  .homepage-branches .branch-location-link { min-height: 23px !important; padding: 2px 6px !important; }
+  .homepage-branches .branch-location-link span { font-size: 8px !important; }
+}
+
+
+/* Location-only branch control: no branch label, reveal toggle, or card frame. */
+.homepage-branches .branch-location-card {
+  display: flex !important; align-items: center !important; justify-content: center !important;
+  min-height: 0 !important; width: auto !important; padding: 0 !important;
+  border: 0 !important; background: transparent !important; box-shadow: none !important;
+}
+.homepage-branches .branch-location-link {
+  display: inline-flex !important; align-items: center !important; justify-content: center !important;
+  width: 28px !important; min-width: 28px !important; height: 28px !important; min-height: 28px !important;
+  padding: 0 !important; margin: 0 !important; border: 0 !important; border-radius: 50% !important;
+  background: transparent !important; color: #087348 !important; box-shadow: none !important;
+  text-decoration: none !important; cursor: pointer;
+}
+.homepage-branches .branch-location-link svg {
+  display: block !important; width: 18px !important; height: 18px !important;
+  fill: none !important; stroke: currentColor !important; stroke-width: 1.9 !important;
+}
+.homepage-branches .branch-location-link span { display: none !important; }
+.homepage-branches .branch-location-toggle,
+.homepage-branches .branch-location-details { display: none !important; }
+
+
+/* 2026-11-30: prominent green location button at the upper-left of every branch header. */
+.brand-header { position: relative !important; }
+.brand-header .homepage-branches {
+  position: absolute !important;
+  left: 14px !important;
+  right: auto !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  z-index: 8 !important;
+  display: block !important;
+  width: 76px !important;
+  max-width: 76px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.brand-header .homepage-branches .public-branches,
+.brand-header .homepage-branches .branch-location-card {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 76px !important;
+  min-height: 76px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.brand-header .homepage-branches .branch-location-link {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 70px !important;
+  min-width: 70px !important;
+  height: 70px !important;
+  min-height: 70px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 3px solid #d9b24b !important;
+  border-radius: 50% !important;
+  color: #ffffff !important;
+  background: #087348 !important;
+  box-shadow: 0 3px 9px rgba(0,0,0,.22) !important;
+  text-decoration: none !important;
+  -webkit-tap-highlight-color: transparent;
+}
+.brand-header .homepage-branches .branch-location-link svg {
+  display: block !important;
+  width: 43px !important;
+  height: 43px !important;
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 2.5 !important;
+}
+@media (max-width: 520px) {
+  .brand-header .homepage-branches {
+    left: 10px !important;
+    width: 72px !important;
+    max-width: 72px !important;
+  }
+  .brand-header .homepage-branches .public-branches,
+  .brand-header .homepage-branches .branch-location-card {
+    width: 72px !important;
+    min-height: 72px !important;
+  }
+  .brand-header .homepage-branches .branch-location-link {
+    width: 66px !important;
+    min-width: 66px !important;
+    height: 66px !important;
+    min-height: 66px !important;
+  }
+  .brand-header .homepage-branches .branch-location-link svg {
+    width: 41px !important;
+    height: 41px !important;
+    stroke-width: 2.6 !important;
+  }
+}
+
+
+/* 2026-12-02: place one large green map button inside every branch header. */
+.brand-header .homepage-branches .home-panel-heading,
+.brand-header .homepage-branches .branch-location-name,
+.brand-header .homepage-branches .branch-location-divider {
+  display: none !important;
+}
+.brand-header .homepage-branches .public-branches {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0 !important;
+  width: 76px !important;
+  min-height: 76px !important;
+}
+.brand-header .homepage-branches .branch-location-card {
+  display: flex !important;
+  width: 76px !important;
+  min-height: 76px !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+@media (max-width: 520px) {
+  .brand-header .homepage-branches .public-branches,
+  .brand-header .homepage-branches .branch-location-card {
+    width: 72px !important;
+    min-height: 72px !important;
+  }
 }
