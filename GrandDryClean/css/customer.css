@@ -1048,3 +1048,104 @@ button.payment-tile:active { transform: translateY(1px); }
     min-height: 72px !important;
   }
 }
+
+
+/* 2026-12-02: compact mobile payment cards and center WhatsApp below the order buttons. */
+@media (max-width: 699px) {
+  .homepage-payment {
+    width: calc(100% - 36px) !important;
+    max-width: 480px !important;
+    margin: 10px auto 0 !important;
+    padding: 9px 8px 10px !important;
+    border-radius: 15px !important;
+  }
+  .homepage-payment .payment-heading {
+    justify-content: center !important;
+    margin: 0 0 7px !important;
+  }
+  .homepage-payment .payment-heading h2 {
+    font-size: 14px !important;
+  }
+  .homepage-payment .payment-stack {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 5px !important;
+    width: 100% !important;
+  }
+  .homepage-payment .payment-stack > .payment-tile {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 0 !important;
+    min-height: 39px !important;
+    max-width: none !important;
+    padding: 4px 5px !important;
+    gap: 4px !important;
+    border-radius: 10px !important;
+    box-sizing: border-box !important;
+  }
+  .homepage-payment .payment-stack > .instapay-tile {
+    width: 76px !important;
+    flex-basis: 76px !important;
+  }
+  .homepage-payment .payment-stack > .vodafone-tile {
+    width: 100px !important;
+    flex-basis: 100px !important;
+  }
+  .homepage-payment .payment-stack > .flash-tile {
+    width: 68px !important;
+    flex-basis: 68px !important;
+  }
+  .homepage-payment .payment-symbol {
+    width: 21px !important;
+    height: 21px !important;
+    flex: 0 0 21px !important;
+    font-size: 9px !important;
+    border-radius: 50% !important;
+  }
+  .homepage-payment .payment-tile strong {
+    font-size: 9px !important;
+    line-height: 1.15 !important;
+    white-space: nowrap !important;
+  }
+  .homepage-payment .payment-copy {
+    min-width: 0 !important;
+    gap: 1px !important;
+  }
+  .homepage-payment .payment-copy-status {
+    font-size: 8px !important;
+  }
+  .home-whatsapp-contact {
+    width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 5px auto 9px !important;
+    text-align: center !important;
+  }
+  .home-whatsapp-contact a {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin-inline: auto !important;
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+  }
+}
+
+@media (max-width: 360px) {
+  .homepage-payment {
+    width: calc(100% - 30px) !important;
+    padding: 8px 6px 9px !important;
+  }
+  .homepage-payment .payment-stack { gap: 4px !important; }
+  .homepage-payment .payment-stack > .instapay-tile { width: 70px !important; flex-basis: 70px !important; }
+  .homepage-payment .payment-stack > .vodafone-tile { width: 94px !important; flex-basis: 94px !important; }
+  .homepage-payment .payment-stack > .flash-tile { width: 64px !important; flex-basis: 64px !important; }
+  .homepage-payment .payment-tile strong { font-size: 8px !important; }
+  .homepage-payment .payment-symbol { width: 19px !important; height: 19px !important; flex-basis: 19px !important; }
+}
