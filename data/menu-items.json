@@ -1225,7 +1225,7 @@
   },
   {
     "id": "35ef97db-9080-4d72-a9fe-15c23967e5e8",
-    "category_id": "163123c2-b1cf-41a3-90d3-1c67000765e4",
+    "category_id": "72b85249-35fd-4fc0-83ac-639ce5806d8a",
     "name": "Espresso",
     "description": "",
     "price": 50,
@@ -1242,7 +1242,7 @@
   },
   {
     "id": "dc21ddd6-33a7-41db-aa7a-be6bfa1d5a54",
-    "category_id": "163123c2-b1cf-41a3-90d3-1c67000765e4",
+    "category_id": "72b85249-35fd-4fc0-83ac-639ce5806d8a",
     "name": "americano",
     "description": "",
     "price": 75,
@@ -1259,7 +1259,7 @@
   },
   {
     "id": "6371201a-1b2f-45fe-ae01-539c9faa04e3",
-    "category_id": "163123c2-b1cf-41a3-90d3-1c67000765e4",
+    "category_id": "72b85249-35fd-4fc0-83ac-639ce5806d8a",
     "name": "Latte",
     "description": "",
     "price": 100,
@@ -1276,9 +1276,9 @@
   },
   {
     "id": "b0c45d51-aa4e-4077-8e56-d6b74579e37a",
-    "category_id": "163123c2-b1cf-41a3-90d3-1c67000765e4",
+    "category_id": "72b85249-35fd-4fc0-83ac-639ce5806d8a",
     "name": "cappuccino",
-    "description": "بسكويت الماتشا المحلي بالشوكلت",
+    "description": "",
     "price": 100,
     "price_display": null,
     "image_url": "images/admin-uploads/20261203175222-7b5184cd-cappuccino.jpg",
@@ -1293,7 +1293,7 @@
   },
   {
     "id": "9bac3c9a-7d1f-444f-95e6-a4ed660e85c7",
-    "category_id": "163123c2-b1cf-41a3-90d3-1c67000765e4",
+    "category_id": "72b85249-35fd-4fc0-83ac-639ce5806d8a",
     "name": "cortado",
     "description": "",
     "price": "85",
@@ -1310,7 +1310,7 @@
   },
   {
     "id": "aca58b91-27fe-404e-8b0b-4effbb7eb2b9",
-    "category_id": "163123c2-b1cf-41a3-90d3-1c67000765e4",
+    "category_id": "72b85249-35fd-4fc0-83ac-639ce5806d8a",
     "name": "Vanilla Latte",
     "description": "",
     "price": 130,
@@ -1327,7 +1327,7 @@
   },
   {
     "id": "45ad55a0-b3ab-4f39-8af8-a42e112c5546",
-    "category_id": "163123c2-b1cf-41a3-90d3-1c67000765e4",
+    "category_id": "72b85249-35fd-4fc0-83ac-639ce5806d8a",
     "name": "Caramel Latte",
     "description": "",
     "price": 130,
@@ -1344,7 +1344,7 @@
   },
   {
     "id": "dba16f44-a0fc-45fd-881a-08bc93927814",
-    "category_id": "163123c2-b1cf-41a3-90d3-1c67000765e4",
+    "category_id": "72b85249-35fd-4fc0-83ac-639ce5806d8a",
     "name": "Vanilla cappuccino",
     "description": "",
     "price": 130,
@@ -1361,7 +1361,7 @@
   },
   {
     "id": "c475cb4f-b541-4e64-9a11-3d57ec8094ad",
-    "category_id": "163123c2-b1cf-41a3-90d3-1c67000765e4",
+    "category_id": "72b85249-35fd-4fc0-83ac-639ce5806d8a",
     "name": "Caramel cappuccino",
     "description": "",
     "price": 130,
