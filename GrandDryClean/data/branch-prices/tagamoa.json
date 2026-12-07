@@ -177,7 +177,7 @@
     "item_id": "300fb80e-70ec-43fb-9225-56ed75bc6fe0",
     "item_name": "سويت شيرت",
     "category_name": "مكواة فقط",
-    "price": 35
+    "price": 30
   },
   {
     "item_id": "1dc06fc1-7bca-4264-bd3b-4615cf891046",
@@ -369,7 +369,7 @@
     "item_id": "5d6d034a-6b78-4e03-bcc0-c450ff5abf3c",
     "item_name": "ملايه سرير",
     "category_name": "مكواة فقط",
-    "price": 35
+    "price": 55
   },
   {
     "item_id": "03273840-4fd8-4ce8-a760-6d6b1869e5e7",
@@ -639,18 +639,18 @@
     "item_id": "034c3c34-074f-4ff6-b007-0d50344bfe3a",
     "item_name": "5 سجاد +2 سجاد من اختيارك ",
     "category_name": "عروض الشتاء",
-    "price": null
+    "price": "متر السجاد العادى 35"
   },
   {
     "item_id": "09341b84-dd31-4371-a526-e41a36b69309",
     "item_name": "7 قطع ملابس + قطعتين من اختيارك ",
     "category_name": "عروض الشتاء",
-    "price": null
+    "price": "السعر الاساسي للقطعه"
   },
   {
     "item_id": "0ce50945-ac6c-4ce9-9284-b82d8c04fff0",
     "item_name": "2 بطانيه + بطانيه من اختيارك ",
     "category_name": "عروض الشتاء",
-    "price": null
+    "price": "135 ( مقاس فردى )"
   }
 ]
