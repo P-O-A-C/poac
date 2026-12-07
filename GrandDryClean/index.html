@@ -12,33 +12,36 @@
   <!-- أزرار التواصل والسوشيال ميديا -->
   <style>
     .gdc-quick-actions {
-      width: min(100% - 24px, 920px);
-      margin: 22px auto;
+      width: min(100% - 24px, 760px);
+      margin: 18px auto 20px;
     }
 
     .gdc-quick-actions .home-panel-heading {
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
+    /* بطاقات التواصل أصغر ومتمركزة لتتناسب مع إيقاع الصفحة */
     .gdc-quick-actions-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-      align-items: stretch;
+      grid-template-columns: repeat(3, minmax(0, 96px));
+      justify-content: center;
+      gap: 8px;
+      align-items: start;
     }
 
     .gdc-quick-action {
       display: block;
       width: 100%;
+      max-width: 96px;
       min-width: 0;
-      padding: 4px;
-      border: 1px solid rgba(45, 25, 18, .14);
-      border-radius: 17px;
+      padding: 3px;
+      border: 1px solid rgba(45, 25, 18, .12);
+      border-radius: 14px;
       background: linear-gradient(180deg, #fff 0%, #fbfaf8 100%);
       color: inherit;
       text-decoration: none;
       cursor: pointer;
-      box-shadow: 0 2px 8px rgba(45, 25, 18, .07);
+      box-shadow: 0 2px 7px rgba(45, 25, 18, .06);
       -webkit-tap-highlight-color: transparent;
       transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
       appearance: none;
@@ -49,8 +52,8 @@
     .gdc-quick-action:hover,
     .gdc-quick-action:focus-visible {
       transform: translateY(-2px);
-      border-color: rgba(183, 146, 83, .48);
-      box-shadow: 0 5px 13px rgba(45, 25, 18, .12);
+      border-color: rgba(183, 146, 83, .42);
+      box-shadow: 0 4px 10px rgba(45, 25, 18, .10);
       outline: none;
     }
 
@@ -64,8 +67,50 @@
       height: auto;
       aspect-ratio: 1 / 1;
       object-fit: contain;
-      border-radius: 12px;
+      border-radius: 10px;
       background: #fff;
+    }
+
+    .gdc-vodafone-image-tile {
+      display: block;
+      width: min(100%, 184px);
+      margin: 0 auto;
+      padding: 4px;
+      border: 1px solid rgba(45, 25, 18, .12);
+      border-radius: 14px;
+      background: #fff;
+      box-shadow: 0 2px 7px rgba(45, 25, 18, .06);
+      text-decoration: none;
+      overflow: hidden;
+    }
+
+    .gdc-vodafone-image-tile img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #fff;
+    }
+
+    /* تثبيت ظهور صور الدفع حتى لا تتعارض معها قواعد customer.css العامة */
+    .gdc-quick-actions .gdc-quick-action img,
+    .homepage-payment .payment-stack .gdc-vodafone-image-tile img {
+      display: block !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      width: 100% !important;
+      height: auto !important;
+      max-width: 100% !important;
+      max-height: none !important;
+      min-height: 0 !important;
+      object-fit: contain !important;
+    }
+
+    .gdc-vodafone-image-tile:focus-visible {
+      outline: 2px solid rgba(183, 146, 83, .65);
+      outline-offset: 3px;
     }
 
     .gdc-quick-action.is-unconfigured {
@@ -93,14 +138,27 @@
 
     @media (min-width: 760px) {
       .gdc-quick-actions-grid {
-        grid-template-columns: repeat(6, minmax(0, 1fr));
-        gap: 12px;
+        grid-template-columns: repeat(6, minmax(0, 108px));
+        gap: 10px;
+      }
+
+      .gdc-quick-action {
+        max-width: 108px;
       }
     }
 
     @media (max-width: 360px) {
       .gdc-quick-actions-grid {
+        grid-template-columns: repeat(3, minmax(0, 88px));
         gap: 6px;
+      }
+
+      .gdc-quick-action {
+        max-width: 88px;
+      }
+
+      .gdc-vodafone-image-tile {
+        width: min(100%, 168px);
       }
     }
   </style>
@@ -152,7 +210,7 @@
         </a>
       </section>
 
-      <!-- ضع مجلد images بجوار index.html مباشرة؛ يحتوي على صور الأزرار الست -->
+      <!-- ضع مجلد images بجوار index.html مباشرة؛ يحتوي على صور أزرار التواصل والدفع -->
       <section class="gdc-quick-actions" aria-label="التواصل ومتابعة GRAND DRY CLEAN">
         <div class="home-panel-heading">
           <span class="heading-mark" aria-hidden="true">✦</span>
@@ -174,9 +232,9 @@
             <span class="gdc-sr-only">Flash</span>
           </a>
 
-          <button class="gdc-quick-action" id="gdcCopyPhone" type="button" aria-label="نسخ رقم الهاتف 01037626070">
-            <img src="images/07-instapay-button.png" alt="نسخ الرقم" loading="lazy">
-            <span class="gdc-sr-only">نسخ الرقم</span>
+          <button class="gdc-quick-action" id="gdcCopyInstaPay" type="button" aria-label="نسخ رقم InstaPay 01037626070">
+            <img src="./images/07-instapay-button.png?v=20261207-fix2" alt="InstaPay" loading="eager" fetchpriority="high" onerror="this.onerror=null;this.src='../images/07-instapay-button.png?v=20261207-fix2'">
+            <span class="gdc-sr-only">InstaPay - نسخ رقم الدفع</span>
           </button>
 
           <a class="gdc-quick-action" href="https://www.facebook.com/share/1ELcbTj2UV/" target="_blank" rel="noopener noreferrer" data-gdc-social="facebook" aria-label="تابع GRAND DRY CLEAN على فيسبوك">
@@ -188,16 +246,18 @@
             <img src="images/06-instagram-button.png" alt="إنستجرام" loading="lazy">
             <span class="gdc-sr-only">إنستجرام</span>
           </a>
-          <a class="payment-tile vodafone-tile" href="https://vf.eg/vfcash?id=mt" target="_blank" rel="noopener noreferrer" data-wallet-number="01037626070" aria-label="نسخ رقم محفظة GRAND DRY CLEAN وفتح Vodafone Cash Send Money">
-            <img src="images/08-vodafone-cash-button.png" alt="فودافون كاش" loading="lazy">
-            <span class="gdc-sr-only">فودافون كاش</span>
-
-          </a>
-
         </div>
       </section>
-<a class="payment-tile vodafone-tile" href="https://vf.eg/vfcash?id=mt" target="_blank" rel="noopener noreferrer" data-wallet-number="01037626070" aria-label="نسخ رقم محفظة GRAND DRY CLEAN وفتح Vodafone Cash Send Money">
-       </a>
+
+      <section class="payment-panel homepage-payment" aria-label="وسائل الدفع">
+        <div class="home-panel-heading payment-heading"><span class="heading-mark" aria-hidden="true">◇</span><h2>وسائل الدفع</h2></div>
+        <div class="payment-stack">
+          <a class="payment-tile vodafone-tile gdc-vodafone-image-tile" href="https://vf.eg/vfcash?id=mt" target="_blank" rel="noopener noreferrer" data-wallet-number="01037626070" aria-label="فتح Vodafone Cash لمحفظة GRAND DRY CLEAN">
+            <img src="./images/08-vodafone-cash-button.png?v=20261207-fix2" alt="Vodafone Cash" loading="eager" fetchpriority="high" onerror="this.onerror=null;this.src='../images/08-vodafone-cash-button.png?v=20261207-fix2'">
+            <span class="gdc-sr-only">Vodafone Cash</span>
+          </a>
+        </div>
+      </section>
 
       <section class="benefits-strip" aria-label="مميزات GRAND DRY CLEAN">
         <div class="benefit-item">
@@ -223,8 +283,8 @@
   <script src="js/customer.js?v=20261202-branch-location-selection"></script>
   <script>
     (function () {
-      const phoneNumber = "01037626070";
-      const copyButton = document.getElementById("gdcCopyPhone");
+      const instaPayNumber = "01037626070";
+      const copyButton = document.getElementById("gdcCopyInstaPay");
 
       async function copyText(text) {
         if (navigator.clipboard && window.isSecureContext) {
@@ -248,10 +308,10 @@
       if (copyButton) {
         copyButton.addEventListener("click", async function () {
           try {
-            const copied = await copyText(phoneNumber);
-            alert(copied ? "تم نسخ رقم الهاتف: " + phoneNumber : "تعذر نسخ الرقم. حاول مرة أخرى.");
+            const copied = await copyText(instaPayNumber);
+            alert(copied ? "تم نسخ رقم InstaPay: " + instaPayNumber : "تعذر نسخ رقم InstaPay. حاول مرة أخرى.");
           } catch (error) {
-            alert("تعذر نسخ الرقم. يمكنك الاتصال بنا على " + phoneNumber);
+            alert("تعذر نسخ رقم InstaPay. الرقم هو " + instaPayNumber);
           }
         });
       }
