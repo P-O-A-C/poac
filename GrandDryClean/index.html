@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<script src="../assets/github-only-cleanup.js?v=1"></script>
+<script src="assets/github-only-cleanup.js?v=1"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#2D1912">
@@ -27,30 +27,31 @@
       margin-bottom: 10px;
     }
 
-    /* 3 أزرار في كل صف على الموبايل والكمبيوتر */
+    /* 3 أزرار في كل صف — حجم موحّد */
     .gdc-quick-actions-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 82px));
+      grid-template-columns: repeat(3, 72px);
       justify-content: center;
-      align-items: start;
-      gap: 9px 10px;
+      align-items: center;
+      gap: 10px;
     }
 
     .gdc-quick-action {
       display: block;
       box-sizing: border-box;
-      width: 100%;
-      max-width: 82px;
-      min-width: 0;
+      width: 72px;
+      max-width: 72px;
+      height: 72px;
       margin: 0;
       padding: 0;
       border: 0;
-      border-radius: 11px;
+      border-radius: 10px;
       background: transparent;
       color: inherit;
       text-decoration: none;
       cursor: pointer;
       box-shadow: none;
+      overflow: hidden;
       -webkit-tap-highlight-color: transparent;
       appearance: none;
       -webkit-appearance: none;
@@ -70,8 +71,8 @@
       box-sizing: border-box;
       width: 100% !important;
       max-width: 100% !important;
-      height: auto !important;
-      max-height: none !important;
+      height: 100% !important;
+      max-height: 100% !important;
       aspect-ratio: 1 / 1;
       object-fit: contain !important;
       border: 0;
@@ -81,25 +82,13 @@
       opacity: 1 !important;
     }
 
-    /* زر الاتصال مستقل أسفل الصفين، بعرض مستطيل وارتفاع أقل */
+    /* زر الاتصال — نفس الحجم، في منتصف الصف الأخير */
     .gdc-quick-action.gdc-call-action {
       grid-column: 1 / -1;
       justify-self: center;
-      width: min(100%, 250px);
-      max-width: 250px;
-      height: auto;
-      overflow: hidden;
-      border: 0;
-      border-radius: 14px;
-      background: transparent;
-    }
-
-    .gdc-quick-action.gdc-call-action img {
-      width: 100% !important;
-      height: auto !important;
-      aspect-ratio: auto;
-      object-fit: contain !important;
-      border-radius: 14px;
+      width: 72px;
+      max-width: 72px;
+      height: 72px;
     }
 
     .gdc-sr-only {
@@ -114,26 +103,36 @@
       border: 0;
     }
 
+    /* شاشات أكبر — تكبير طفيف */
     @media (min-width: 760px) {
       .gdc-quick-actions {
         width: min(calc(100% - 32px), 500px);
         padding: 14px 16px 16px;
       }
       .gdc-quick-actions-grid {
-        grid-template-columns: repeat(3, minmax(0, 94px));
-        gap: 11px 14px;
+        grid-template-columns: repeat(3, 84px);
+        gap: 12px;
       }
-      .gdc-quick-action { max-width: 94px; }
-      .gdc-quick-action.gdc-call-action { width: min(100%, 270px); max-width: 270px; height: auto; }
+      .gdc-quick-action,
+      .gdc-quick-action.gdc-call-action {
+        width: 84px;
+        max-width: 84px;
+        height: 84px;
+      }
     }
 
+    /* شاشات صغيرة جداً */
     @media (max-width: 360px) {
       .gdc-quick-actions-grid {
-        grid-template-columns: repeat(3, minmax(0, 72px));
-        gap: 7px;
+        grid-template-columns: repeat(3, 64px);
+        gap: 8px;
       }
-      .gdc-quick-action { max-width: 72px; }
-      .gdc-quick-action.gdc-call-action { width: min(100%, 220px); max-width: 220px; height: auto; }
+      .gdc-quick-action,
+      .gdc-quick-action.gdc-call-action {
+        width: 64px;
+        max-width: 64px;
+        height: 64px;
+      }
     }
   </style>
 </head>
@@ -197,7 +196,7 @@
             <span class="gdc-sr-only">واتساب</span>
           </a>
 
-          <a class="gdc-quick-action" href="https://www.instagram.com/grand.dry.clean?evlk=NXdzNTliYWxtajVl" target="_blank" rel="noopener noreferrer" aria-label="تابع GRAND DRY CLEAN على إنستجرام">
+          <a class="gdc-quick-action" href="https://www.instagram.com/grand.dry.clean" target="_blank" rel="noopener noreferrer" aria-label="تابع GRAND DRY CLEAN على إنستجرام">
             <img src="images/06-instagram-button.png" alt="إنستجرام" loading="eager" decoding="async">
             <span class="gdc-sr-only">Instagram</span>
           </a>
