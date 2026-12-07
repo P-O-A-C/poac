@@ -249,7 +249,7 @@
     "item_id": "43722a61-293a-4e23-94f7-ed317c39fb42",
     "item_name": "جاكيت بامب",
     "category_name": "تنظيف جاف",
-    "price": "270"
+    "price": "170"
   },
   {
     "item_id": "fdf0e4fd-59a7-4bdd-8fbe-d98eac727fd8",
@@ -327,11 +327,11 @@
     "item_id": "3809f324-06e6-4b96-b87e-2ad4c6798810",
     "item_name": "بلوفر",
     "category_name": "تنظيف جاف",
-    "price": 20
+    "price": 85
   },
   {
     "item_id": "58dde42b-1e61-44a9-9175-b310de0a979a",
-    "item_name": "تونيك",
+    "item_name": "تونيك 2 قطعه",
     "category_name": "غسيل ومكواة",
     "price": 150
   },
@@ -579,7 +579,7 @@
     "item_id": "29579695-1cc6-490b-8fd2-707cb2d16f0d",
     "item_name": "فستان سواريه",
     "category_name": "غسيل ومكواة",
-    "price": null
+    "price": "265 إبتداء "
   },
   {
     "item_id": "2636e4d7-4899-44d6-81c5-9dcc2a3fecb7",
@@ -609,7 +609,7 @@
     "item_id": "70c97e65-a5dd-4876-be6a-f92932d721b5",
     "item_name": "ستارة",
     "category_name": "غسيل ومكواة",
-    "price": null
+    "price": "سعر المتر 75"
   },
   {
     "item_id": "a5f2063c-2929-4aa1-8b8a-4a31093c9028",
