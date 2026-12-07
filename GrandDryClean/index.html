@@ -29,22 +29,28 @@
 
     .gdc-quick-action {
       display: block;
+      width: 100%;
       min-width: 0;
-      padding: 0;
-      border: 0;
-      border-radius: 16px;
-      background: transparent;
+      padding: 4px;
+      border: 1px solid rgba(45, 25, 18, .14);
+      border-radius: 17px;
+      background: linear-gradient(180deg, #fff 0%, #fbfaf8 100%);
       color: inherit;
       text-decoration: none;
       cursor: pointer;
+      box-shadow: 0 2px 8px rgba(45, 25, 18, .07);
       -webkit-tap-highlight-color: transparent;
-      transition: transform .18s ease, filter .18s ease;
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+      appearance: none;
+      -webkit-appearance: none;
+      font: inherit;
     }
 
     .gdc-quick-action:hover,
     .gdc-quick-action:focus-visible {
-      transform: translateY(-3px);
-      filter: drop-shadow(0 5px 9px rgba(45, 25, 18, .16));
+      transform: translateY(-2px);
+      border-color: rgba(183, 146, 83, .48);
+      box-shadow: 0 5px 13px rgba(45, 25, 18, .12);
       outline: none;
     }
 
@@ -58,7 +64,8 @@
       height: auto;
       aspect-ratio: 1 / 1;
       object-fit: contain;
-      border-radius: 14px;
+      border-radius: 12px;
+      background: #fff;
     }
 
     .gdc-quick-action.is-unconfigured {
@@ -145,7 +152,7 @@
         </a>
       </section>
 
-      <!-- الصور الست موجودة داخل images/contact-buttons ويمكن استبدالها بصور أخرى لاحقًا -->
+      <!-- ضع مجلد images بجوار index.html مباشرة؛ يحتوي على صور الأزرار الست -->
       <section class="gdc-quick-actions" aria-label="التواصل ومتابعة GRAND DRY CLEAN">
         <div class="home-panel-heading">
           <span class="heading-mark" aria-hidden="true">✦</span>
@@ -153,32 +160,32 @@
         </div>
         <div class="gdc-quick-actions-grid">
           <a class="gdc-quick-action" href="tel:+201037626070" aria-label="اتصل بنا">
-            <img src="images/contact-buttons/01-call-button.png" alt="اتصل بنا" loading="lazy">
+            <img src="images/01-call-button.png" alt="اتصل بنا" loading="lazy">
             <span class="gdc-sr-only">اتصل بنا</span>
           </a>
 
           <a class="gdc-quick-action" href="https://wa.me/201037626070" target="_blank" rel="noopener noreferrer" aria-label="تواصل عبر واتساب">
-            <img src="images/contact-buttons/02-whatsapp-button.png" alt="واتساب" loading="lazy">
+            <img src="images/02-whatsapp-button.png" alt="واتساب" loading="lazy">
             <span class="gdc-sr-only">واتساب</span>
           </a>
 
           <a class="gdc-quick-action" href="https://lets.useflash.app/pay/static/7065d967-aa0e-4ec7-b88e-3d19902ce120" target="_self" aria-label="الدفع عبر Flash">
-            <img src="images/contact-buttons/03-flash-button.png" alt="الدفع الإلكتروني عبر Flash" loading="lazy">
+            <img src="images/03-flash-button.png" alt="الدفع الإلكتروني عبر Flash" loading="lazy">
             <span class="gdc-sr-only">Flash</span>
           </a>
 
           <button class="gdc-quick-action" id="gdcCopyPhone" type="button" aria-label="نسخ رقم الهاتف 01037626070">
-            <img src="images/contact-buttons/04-copy-number-button.png" alt="نسخ الرقم" loading="lazy">
+            <img src="images/04-copy-number-button.png" alt="نسخ الرقم" loading="lazy">
             <span class="gdc-sr-only">نسخ الرقم</span>
           </button>
 
-          <a class="gdc-quick-action is-unconfigured" href="#facebook-profile" data-gdc-social="facebook" aria-label="صفحة فيسبوك - أضف رابط الصفحة أولًا">
-            <img src="images/contact-buttons/05-facebook-button.png" alt="فيس بوك" loading="lazy">
+          <a class="gdc-quick-action" href="https://www.facebook.com/share/1ELcbTj2UV/" target="_blank" rel="noopener noreferrer" data-gdc-social="facebook" aria-label="تابع GRAND DRY CLEAN على فيسبوك">
+            <img src="images/05-facebook-button.png" alt="فيس بوك" loading="lazy">
             <span class="gdc-sr-only">فيس بوك</span>
           </a>
 
-          <a class="gdc-quick-action is-unconfigured" href="#instagram-profile" data-gdc-social="instagram" aria-label="صفحة إنستجرام - أضف رابط الصفحة أولًا">
-            <img src="images/contact-buttons/06-instagram-button.png" alt="إنستجرام" loading="lazy">
+          <a class="gdc-quick-action" href="https://www.instagram.com/grand.dry.clean?evlk=NXdzNTliYWxtajVl" target="_blank" rel="noopener noreferrer" data-gdc-social="instagram" aria-label="تابع GRAND DRY CLEAN على إنستجرام">
+            <img src="images/06-instagram-button.png" alt="إنستجرام" loading="lazy">
             <span class="gdc-sr-only">إنستجرام</span>
           </a>
         </div>
@@ -255,28 +262,19 @@
         });
       }
 
-      // ضع رابط صفحة GRAND DRY CLEAN الرسمي في كل قيمة عند توفره.
+      // روابط حسابات GRAND DRY CLEAN التي زودنا بها المستخدم.
       const socialLinks = {
-        facebook: "",
-        instagram: ""
+        facebook: "https://www.facebook.com/share/1ELcbTj2UV/",
+        instagram: "https://www.instagram.com/grand.dry.clean?evlk=NXdzNTliYWxtajVl"
       };
 
       document.querySelectorAll("[data-gdc-social]").forEach(function (link) {
         const platform = link.getAttribute("data-gdc-social");
         const destination = socialLinks[platform];
-
-        if (destination && /^https:\/\//i.test(destination)) {
+        if (destination) {
           link.href = destination;
           link.target = "_blank";
           link.rel = "noopener noreferrer";
-          link.classList.remove("is-unconfigured");
-          link.removeAttribute("aria-label");
-          link.setAttribute("aria-label", platform === "facebook" ? "تابع GRAND DRY CLEAN على فيسبوك" : "تابع GRAND DRY CLEAN على إنستجرام");
-        } else {
-          link.addEventListener("click", function (event) {
-            event.preventDefault();
-            alert("أضف رابط صفحة " + (platform === "facebook" ? "فيسبوك" : "إنستجرام") + " الرسمية في إعدادات الروابط داخل كود الصفحة.");
-          });
         }
       });
     })();
