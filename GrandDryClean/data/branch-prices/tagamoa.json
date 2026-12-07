@@ -15,7 +15,7 @@
     "item_id": "4c9179ad-8941-457d-83b7-a5c73355dc0e",
     "item_name": "قميص",
     "category_name": "غسيل و مكواة",
-    "price": 60
+    "price": 50
   },
   {
     "item_id": "77beff2b-e85d-4d20-8aed-ddc9b7f92727",
@@ -39,7 +39,7 @@
     "item_id": "6d2e4754-9483-40cc-91cc-09f3b846a901",
     "item_name": "تيشيرت",
     "category_name": "غسيل و مكواة",
-    "price": 50
+    "price": 45
   },
   {
     "item_id": "643a8d06-3a41-40f3-8691-a98a9d8a5dd8",
@@ -123,7 +123,7 @@
     "item_id": "db5e8081-bb06-47e3-8d6d-1a1707587885",
     "item_name": "فستان كاجوال",
     "category_name": "غسيل و مكواة",
-    "price": 155
+    "price": 125
   },
   {
     "item_id": "4df285d2-dce9-4547-baee-a34486275127",
@@ -159,7 +159,7 @@
     "item_id": "da8cab5f-cb71-4d5b-8917-cceb95032193",
     "item_name": "عباية حريمي",
     "category_name": "غسيل و مكواة",
-    "price": 165
+    "price": 125
   },
   {
     "item_id": "65e4b181-f01c-43c9-98b3-ef83173a26b0",
@@ -171,7 +171,7 @@
     "item_id": "957b7195-bc7a-456e-8cf5-dc655c234173",
     "item_name": "جلابية",
     "category_name": "غسيل و مكواة",
-    "price": 165
+    "price": 115
   },
   {
     "item_id": "300fb80e-70ec-43fb-9225-56ed75bc6fe0",
