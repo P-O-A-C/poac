@@ -85,21 +85,21 @@
     .gdc-quick-action.gdc-call-action {
       grid-column: 1 / -1;
       justify-self: center;
-      width: min(100%, 230px);
-      max-width: 230px;
-      height: 58px;
+      width: min(100%, 250px);
+      max-width: 250px;
+      height: auto;
       overflow: hidden;
-      border: 1px solid rgba(183, 146, 83, .30);
-      border-radius: 12px;
-      background: #fff;
+      border: 0;
+      border-radius: 14px;
+      background: transparent;
     }
 
     .gdc-quick-action.gdc-call-action img {
       width: 100% !important;
-      height: 100% !important;
+      height: auto !important;
       aspect-ratio: auto;
-      object-fit: fill !important;
-      border-radius: 10px;
+      object-fit: contain !important;
+      border-radius: 14px;
     }
 
     .gdc-sr-only {
@@ -124,7 +124,7 @@
         gap: 11px 14px;
       }
       .gdc-quick-action { max-width: 94px; }
-      .gdc-quick-action.gdc-call-action { width: min(100%, 260px); max-width: 260px; height: 62px; }
+      .gdc-quick-action.gdc-call-action { width: min(100%, 270px); max-width: 270px; height: auto; }
     }
 
     @media (max-width: 360px) {
@@ -133,7 +133,7 @@
         gap: 7px;
       }
       .gdc-quick-action { max-width: 72px; }
-      .gdc-quick-action.gdc-call-action { width: min(100%, 210px); max-width: 210px; height: 54px; }
+      .gdc-quick-action.gdc-call-action { width: min(100%, 220px); max-width: 220px; height: auto; }
     }
   </style>
 </head>
@@ -217,10 +217,10 @@
             <span class="gdc-sr-only">InstaPay - نسخ رقم الدفع</span>
           </button>
 
-          <a class="gdc-quick-action" href="https://vf.eg/vfcash?id=mt" target="_blank" rel="noopener noreferrer" data-wallet-number="01037626070" aria-label="فتح Vodafone Cash لمحفظة GRAND DRY CLEAN">
-            <img src="images/08-vodafone-cash-button.png" alt="Vodafone Cash" loading="eager" decoding="async">
-            <span class="gdc-sr-only">Vodafone Cash</span>
-          </a>
+          <button class="gdc-quick-action" id="gdcCopyVodafone" type="button" aria-label="نسخ رقم Vodafone Cash 01037626070">
+            <img src="images/08-vodafone-cash-button.png" alt="Vodafone Cash - نسخ رقم المحفظة" loading="eager" decoding="async">
+            <span class="gdc-sr-only">Vodafone Cash - نسخ رقم المحفظة</span>
+          </button>
 
           <a class="gdc-quick-action gdc-call-action" href="tel:+201037626070" aria-label="اتصل بنا">
             <img src="images/01-call-button.png" alt="اتصل بنا" loading="eager" decoding="async">
@@ -253,37 +253,43 @@
   <script src="js/customer.js?v=20261202-branch-location-selection"></script>
   <script>
     (function () {
-      const instaPayNumber = "01037626070";
-      const copyButton = document.getElementById("gdcCopyInstaPay");
+      const paymentNumber = "01037626070";
 
-      async function copyText(text) {
-        if (navigator.clipboard && window.isSecureContext) {
-          await navigator.clipboard.writeText(text);
-          return true;
-        }
-        const field = document.createElement("textarea");
-        field.value = text;
-        field.setAttribute("readonly", "");
-        field.style.position = "fixed";
-        field.style.opacity = "0";
-        document.body.appendChild(field);
-        field.select();
-        field.setSelectionRange(0, field.value.length);
-        const copied = document.execCommand("copy");
-        field.remove();
-        return copied;
-      }
-
-      if (copyButton) {
-        copyButton.addEventListener("click", async function () {
-          try {
-            const copied = await copyText(instaPayNumber);
-            alert(copied ? "تم نسخ رقم InstaPay: " + instaPayNumber : "تعذر نسخ الرقم. الرقم هو " + instaPayNumber);
-          } catch (error) {
-            alert("رقم InstaPay: " + instaPayNumber);
+      async function copyPaymentNumber(label) {
+        let copied = false;
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(paymentNumber);
+            copied = true;
+          } else {
+            const field = document.createElement("textarea");
+            field.value = paymentNumber;
+            field.setAttribute("readonly", "");
+            field.style.position = "fixed";
+            field.style.left = "-9999px";
+            field.style.top = "0";
+            document.body.appendChild(field);
+            field.focus();
+            field.select();
+            field.setSelectionRange(0, field.value.length);
+            copied = document.execCommand("copy");
+            field.remove();
           }
-        });
+        } catch (error) {
+          copied = false;
+        }
+
+        if (copied) {
+          alert("تم نسخ رقم " + label + ": " + paymentNumber + "\nافتح تطبيق الدفع والصق الرقم لإتمام التحويل.");
+        } else {
+          window.prompt("انسخ رقم " + label + " لاستخدامه في الدفع:", paymentNumber);
+        }
       }
+
+      const instaPayButton = document.getElementById("gdcCopyInstaPay");
+      const vodafoneButton = document.getElementById("gdcCopyVodafone");
+      if (instaPayButton) instaPayButton.addEventListener("click", function () { copyPaymentNumber("InstaPay"); });
+      if (vodafoneButton) vodafoneButton.addEventListener("click", function () { copyPaymentNumber("Vodafone Cash"); });
     })();
   </script>
 </body>
