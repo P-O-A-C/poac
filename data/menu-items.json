@@ -1375,5 +1375,22 @@
     "sizes": null,
     "extras": null,
     "allergen_notes": ""
+  },
+  {
+    "id": "5b255436-a9bf-4b4a-bdea-b49bf71756cf",
+    "category_id": "72b85249-35fd-4fc0-83ac-639ce5806d8a",
+    "name": "هوت شوكلت",
+    "description": "",
+    "price": 130,
+    "price_display": null,
+    "image_url": "images/admin-uploads/20261214201631-bbe788f0-hot-chocolate.png",
+    "status": "active",
+    "is_active": true,
+    "created_at": "2026-12-14T20:04:48.040Z",
+    "updated_at": "2026-12-14T20:04:48.041Z",
+    "ingredients": "",
+    "sizes": null,
+    "extras": null,
+    "allergen_notes": ""
   }
 ]
