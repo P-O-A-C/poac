@@ -1,7 +1,7 @@
 {
   "id": "./welcome.html",
   "name": "Dina's Corner",
-  "short_name": "Dina's",
+  "short_name": "Dina's Corner",
   "start_url": "./welcome.html",
   "scope": "./",
   "display": "standalone",
