@@ -1,323 +1,165 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<script src="assets/github-only-cleanup.js?v=1"></script>
+  <script src="../assets/github-only-cleanup.js?v=1"></script>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=contain">
-  <meta name="theme-color" content="#2D1912">
-  <meta name="description" content="GRAND DRY CLEAN - فرع التجمع الأول">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#063f30">
+  <meta name="description" content="GRAND DRY CLEAN - فرع التجمع الأول | عناية فاخرة بالملابس والمفروشات">
   <title>GRAND DRY CLEAN | التجمع الأول</title>
-  <link rel="stylesheet" href="css/customer.css?v=20261208-gdc-compact-fix">
-
-  <!-- أزرار التواصل والدفع والسوشيال ميديا -->
-  <style>
-    /* إطار واحد يجمع كل وسائل التواصل والدفع */
-    .gdc-quick-actions {
-      width: min(calc(100% - 24px), 430px);
-      margin: 16px auto 20px;
-      padding: 12px 10px 14px;
-      box-sizing: border-box;
-      border: 1px solid rgba(183, 146, 83, .28);
-      border-radius: 18px;
-      background: linear-gradient(180deg, #fff 0%, #fcfaf7 100%);
-      box-shadow: 0 3px 12px rgba(45, 25, 18, .055);
-    }
-
-    .gdc-quick-actions .home-panel-heading {
-      margin-bottom: 10px;
-    }
-
-    /* 3 أزرار في كل صف — حجم موحّد */
-    .gdc-quick-actions-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 72px);
-      justify-content: center;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .gdc-quick-action {
-      display: block;
-      box-sizing: border-box;
-      width: 72px;
-      max-width: 72px;
-      height: 72px;
-      margin: 0;
-      padding: 0;
-      border: 0;
-      border-radius: 10px;
-      background: transparent;
-      color: inherit;
-      text-decoration: none;
-      cursor: pointer;
-      box-shadow: none;
-      overflow: hidden;
-      -webkit-tap-highlight-color: transparent;
-      appearance: none;
-      -webkit-appearance: none;
-      font: inherit;
-    }
-
-    .gdc-quick-action:hover,
-    .gdc-quick-action:focus-visible {
-      outline: 2px solid rgba(183, 146, 83, .45);
-      outline-offset: 2px;
-    }
-
-    .gdc-quick-action:active { transform: scale(.97); }
-
-    .gdc-quick-action img {
-      display: block !important;
-      box-sizing: border-box;
-      width: 100% !important;
-      max-width: 100% !important;
-      height: 100% !important;
-      max-height: 100% !important;
-      aspect-ratio: 1 / 1;
-      object-fit: contain !important;
-      border: 0;
-      border-radius: 10px;
-      background: transparent;
-      visibility: visible !important;
-      opacity: 1 !important;
-    }
-
-    /* زر الاتصال — نفس الحجم، في منتصف الصف الأخير */
-    .gdc-quick-action.gdc-call-action {
-      grid-column: 1 / -1;
-      justify-self: center;
-      width: 72px;
-      max-width: 72px;
-      height: 72px;
-    }
-
-    .gdc-sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
-    }
-
-    /* شاشات أكبر — تكبير طفيف */
-    @media (min-width: 760px) {
-      .gdc-quick-actions {
-        width: min(calc(100% - 32px), 500px);
-        padding: 14px 16px 16px;
-      }
-      .gdc-quick-actions-grid {
-        grid-template-columns: repeat(3, 84px);
-        gap: 12px;
-      }
-      .gdc-quick-action,
-      .gdc-quick-action.gdc-call-action {
-        width: 84px;
-        max-width: 84px;
-        height: 84px;
-      }
-    }
-
-    /* شاشات صغيرة جداً */
-    @media (max-width: 360px) {
-      .gdc-quick-actions-grid {
-        grid-template-columns: repeat(3, 64px);
-        gap: 8px;
-      }
-      .gdc-quick-action,
-      .gdc-quick-action.gdc-call-action {
-        width: 64px;
-        max-width: 64px;
-        height: 64px;
-      }
-    }
-
-
-    /* ترتيب بطاقتي المنيو والخدمة السريعة جنباً إلى جنب بحجم أصغر */
-    .home-menu-actions {
-      display: grid !important;
-      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-      align-items: stretch !important;
-      gap: 10px !important;
-      width: min(calc(100% - 28px), 430px) !important;
-      margin: 12px auto 16px !important;
-      box-sizing: border-box !important;
-    }
-
-    .home-menu-actions > a {
-      display: flex !important;
-      flex-direction: column !important;
-      align-items: center !important;
-      justify-content: center !important;
-      gap: 4px !important;
-      box-sizing: border-box !important;
-      width: 100% !important;
-      min-width: 0 !important;
-      min-height: 78px !important;
-      height: auto !important;
-      margin: 0 !important;
-      padding: 9px 7px !important;
-      border-radius: 13px !important;
-      text-align: center !important;
-    }
-
-    .home-menu-actions > a strong {
-      font-size: clamp(13px, 3.5vw, 15px) !important;
-      line-height: 1.25 !important;
-    }
-
-    .home-menu-actions > a small {
-      font-size: 10px !important;
-      line-height: 1.3 !important;
-      margin: 0 !important;
-    }
-
-    .home-menu-actions .services-arrow {
-      font-size: 17px !important;
-      line-height: 1 !important;
-      margin: 0 !important;
-    }
-
-    .home-menu-actions .express-order-tag {
-      font-size: 10px !important;
-      line-height: 1.2 !important;
-      padding: 2px 6px !important;
-      margin: 0 !important;
-    }
-
-    /* زيادة ارتفاع مساحة عرض العروض قليلاً */
-    .promo-slider {
-      height: clamp(230px, 34vh, 280px) !important;
-      min-height: 230px !important;
-      overflow: hidden;
-    }
-
-    .promo-slider .slides,
-    .promo-slider .promo-slide,
-    .promo-slider .promo-slide img {
-      height: 100% !important;
-    }
-
-    .promo-slider .promo-slide img {
-      display: block;
-      width: 100% !important;
-      object-fit: cover !important;
-    }
-
-    @media (max-width: 360px) {
-      .home-menu-actions {
-        gap: 8px !important;
-        width: calc(100% - 22px) !important;
-      }
-
-      .home-menu-actions > a {
-        min-height: 72px !important;
-        padding: 8px 5px !important;
-      }
-
-      .home-menu-actions > a small {
-        font-size: 9px !important;
-      }
-    }
-
-  </style>
+  <link rel="stylesheet" href="css/customer.css?v=20261202-mobile-payment-whatsapp-v1">
+  <link rel="stylesheet" href="css/home-premium.css?v=20261222-branches-shared-v1">
 </head>
-<body data-branch-id="fe04f61e-d682-4b1f-9c93-249fd63e27e4">
-  <div class="page-shell" id="top">
-    <header class="brand-header">
-      <a class="brand-lockup" href="index.html" aria-label="GRAND DRY CLEAN الرئيسية">
-        <img class="brand-logo-image" src="assets/grand-dry-clean-logo.png" alt="شعار GRAND DRY CLEAN">
-        <span class="brand-type"><strong>GRAND</strong><b>DRY CLEAN</b><small>المغسلة الفاخرة</small></span>
-      </a>
-      <section class="branches-panel homepage-branches" aria-labelledby="branchesHeading">
-        <div class="home-panel-heading"><span class="heading-mark" aria-hidden="true">⌖</span><h2 id="branchesHeading">فرعنا</h2></div>
-        <div class="public-branches" id="publicBranches" aria-live="polite">
-          <p class="branches-loading">جارٍ تحميل الفروع…</p>
-        </div>
-      </section>
+<body class="gdc-premium-home" data-branch-id="fe04f61e-d682-4b1f-9c93-249fd63e27e4">
+  <div class="page-shell premium-page-shell" id="top">
+    <header class="premium-header">
+      <div class="premium-header-inner">
+        <a class="brand-lockup" href="index.html" aria-label="GRAND DRY CLEAN الرئيسية">
+          <img class="brand-logo-image" src="assets/grand-dry-clean-logo.png" alt="شعار GRAND DRY CLEAN">
+          <span class="brand-type">
+            <strong>GRAND</strong>
+            <b>DRY CLEAN</b>
+            <small>المغسلة الفاخرة</small>
+          </span>
+        </a>
+
+        <section class="branches-panel homepage-branches premium-branch-chip" aria-label="موقع الفرع">
+          <div class="home-panel-heading">
+            <span class="heading-mark" aria-hidden="true">⌖</span>
+            <h2>فرعنا</h2>
+          </div>
+          <div class="public-branches" id="publicBranches" aria-live="polite">
+            <p class="branches-loading">جارٍ تحميل بيانات الفرع…</p>
+          </div>
+        </section>
+      </div>
     </header>
 
-    <main>
-      <section class="promo-slider" aria-label="عروض وخدمات GRAND DRY CLEAN" aria-roledescription="carousel">
-        <div class="slides" id="promoSlides">
-          <article class="promo-slide is-active" aria-hidden="false">
-            <img src="assets/gdc-slide-1.jpg" alt="مناشف بيضاء وملابس نظيفة بعناية" fetchpriority="high">
-          </article>
-          <article class="promo-slide" aria-hidden="true">
-            <img src="assets/gdc-slide-2.jpg" alt="ملابس رسمية جاهزة بعناية التنظيف الجاف" loading="lazy">
-          </article>
-          <article class="promo-slide" aria-hidden="true">
-            <img src="assets/gdc-slide-3.jpg" alt="ملابس ومناشف نظيفة ومرتبة" loading="lazy">
-          </article>
-        </div>
-        <div class="slider-dots" id="sliderDots" aria-label="اختيار صورة العرض">
-          <button class="slider-dot is-active" type="button" aria-label="الصورة 1" aria-current="true"></button>
-          <button class="slider-dot" type="button" aria-label="الصورة 2" aria-current="false"></button>
-          <button class="slider-dot" type="button" aria-label="الصورة 3" aria-current="false"></button>
+    <main class="premium-main">
+      <section class="premium-hero" aria-label="GRAND DRY CLEAN - عناية تليق بأناقتك">
+        <section class="promo-slider premium-slider" aria-label="صور خدمات GRAND DRY CLEAN" aria-roledescription="carousel">
+          <div class="slides" id="promoSlides">
+            <article class="promo-slide is-active" aria-hidden="false">
+              <img src="assets/gdc-slide-1.jpg" alt="مناشف وملابس نظيفة بعناية" fetchpriority="high">
+            </article>
+            <article class="promo-slide" aria-hidden="true">
+              <img src="assets/gdc-slide-2.jpg" alt="ملابس رسمية جاهزة بعناية التنظيف الجاف" loading="lazy">
+            </article>
+            <article class="promo-slide" aria-hidden="true">
+              <img src="assets/gdc-slide-3.jpg" alt="ملابس ومفروشات نظيفة ومرتبة" loading="lazy">
+            </article>
+          </div>
+          <div class="slider-dots" id="sliderDots" aria-label="اختيار صورة العرض">
+            <button class="slider-dot is-active" type="button" aria-label="الصورة 1" aria-current="true"></button>
+            <button class="slider-dot" type="button" aria-label="الصورة 2" aria-current="false"></button>
+            <button class="slider-dot" type="button" aria-label="الصورة 3" aria-current="false"></button>
+          </div>
+          <span class="premium-slider-caption">عناية فائقة بكل قطعة</span>
+        </section>
+
+        <div class="premium-hero-copy">
+          <span class="premium-kicker"><span aria-hidden="true">✦</span> GRAND DRY CLEAN</span>
+          <h1>عناية تليق<br>بأناقتك</h1>
+          <span class="premium-gold-rule" aria-hidden="true"></span>
+          <p>غسيل وتنظيف جاف وكي احترافي لجميع أنواع الملابس والمفروشات</p>
+          <span class="premium-hero-note">نعتني بالتفاصيل… لتبقى إطلالتك مثالية</span>
         </div>
       </section>
 
-      <section class="home-menu-actions" aria-label="اختيار المنيو">
-        <a class="main-order-button" href="menu-tagamoa.html" aria-label="افتح منيو فرع التجمع الأول">
-          <span class="services-arrow" aria-hidden="true">☷</span>
-          <strong>المنيو</strong>
+      <section class="premium-actions" aria-label="الطلب وتصفح الخدمات">
+        <a class="premium-whatsapp-cta" href="https://wa.me/201037626070" target="_blank" rel="noopener noreferrer" aria-label="اطلب الآن عبر واتساب للاستلام والتوصيل">
+          <span class="cta-icon" aria-hidden="true">◉</span>
+          <span><strong>اطلب الآن عبر واتساب</strong><small>للاستلام والتوصيل</small></span>
+          <span class="cta-arrow" aria-hidden="true">‹</span>
         </a>
-        <a class="express-order-button" href="menu-tagamoa.html?express=1" aria-label="افتح الخدمة السريعة لفرع التجمع الأول">
-          <span class="express-order-tag">+30%</span>
-          <strong>الخدمة السريعة</strong>
-          <small>زيادة 30% على أسعار الفرع</small>
+        <a class="premium-menu-cta" href="menu-tagamoa.html" aria-label="تصفح خدمات وأسعار فرع التجمع الأول">
+          <span class="cta-cart" aria-hidden="true">▤</span>
+          <strong>تصفح الخدمات والأسعار</strong>
         </a>
       </section>
 
-      <!-- مجلد images بجوار index.html مباشرة -->
-      <section class="gdc-quick-actions" aria-label="التواصل والدفع ومتابعة GRAND DRY CLEAN">
-        <div class="home-panel-heading">
-          <span class="heading-mark" aria-hidden="true">✦</span>
-          <h2>تواصل معنا وتابعنا</h2>
+      <section class="premium-services" aria-labelledby="servicesHeading">
+        <div class="premium-section-title">
+          <span aria-hidden="true"></span>
+          <h2 id="servicesHeading">خدماتنا</h2>
+          <span aria-hidden="true"></span>
         </div>
-
-        <div class="gdc-quick-actions-grid">
-          <a class="gdc-quick-action" href="https://wa.me/201037626070" target="_blank" rel="noopener noreferrer" aria-label="تواصل عبر واتساب">
-            <img src="images/02-whatsapp-button.png" alt="واتساب" loading="eager" decoding="async">
-            <span class="gdc-sr-only">واتساب</span>
+        <div class="premium-service-grid">
+          <a class="premium-service-card" href="menu-tagamoa.html" aria-label="تصفح خدمات الغسيل والكي">
+            <img src="assets/gdc-service-washing.jpg" alt="غسيل وكي" loading="lazy">
+            <span class="service-card-icon" aria-hidden="true">♧</span>
+            <strong>الغسيل العادي</strong>
           </a>
-
-          <a class="gdc-quick-action" href="https://www.instagram.com/grand.dry.clean" target="_blank" rel="noopener noreferrer" aria-label="تابع GRAND DRY CLEAN على إنستجرام">
-            <img src="images/06-instagram-button.png" alt="إنستجرام" loading="eager" decoding="async">
-            <span class="gdc-sr-only">Instagram</span>
+          <a class="premium-service-card" href="menu-tagamoa.html" aria-label="تصفح خدمات التنظيف الجاف">
+            <img src="assets/gdc-service-dryclean.jpg" alt="التنظيف الجاف" loading="lazy">
+            <span class="service-card-icon" aria-hidden="true">♙</span>
+            <strong>التنظيف الجاف</strong>
           </a>
-
-          <a class="gdc-quick-action" href="https://www.facebook.com/share/1ELcbTj2UV/" target="_blank" rel="noopener noreferrer" aria-label="تابع GRAND DRY CLEAN على فيسبوك">
-            <img src="images/05-facebook-button.png" alt="فيس بوك" loading="eager" decoding="async">
-            <span class="gdc-sr-only">Facebook</span>
+          <a class="premium-service-card" href="menu-tagamoa.html" aria-label="تصفح خدمات المكواة فقط">
+            <img src="assets/products/shirt.jpg" alt="قميص مكوي بعناية" loading="lazy">
+            <span class="service-card-icon" aria-hidden="true">⌁</span>
+            <strong>الكي الاحترافي</strong>
           </a>
-
-          <a class="gdc-quick-action" href="https://lets.useflash.app/pay/static/7065d967-aa0e-4ec7-b88e-3d19902ce120" target="_self" aria-label="الدفع عبر Flash">
-            <img src="images/03-flash-button.png" alt="الدفع الإلكتروني عبر Flash" loading="eager" decoding="async">
-            <span class="gdc-sr-only">Flash</span>
-          </a>
-
-          <button class="gdc-quick-action" id="gdc-Copy-InstaPay" type="button" aria-label="نسخ رقم InstaPay 01037626070">
-            <img src="images/07-instapay-button.png" alt="InstaPay - نسخ رقم الدفع" loading="eager" decoding="async">
-            <span class="gdc-sr-only">InstaPay - نسخ رقم الدفع</span>
-          </button>
-
-          <button class="gdc-quick-action" id="gdc-Copy-Vodafone" type="button" aria-label="نسخ رقم Vodafone Cash 01037626070">
-            <img src="images/08-vodafone-cash-button.png" alt="Vodafone Cash - نسخ رقم المحفظة" loading="eager" decoding="async">
-            <span class="gdc-sr-only">Vodafone Cash - نسخ رقم المحفظة</span>
-          </button>
-
-          <a class="gdc-quick-action gdc-call-action" href="tel:+201037626070" aria-label="اتصل بنا">
-            <img src="images/01-call-button.png" alt="اتصل بنا" loading="eager" decoding="async">
-            <span class="gdc-sr-only">اتصل بنا</span>
+          <a class="premium-service-card" href="menu-tagamoa.html" aria-label="تصفح خدمات تنظيف المفروشات">
+            <img src="assets/gdc-service-furnishings.jpg" alt="تنظيف المفروشات" loading="lazy">
+            <span class="service-card-icon" aria-hidden="true">⌂</span>
+            <strong>تنظيف المفروشات</strong>
           </a>
         </div>
       </section>
 
-      <section class="benefits-strip" aria-label="مميزات GRAND DRY CLEAN">
+      <a class="premium-express-banner" href="menu-tagamoa.html?express=1" aria-label="افتح الخدمة السريعة بزيادة 30 بالمئة على أسعار الفرع">
+        <span class="express-badge">+30%</span>
+        <span class="express-copy"><strong>الخدمة السريعة</strong><small>استلم ملابسك في وقت أقل</small></span>
+        <span class="express-symbol" aria-hidden="true">◷</span>
+      </a>
+
+      <section class="payment-panel homepage-payment premium-payment" aria-label="وسائل الدفع الإلكترونية">
+        <div class="premium-section-title payment-heading">
+          <span aria-hidden="true"></span>
+          <h2>طرق الدفع الإلكترونية</h2>
+          <span aria-hidden="true"></span>
+        </div>
+        <div class="payment-stack premium-payment-stack">
+          <button class="payment-tile instapay-tile premium-payment-tile" id="gdc-Copy-InstaPay" type="button" aria-label="نسخ رقم InstaPay 01037626070">
+            <img src="images/07-instapay-button.png" alt="InstaPay - نسخ رقم الدفع" loading="lazy">
+            <span class="payment-copy"><strong>InstaPay</strong><small class="payment-copy-status" aria-live="polite"></small></span>
+          </button>
+          <button class="payment-tile vodafone-tile premium-payment-tile" id="gdc-Copy-Vodafone" type="button" aria-label="نسخ رقم Vodafone Cash 01037626070">
+            <img src="images/08-vodafone-cash-button.png" alt="Vodafone Cash - نسخ رقم المحفظة" loading="lazy">
+            <span class="payment-copy"><strong>Vodafone Cash</strong><small class="payment-copy-status" aria-live="polite"></small></span>
+          </button>
+          <a class="payment-tile flash-tile premium-payment-tile" href="https://lets.useflash.app/pay/static/7065d967-aa0e-4ec7-b88e-3d19902ce120" target="_self" rel="noopener noreferrer" aria-label="الدفع عبر Flash">
+            <img src="images/03-flash-button.png" alt="Flash - الدفع الإلكتروني" loading="lazy">
+            <span class="payment-copy"><strong>Flash</strong></span>
+          </a>
+        </div>
+        <p class="payment-hint">اضغط على InstaPay أو Vodafone Cash لنسخ رقم الدفع.</p>
+      </section>
+
+      <section class="premium-contact" aria-labelledby="contactHeading">
+        <div class="premium-section-title contact-title">
+          <span aria-hidden="true"></span>
+          <h2 id="contactHeading">تواصل معنا وتابعنا</h2>
+          <span aria-hidden="true"></span>
+        </div>
+        <div class="premium-contact-grid">
+          <a href="https://wa.me/201037626070" target="_blank" rel="noopener noreferrer" aria-label="واتساب">
+            <img src="images/02-whatsapp-button.png" alt="واتساب" loading="lazy"><span>واتساب</span>
+          </a>
+          <a href="https://www.instagram.com/grand.dry.clean" target="_blank" rel="noopener noreferrer" aria-label="إنستجرام">
+            <img src="images/06-instagram-button.png" alt="إنستجرام" loading="lazy"><span>إنستجرام</span>
+          </a>
+          <a href="https://www.facebook.com/share/1ELcbTj2UV/" target="_blank" rel="noopener noreferrer" aria-label="فيسبوك">
+            <img src="images/05-facebook-button.png" alt="فيسبوك" loading="lazy"><span>فيسبوك</span>
+          </a>
+          <a href="tel:+201037626070" aria-label="اتصل بنا">
+            <img src="images/01-call-button.png" alt="اتصل بنا" loading="lazy"><span>اتصل بنا</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="benefits-strip premium-benefits" aria-label="مميزات GRAND DRY CLEAN">
         <div class="benefit-item">
           <svg viewBox="0 0 48 48" aria-hidden="true"><path d="m24 4 6 13 14 1-10 9 3 14-13-7-13 7 3-14-10-9 14-1z"/><path d="m17 23 5 5 10-11"/></svg>
           <b>جودة عالية</b>
@@ -335,6 +177,8 @@
           <b>توصيل سريع</b>
         </div>
       </section>
+
+      <footer class="premium-footer">GRAND DRY CLEAN <span>•</span> فرع التجمع الأول</footer>
     </main>
   </div>
 
@@ -342,7 +186,6 @@
   <script>
     (function () {
       const paymentNumber = "01037626070";
-
       async function copyPaymentNumber(label) {
         let copied = false;
         try {
@@ -363,21 +206,15 @@
             copied = document.execCommand("copy");
             field.remove();
           }
-        } catch (error) {
-          copied = false;
-        }
-
+        } catch (error) { copied = false; }
         if (copied) {
           alert("تم نسخ رقم " + label + ": " + paymentNumber + "\nافتح تطبيق الدفع والصق الرقم لإتمام التحويل.");
         } else {
           window.prompt("انسخ رقم " + label + " لاستخدامه في الدفع:", paymentNumber);
         }
       }
-
-      const instaPayButton = document.getElementById("gdc-Copy-InstaPay");
-      const vodafoneButton = document.getElementById("gdc-Copy-Vodafone");
-      if (instaPayButton) instaPayButton.addEventListener("click", function () { copyPaymentNumber("InstaPay"); });
-      if (vodafoneButton) vodafoneButton.addEventListener("click", function () { copyPaymentNumber("Vodafone Cash"); });
+      document.getElementById("gdc-Copy-InstaPay")?.addEventListener("click", function () { copyPaymentNumber("InstaPay"); });
+      document.getElementById("gdc-Copy-Vodafone")?.addEventListener("click", function () { copyPaymentNumber("Vodafone Cash"); });
     })();
   </script>
 </body>
