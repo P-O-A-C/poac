@@ -1,0 +1,24 @@
+{
+  "name": "poac-dina-corner-native-shell",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Capacitor native shell for Dina's Corner branch geofence notifications.",
+  "scripts": {
+    "build": "node scripts/build-native.mjs",
+    "android:add": "npx cap add android",
+    "ios:add": "npx cap add ios",
+    "cap:sync": "npm run build && npx cap sync",
+    "android": "npx cap open android",
+    "ios": "npx cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/core": "7.4.3",
+    "@poac/dina-geofence": "file:./plugins/dina-geofence"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "7.4.3",
+    "@capacitor/android": "7.4.3",
+    "@capacitor/ios": "7.4.3",
+    "esbuild": "^0.25.0"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "@poac/dina-geofence",
+  "version": "1.0.0",
+  "description": "Native branch geofencing for Dina’s Corner.",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "capacitor": {
+    "android": {
+      "src": "android"
+    },
+    "ios": {
+      "src": "ios"
+    }
+  },
+  "type": "module",
+  "peerDependencies": {
+    "@capacitor/core": "^7.4.3"
+  }
+}

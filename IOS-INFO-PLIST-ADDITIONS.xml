@@ -1,0 +1,5 @@
+<!-- Add these keys to ios/App/App/Info.plist after `npx cap add ios` -->
+<key>NSLocationWhenInUseUsageDescription</key>
+<string>نستخدم موقعك أثناء استخدام التطبيق لإعداد تنبيهات الفروع القريبة التي تختار تفعيلها.</string>
+<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+<string>نستخدم صلاحية الموقع دائمًا لتشغيل تنبيه محلي عند دخول نطاق أحد فروع Dina’s Corner، بعد موافقتك. لا يرسل مكوّن التنبيه موقعك إلى خادم.</string>
