@@ -6,6 +6,7 @@
   const status = document.getElementById("catalogStatus");
   const expressBanner = document.getElementById("expressModeBanner");
   const EXPRESS_MODE = new URLSearchParams(window.location.search).get("express") === "1";
+  const REQUESTED_CATEGORY = new URLSearchParams(window.location.search).get("category") || "";
   const BRANCH_ID = String(document.body.dataset.branch || "").trim();
   const BRANCH_PRICE_FILES = {
     zahraa: "data/branch-prices/zahraa.json",
@@ -117,6 +118,20 @@
     if (/مكواة|كي فقط/.test(name)) return "ironing-only";
     if (/خدمةسريعة|خدمةسريع/.test(name)) return "express-service";
     return name;
+  }
+
+  function categoryKeyFromQuery(value) {
+    const key = String(value || "").trim().toLowerCase();
+    const aliases = {
+      "wash": "wash-and-iron",
+      "wash-and-iron": "wash-and-iron",
+      "dry-cleaning": "تنظيفجاف",
+      "drycleaning": "تنظيفجاف",
+      "ironing": "ironing-only",
+      "ironing-only": "ironing-only",
+      "furnishings": "مفروشات"
+    };
+    return aliases[key] || categoryKey(value);
   }
 
   function canonicalCategory(value) {
@@ -329,11 +344,21 @@
         }
       }
       const availableCategories = categoryList();
-      if (!availableCategories.some(name => categoryKey(name) === categoryKey(activeCategory))) {
+      const requestedKey = REQUESTED_CATEGORY ? categoryKeyFromQuery(REQUESTED_CATEGORY) : "";
+      const requestedCategory = requestedKey
+        ? availableCategories.find(name => categoryKey(name) === requestedKey)
+        : "";
+      if (requestedCategory) {
+        activeCategory = requestedCategory;
+      } else if (!availableCategories.some(name => categoryKey(name) === categoryKey(activeCategory))) {
         activeCategory = availableCategories[0] || "";
       }
       render();
       status.textContent = "";
+      if (requestedCategory) {
+        const catalog = document.getElementById("menuCatalog");
+        if (catalog) catalog.scrollIntoView({ block: "start", behavior: "auto" });
+      }
     } catch (error) {
       console.error("GRAND DRY CLEAN local catalogue could not be loaded:", error);
       if (BRANCH_ID) {
