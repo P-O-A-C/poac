@@ -1,0 +1,22 @@
+{
+  "name": "grand-dry-clean-geofence-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Standalone Android app shell for Grand Dry Clean branch geofence alerts.",
+  "scripts": {
+    "build": "node scripts/build-native.mjs",
+    "android:add": "npx cap add android",
+    "cap:sync": "npm run build && npx cap sync android",
+    "android:open": "npx cap open android",
+    "android:apk": "cd android && gradlew.bat assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/core": "7.4.3",
+    "@poac/gdc-geofence": "file:./plugins/gdc-geofence"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "7.4.3",
+    "@capacitor/android": "7.4.3",
+    "esbuild": "^0.25.0"
+  }
+}

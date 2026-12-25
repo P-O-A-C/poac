@@ -1,0 +1,16 @@
+{
+  "name": "@poac/gdc-geofence",
+  "version": "1.0.0",
+  "description": "Native branch geofencing for Grand Dry Clean.",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "capacitor": {
+    "android": {
+      "src": "android"
+    }
+  },
+  "type": "module",
+  "peerDependencies": {
+    "@capacitor/core": "^7.4.3"
+  }
+}

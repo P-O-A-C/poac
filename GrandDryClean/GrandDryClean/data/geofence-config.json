@@ -1,0 +1,18 @@
+{
+  "radiusMeters": 150,
+  "cooldownHours": 4,
+  "branches": {
+    "c8d9bc98-6699-43d2-8a3c-4775f726c3d8": {
+      "latitude": null,
+      "longitude": null
+    },
+    "bcbb92b6-4029-4ad1-b179-0bf7424c9e48": {
+      "latitude": null,
+      "longitude": null
+    },
+    "fe04f61e-d682-4b1f-9c93-249fd63e27e4": {
+      "latitude": 30.03412040854825,
+      "longitude": 31.468327378396086
+    }
+  }
+}
