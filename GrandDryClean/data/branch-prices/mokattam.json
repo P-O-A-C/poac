@@ -9,7 +9,7 @@
     "item_id": "9c8503d8-e5f7-46c1-b0de-17de5d31b3ab",
     "item_name": "بطانيه فرد",
     "category_name": "مفروشات",
-    "price": 135
+    "price": 90
   },
   {
     "item_id": "4c9179ad-8941-457d-83b7-a5c73355dc0e",
@@ -33,7 +33,7 @@
     "item_id": "ad081af7-c2dd-4a3e-8b66-f61b89916b52",
     "item_name": "بطانية (فردين)",
     "category_name": "مفروشات",
-    "price": 165
+    "price": 120
   },
   {
     "item_id": "6d2e4754-9483-40cc-91cc-09f3b846a901",
@@ -51,7 +51,7 @@
     "item_id": "f117df20-b088-4f5d-ae1f-ffa0a3c026fd",
     "item_name": "لحاف فايبر (كبير)",
     "category_name": "مفروشات",
-    "price": 205
+    "price": 130
   },
   {
     "item_id": "ccfa1a2f-8ea3-41a9-9f2c-8ef69888c56e",
@@ -75,7 +75,7 @@
     "item_id": "6efc5098-08c3-452d-873f-7351f6d4c15b",
     "item_name": "لحاف فايبر (صغير)",
     "category_name": "مفروشات",
-    "price": 150
+    "price": 100
   },
   {
     "item_id": "9dd6d5b0-66d0-4873-a941-cab3a5c674ed",
@@ -99,7 +99,7 @@
     "item_id": "b71fb7b1-89d4-4afd-b9ed-31c369bdb733",
     "item_name": "كوفرتة",
     "category_name": "مفروشات",
-    "price": 80
+    "price": 70
   },
   {
     "item_id": "17f26557-bcc7-4af4-ae75-45465ec0d785",
@@ -117,7 +117,7 @@
     "item_id": "bb90d40f-b63b-48f2-a7f9-955ca984bca4",
     "item_name": "مفرش سرير",
     "category_name": "مفروشات",
-    "price": 50
+    "price": 90
   },
   {
     "item_id": "db5e8081-bb06-47e3-8d6d-1a1707587885",
@@ -135,7 +135,7 @@
     "item_id": "e67983e4-5fc7-4229-acfe-3b5d49ff3b0f",
     "item_name": "مخدة كبيرة",
     "category_name": "مفروشات",
-    "price": 160
+    "price": 120
   },
   {
     "item_id": "b7997830-6956-4a03-9bd7-c99d3a71feca",
@@ -267,7 +267,7 @@
     "item_id": "00e0822b-6492-45bf-9eae-6a350a999570",
     "item_name": "متر السجاد العادي",
     "category_name": "مفروشات",
-    "price": 35
+    "price": 20
   },
   {
     "item_id": "4bec824d-4a46-4cbd-8ccd-cabbd4aacccc",
@@ -279,7 +279,7 @@
     "item_id": "5a3910d9-96f9-4bab-80ee-75c58ff1393d",
     "item_name": "متر السجاد شاج أو فرو",
     "category_name": "مفروشات",
-    "price": 45
+    "price": 25
   },
   {
     "item_id": "20a3d239-81f4-4593-b024-5ab6b0f15ff2",
@@ -309,7 +309,7 @@
     "item_id": "29edb3e4-847e-47c4-9ad2-18251e3bf4b8",
     "item_name": "طرحة",
     "category_name": "غسيل ومكواة",
-    "price": "10"
+    "price": "25"
   },
   {
     "item_id": "bbc24f33-c0f3-4f1d-b1cd-761da99e776a",
