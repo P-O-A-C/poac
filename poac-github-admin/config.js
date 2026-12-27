@@ -16,8 +16,8 @@ window.POAC_GITHUB_ADMIN_CONFIG = Object.freeze({
       { id: "tagamoa-prices", title: "أسعار فرع التجمع الأول", path: "GrandDryClean/data/branch-prices/tagamoa.json", type: "branch-prices", noAdd: true, noDelete: true, note: "المنتجات نفسها في جميع الفروع. عدّل السعر هنا ليؤثر على فرع التجمع الأول فقط." },
       { id: "service-categories", title: "تصنيفات الخدمات المشتركة", path: "GrandDryClean/data/service-categories.json" },
       { id: "ironing", title: "جدول أسعار الكي السابق (مرجعي)", path: "GrandDryClean/data/ironing-prices.json" },
-      { id: "branches", title: "الفروع والمواقع", path: "GrandDryClean/data/branches.json" },
-      { id: "settings", title: "بيانات المغسلة والتواصل", path: "GrandDryClean/data/settings.json", object: true },
+      { id: "branches", title: "الفروع وبيانات التواصل لكل فرع", path: "GrandDryClean/data/branches.json", note: "حدّث بيانات كل فرع بشكل مستقل: رقم الاتصال، رقم InstaPay، رقم المحفظة، ورقم واتساب. بعد التعديل اضغط حفظ في GitHub؛ ستظهر الأرقام في صفحة الفرع نفسه بعد تحديث النشر." },
+      { id: "settings", title: "بيانات المغسلة العامة", path: "GrandDryClean/data/settings.json", object: true, note: "هذه إعدادات عامة للمغسلة. أرقام InstaPay والمحفظة وواتساب والاتصال لكل فرع تُدار من قسم الفروع وبيانات التواصل لكل فرع." },
       { id: "slides", title: "صور السلايدر الرئيسية", path: "GrandDryClean/data/home-slides.json", images: "GrandDryClean/assets/slides", valuePrefix: "assets/slides" }
     ]
   }

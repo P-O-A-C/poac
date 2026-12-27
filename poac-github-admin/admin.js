@@ -4,7 +4,7 @@
   const CFG = window.POAC_GITHUB_ADMIN_CONFIG;
   const $ = (id) => document.getElementById(id);
   const state = { owner:"", repo:"", branch:"main", token:"", project:"dina", path:"", data:null, sha:"", original:"", collection:null, invalid:0 };
-  const labels = {id:"المعرف",category_id:"معرف القسم",category_name:"القسم",item_id:"معرف المنتج",item_name:"اسم المنتج",name:"الاسم",item_name:"اسم الصنف",description:"الوصف",price:"السعر",price_display:"طريقة عرض السعر",image_url:"مسار الصورة",image_path:"مسار الصورة الداخلي",image_name:"اسم الصورة",icon:"الأيقونة",sort_order:"ترتيب العرض",status:"الحالة",is_active:"نشط",is_featured:"مميز في الرئيسية",phone:"رقم الهاتف",city:"المدينة",address:"العنوان",maps_url:"رابط الخرائط",map_url:"رابط الخرائط",latitude:"خط العرض",longitude:"خط الطول",note:"ملاحظة",alt_text:"وصف الصورة",business_name:"اسم النشاط",currency:"العملة",location_url:"رابط الموقع",updated_at:"آخر تحديث",created_at:"تاريخ الإضافة",ingredients:"المكونات",sizes:"الأحجام",extras:"الإضافات",allergen_notes:"ملاحظات الحساسية"};
+  const labels = {id:"المعرف",category_id:"معرف القسم",category_name:"القسم",item_id:"معرف المنتج",item_name:"اسم المنتج",name:"الاسم",item_name:"اسم الصنف",description:"الوصف",price:"السعر",price_display:"طريقة عرض السعر",image_url:"مسار الصورة",image_path:"مسار الصورة الداخلي",image_name:"اسم الصورة",icon:"الأيقونة",sort_order:"ترتيب العرض",status:"الحالة",is_active:"نشط",is_featured:"مميز في الرئيسية",phone:"رقم هاتف الفرع",contact_phone:"رقم الاتصال الظاهر للعملاء",instapay_number:"رقم InstaPay",wallet_number:"رقم المحفظة",whatsapp_number:"رقم واتساب",city:"المدينة",address:"العنوان",maps_url:"رابط الخرائط",map_url:"رابط الخرائط",latitude:"خط العرض",longitude:"خط الطول",note:"ملاحظة",alt_text:"وصف الصورة",business_name:"اسم النشاط",currency:"العملة",location_url:"رابط الموقع",updated_at:"آخر تحديث",created_at:"تاريخ الإضافة",ingredients:"المكونات",sizes:"الأحجام",extras:"الإضافات",allergen_notes:"ملاحظات الحساسية"};
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const now = () => new Date().toISOString();
   const isArrayData = () => Array.isArray(state.data);
@@ -159,12 +159,19 @@
     if(state.data===null){$("emptyState").hidden=false;return;}
     const rows=list();$("emptyState").hidden=rows.length>0;$("emptyState").textContent=rows.length?"":"لا توجد سجلات حاليًا. اضغط إضافة سجل للبدء.";
     $("rows").innerHTML=rows.map((row,i)=>{
-      const fields=Object.entries(row||{}).map(([key,value])=>fieldInput(i,key,value)).join("");
+      const entries=Object.entries(row||{});
+      const contactKeys=new Set(["contact_phone","instapay_number","wallet_number","whatsapp_number"]);
+      const isBranchRecord=state.collection?.id==="branches";
+      const mainEntries=isBranchRecord?entries.filter(([key])=>!contactKeys.has(key)):entries;
+      const contactEntries=isBranchRecord?entries.filter(([key])=>contactKeys.has(key)):[];
+      const fields=mainEntries.map(([key,value])=>fieldInput(i,key,value)).join("");
+      const contactFields=contactEntries.map(([key,value])=>fieldInput(i,key,value)).join("");
+      const contactSection=contactFields?`<section class="branch-contact-fields"><div class="branch-contact-title">بيانات التواصل لهذا الفرع</div><div class="fields">${contactFields}</div></section>`:"";
       const image=row?.image_url||row?.image_path||"";
       const canUpload=Boolean(state.collection?.images)&&(Object.prototype.hasOwnProperty.call(row||{},"image_url")||Object.prototype.hasOwnProperty.call(row||{},"image_path"));
       const imageBlock=canUpload?`<div class="image-tools">${image?`<img src="${esc(image)}" alt="" loading="lazy">`:"<span>لا توجد صورة مرتبطة بهذا السجل.</span>"}<span>${esc(image)}</span><label class="mini">رفع / استبدال الصورة<input type="file" accept="image/*" data-upload="${i}" hidden></label></div>`:"";
       const title=row?.name||row?.item_name||row?.business_name||row?.alt_text||`سجل ${i+1}`;
-      return `<article class="record"><div class="record-top"><strong>${esc(title)}</strong><div class="record-actions">${Array.isArray(state.data)&&!state.collection?.noDelete?`<button type="button" class="mini danger" data-delete="${i}">حذف السجل</button>`:""}</div></div><div class="fields">${fields}</div>${imageBlock}</article>`;
+      return `<article class="record"><div class="record-top"><strong>${esc(title)}</strong><div class="record-actions">${Array.isArray(state.data)&&!state.collection?.noDelete?`<button type="button" class="mini danger" data-delete="${i}">حذف السجل</button>`:""}</div></div><div class="fields">${fields}</div>${contactSection}${imageBlock}</article>`;
     }).join("");
     $("rows").querySelectorAll("[data-i]").forEach(el=>el.addEventListener("change",()=>updateField(el)));
     $("rows").querySelectorAll("[data-delete]").forEach(el=>el.addEventListener("click",()=>{const i=Number(el.dataset.delete);const row=list()[i];const title=row?.name||row?.item_name||"هذا السجل";if(!confirm(`هل تريد حذف ${title} من ملف GitHub؟`))return;state.data.splice(i,1);renderRows();updateSaveState();}));

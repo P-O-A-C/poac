@@ -67,7 +67,7 @@
       </section>
 
       <section class="premium-actions" aria-label="الطلب وتصفح الخدمات">
-        <a class="premium-whatsapp-cta" href="https://wa.me/201037626070" target="_blank" rel="noopener noreferrer" aria-label="اطلب الآن عبر واتساب للاستلام والتوصيل">
+        <a class="premium-whatsapp-cta" target="_blank" rel="noopener noreferrer" aria-label="اطلب الآن عبر واتساب للاستلام والتوصيل">
           <span class="cta-icon" aria-hidden="true">◉</span>
           <span><strong>اطلب الآن عبر واتساب</strong><small>للاستلام والتوصيل</small></span>
           <span class="cta-arrow" aria-hidden="true">‹</span>
@@ -121,11 +121,11 @@
           <span aria-hidden="true"></span>
         </div>
         <div class="payment-stack premium-payment-stack">
-          <button class="payment-tile instapay-tile premium-payment-tile" id="gdc-Copy-InstaPay" type="button" aria-label="نسخ رقم InstaPay 01037626070">
+          <button class="payment-tile instapay-tile premium-payment-tile" type="button" data-copy-number="" aria-label="نسخ رقم InstaPay الخاص بالفرع">
             <img src="images/07-instapay-button.png" alt="InstaPay - نسخ رقم الدفع" loading="lazy">
             <span class="payment-copy"><strong>InstaPay</strong><small class="payment-copy-status" aria-live="polite"></small></span>
           </button>
-          <button class="payment-tile vodafone-tile premium-payment-tile" id="gdc-Copy-Vodafone" type="button" aria-label="نسخ رقم Vodafone Cash 01037626070">
+          <button class="payment-tile vodafone-tile premium-payment-tile" type="button" data-wallet-number="" aria-label="نسخ رقم Vodafone Cash الخاص بالفرع">
             <img src="images/08-vodafone-cash-button.png" alt="Vodafone Cash - نسخ رقم المحفظة" loading="lazy">
             <span class="payment-copy"><strong>Vodafone Cash</strong><small class="payment-copy-status" aria-live="polite"></small></span>
           </button>
@@ -144,7 +144,7 @@
           <span aria-hidden="true"></span>
         </div>
         <div class="premium-contact-grid">
-          <a href="https://wa.me/201037626070" target="_blank" rel="noopener noreferrer" aria-label="واتساب">
+          <a target="_blank" rel="noopener noreferrer" aria-label="واتساب">
             <img src="images/02-whatsapp-button.png" alt="واتساب" loading="lazy"><span>واتساب</span>
           </a>
           <a href="https://www.instagram.com/grand.dry.clean" target="_blank" rel="noopener noreferrer" aria-label="إنستجرام">
@@ -153,7 +153,7 @@
           <a href="https://www.facebook.com/share/1ELcbTj2UV/" target="_blank" rel="noopener noreferrer" aria-label="فيسبوك">
             <img src="images/05-facebook-button.png" alt="فيسبوك" loading="lazy"><span>فيسبوك</span>
           </a>
-          <a href="tel:+201037626070" aria-label="اتصل بنا">
+          <a aria-label="اتصل بنا">
             <img src="images/01-call-button.png" alt="اتصل بنا" loading="lazy"><span>اتصل بنا</span>
           </a>
         </div>
@@ -182,40 +182,6 @@
     </main>
   </div>
 
-  <script src="js/customer.js?v=20261202-branch-location-selection"></script>
-  <script>
-    (function () {
-      const paymentNumber = "01037626070";
-      async function copyPaymentNumber(label) {
-        let copied = false;
-        try {
-          if (navigator.clipboard && window.isSecureContext) {
-            await navigator.clipboard.writeText(paymentNumber);
-            copied = true;
-          } else {
-            const field = document.createElement("textarea");
-            field.value = paymentNumber;
-            field.setAttribute("readonly", "");
-            field.style.position = "fixed";
-            field.style.left = "-9999px";
-            field.style.top = "0";
-            document.body.appendChild(field);
-            field.focus();
-            field.select();
-            field.setSelectionRange(0, field.value.length);
-            copied = document.execCommand("copy");
-            field.remove();
-          }
-        } catch (error) { copied = false; }
-        if (copied) {
-          alert("تم نسخ رقم " + label + ": " + paymentNumber + "\nافتح تطبيق الدفع والصق الرقم لإتمام التحويل.");
-        } else {
-          window.prompt("انسخ رقم " + label + " لاستخدامه في الدفع:", paymentNumber);
-        }
-      }
-      document.getElementById("gdc-Copy-InstaPay")?.addEventListener("click", function () { copyPaymentNumber("InstaPay"); });
-      document.getElementById("gdc-Copy-Vodafone")?.addEventListener("click", function () { copyPaymentNumber("Vodafone Cash"); });
-    })();
-  </script>
+  <script src="js/customer.js?v=20261227-branch-contact-v1"></script>
 </body>
 </html>

@@ -372,5 +372,43 @@
     }
   }
 
+  async function loadBranchWhatsApp() {
+    const link = document.querySelector(".header-contact");
+    if (!link) return;
+
+    const fallbackNumbers = {
+      zahraa: "01037626070",
+      mokattam: "01121717849",
+      tagamoa: "01037626070"
+    };
+    const branchId = String(document.body.dataset.branchId || "").trim();
+    let number = fallbackNumbers[BRANCH_ID] || "";
+
+    try {
+      const response = await fetch("data/branches.json", { cache: "no-cache" });
+      if (!response.ok) throw new Error(`branches.json: HTTP ${response.status}`);
+      const rows = await response.json();
+      const branch = (Array.isArray(rows) ? rows : []).find(row => row && row.id === branchId);
+      if (branch && Object.prototype.hasOwnProperty.call(branch, "whatsapp_number")) {
+        number = branch.whatsapp_number;
+      }
+    } catch (error) {
+      console.warn("GRAND DRY CLEAN branch WhatsApp unavailable; using this branch's fallback number:", error);
+    }
+
+    const digits = String(number || "").replace(/\D/g, "");
+    if (!digits) {
+      link.hidden = true;
+      link.removeAttribute("href");
+      link.setAttribute("aria-disabled", "true");
+      return;
+    }
+    const international = digits.startsWith("20") ? digits : digits.startsWith("0") ? `20${digits.slice(1)}` : digits;
+    link.href = `https://wa.me/${international}`;
+    link.hidden = false;
+    link.removeAttribute("aria-disabled");
+  }
+
+  loadBranchWhatsApp();
   loadManagedCatalog();
 })();

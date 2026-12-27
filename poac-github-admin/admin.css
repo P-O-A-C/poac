@@ -5,3 +5,5 @@
 
 /* Diagnostics V3: preserve multi-line GitHub API details. */
 #connectStatus,.message{white-space:pre-line;overflow-wrap:anywhere;max-width:100%;}
+
+.branch-contact-fields{margin-top:16px;padding:15px;border:1px solid #dce8df;border-radius:12px;background:#f7faf7}.branch-contact-title{margin-bottom:12px;color:#176b4b;font-size:13px;font-weight:800}.branch-contact-fields .fields{gap:12px}

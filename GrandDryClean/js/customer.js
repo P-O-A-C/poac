@@ -11,6 +11,10 @@
     "id": "c8d9bc98-6699-43d2-8a3c-4775f726c3d8",
     "name": "زهراء المعادي",
     "phone": "01141262821",
+    "contact_phone": "01037626070",
+    "instapay_number": "01037626070",
+    "wallet_number": "01037626070",
+    "whatsapp_number": "01037626070",
     "address": "زهراء المعادي، عمارة C10، جراند سيتي – معمار المرشدي، شارع السعادة، القاهرة، مصر",
     "map_url": "https://maps.app.goo.gl/o4SEa5YtgdVmok287",
     "menu_url": "menu-zahraa.html",
@@ -21,6 +25,10 @@
     "id": "bcbb92b6-4029-4ad1-b179-0bf7424c9e48",
     "name": "المقطم",
     "phone": "",
+    "contact_phone": "01121717849",
+    "instapay_number": "01124886816",
+    "wallet_number": "01124886816",
+    "whatsapp_number": "01121717849",
     "address": "كمبوند البارون، عمارة 72، الطريق الدائري، الهضبة الوسطى، المقطم، القاهرة، مصر",
     "map_url": "https://maps.app.goo.gl/yqoUbbj5pyeP9DDD9",
     "menu_url": "menu-mokattam.html",
@@ -31,6 +39,10 @@
     "id": "fe04f61e-d682-4b1f-9c93-249fd63e27e4",
     "name": "التجمع الأول",
     "phone": "01141262821",
+    "contact_phone": "01037626070",
+    "instapay_number": "01037626070",
+    "wallet_number": "01037626070",
+    "whatsapp_number": "01037626070",
     "address": "حي البنفسج، التجمع الأول، القاهرة، مصر",
     "map_url": "https://maps.app.goo.gl/bqkd76f4tntXbjje9",
     "menu_url": "menu-tagamoa.html",
@@ -266,11 +278,75 @@
     });
   }
 
+  function digitsOnly(value) {
+    return String(value || "").replace(/\D/g, "");
+  }
+
+  function egyptInternationalNumber(value) {
+    const digits = digitsOnly(value);
+    if (!digits) return "";
+    if (digits.startsWith("00")) return digits.slice(2);
+    if (digits.startsWith("20")) return digits;
+    if (digits.startsWith("0")) return `20${digits.slice(1)}`;
+    return digits;
+  }
+
+  function applyBranchContact(branch) {
+    if (!branch) return;
+    const instapay = digitsOnly(branch.instapay_number);
+    const wallet = digitsOnly(branch.wallet_number);
+    const whatsapp = egyptInternationalNumber(branch.whatsapp_number);
+    const phoneSource = Object.prototype.hasOwnProperty.call(branch, "contact_phone") ? branch.contact_phone : branch.phone;
+    const phone = egyptInternationalNumber(phoneSource);
+
+    document.querySelectorAll(".premium-whatsapp-cta, .premium-contact-grid a[aria-label='واتساب']").forEach(link => {
+      if (whatsapp) {
+        link.href = `https://wa.me/${whatsapp}`;
+        link.hidden = false;
+        link.removeAttribute("aria-disabled");
+      } else {
+        link.hidden = true;
+        link.setAttribute("aria-disabled", "true");
+        link.removeAttribute("href");
+      }
+    });
+
+    document.querySelectorAll(".premium-contact-grid a[aria-label='اتصل بنا']").forEach(link => {
+      if (phone) {
+        link.href = `tel:+${phone}`;
+        link.hidden = false;
+        link.removeAttribute("aria-disabled");
+      } else {
+        link.hidden = true;
+        link.setAttribute("aria-disabled", "true");
+        link.removeAttribute("href");
+      }
+    });
+
+    const instapayButton = document.querySelector(".instapay-tile");
+    if (instapayButton) {
+      instapayButton.dataset.copyNumber = instapay;
+      instapayButton.disabled = !instapay;
+      instapayButton.hidden = !instapay;
+      instapayButton.setAttribute("aria-label", instapay ? `نسخ رقم InstaPay ${instapay}` : "رقم InstaPay غير متاح");
+    }
+
+    const walletButton = document.querySelector(".vodafone-tile");
+    if (walletButton) {
+      walletButton.dataset.walletNumber = wallet;
+      walletButton.hidden = !wallet;
+      if ("disabled" in walletButton) walletButton.disabled = !wallet;
+      walletButton.setAttribute("aria-label", wallet ? `نسخ رقم المحفظة ${wallet}` : "رقم المحفظة غير متاح");
+    }
+  }
+
   async function loadPublicBranches() {
     const container = document.getElementById("publicBranches");
     if (!container) return;
     const selectedBranchId = document.body.dataset.branchId || "fe04f61e-d682-4b1f-9c93-249fd63e27e4";
     const fallbackForPage = FALLBACK_BRANCHES.filter(row => row.id === selectedBranchId);
+    // Apply this page's bundled branch contacts immediately, then replace them with the saved JSON values.
+    applyBranchContact(fallbackForPage[0]);
     try {
       const rows = await readLocalJson("data/branches.json");
       const activeRows = (Array.isArray(rows) ? rows : [])
@@ -281,10 +357,12 @@
       if (!currentBranches.length) currentBranches = fallbackForPage;
       // Each homepage displays exactly its own branch location, never the other branches.
       currentBranches = currentBranches.slice(0, 1);
+      applyBranchContact(currentBranches[0]);
       renderPublicBranches(currentBranches);
     } catch (error) {
       console.warn("GRAND DRY CLEAN local branches unavailable; using this page's bundled branch details:", error);
       currentBranches = fallbackForPage.slice(0, 1);
+      applyBranchContact(currentBranches[0]);
       renderPublicBranches(currentBranches);
     }
   }
@@ -343,32 +421,6 @@
     }
   }
 
-  async function loadBusinessSettings() {
-    try {
-      const settings = await readLocalJson("data/settings.json");
-      const phone = String(settings?.phone || "").replace(/\D/g, "");
-      const instapayNumber = String(settings?.instapay_number || settings?.phone || "").replace(/\D/g, "");
-      if (instapayNumber) {
-        const instapayButton = document.querySelector(".instapay-tile[data-copy-number]");
-        if (instapayButton) {
-          instapayButton.dataset.copyNumber = instapayNumber;
-          const number = instapayButton.querySelector(".payment-copy small");
-          if (number) number.textContent = instapayNumber;
-        }
-      }
-      if (phone) {
-        const walletLink = document.querySelector(".vodafone-tile[data-wallet-number]");
-        if (walletLink) {
-          walletLink.dataset.walletNumber = phone;
-          const number = walletLink.querySelector(".payment-copy small");
-          if (number) number.textContent = phone;
-        }
-      }
-    } catch (error) {
-      console.warn("GRAND DRY CLEAN local settings unavailable; keeping page defaults:", error);
-    }
-  }
-
   // Each standalone branch homepage opens only its own menu.
   // The branch id is set on the page body; branch menu paths remain independent.
   const homepageBranchId = document.body.dataset.branchId || "fe04f61e-d682-4b1f-9c93-249fd63e27e4";
@@ -388,7 +440,6 @@
   startRotation();
   loadManagedSlides();
   loadPublicBranches();
-  loadBusinessSettings();
 
 
   // InstaPay tile is copy-only: it never opens an external app or payment URL.
