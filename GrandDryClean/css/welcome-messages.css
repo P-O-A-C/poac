@@ -1,0 +1,138 @@
+.gdc-welcome-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: grid;
+  place-items: center;
+  padding: 22px;
+  background: rgba(3, 28, 22, 0.74);
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+  animation: gdcWelcomeFadeIn 220ms ease-out both;
+}
+
+.gdc-welcome-card {
+  position: relative;
+  display: flex;
+  width: min(100%, 430px);
+  min-height: 265px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 34px 27px 28px;
+  overflow: hidden;
+  border: 1px solid rgba(220, 190, 119, 0.9);
+  border-radius: 27px;
+  background: linear-gradient(145deg, #fffefa 0%, #f5efdf 100%);
+  box-shadow: 0 24px 75px rgba(0, 0, 0, 0.34), inset 0 0 0 5px rgba(255, 255, 255, 0.62);
+  color: #123e31;
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  animation: gdcWelcomeCardIn 350ms cubic-bezier(.2,.8,.2,1) both;
+}
+
+.gdc-welcome-card::before,
+.gdc-welcome-card::after {
+  position: absolute;
+  width: 105px;
+  height: 105px;
+  border: 1px solid rgba(185, 145, 65, 0.2);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.gdc-welcome-card::before { top: -65px; right: -45px; }
+.gdc-welcome-card::after { bottom: -70px; left: -45px; }
+
+.gdc-welcome-card:focus-visible {
+  outline: 3px solid #e0bd69;
+  outline-offset: 5px;
+}
+
+.gdc-welcome-emblem {
+  display: grid;
+  width: 43px;
+  height: 43px;
+  place-items: center;
+  border: 1px solid #d4b66e;
+  border-radius: 50%;
+  background: #0b4a37;
+  color: #f5d98d;
+  font-size: 22px;
+  box-shadow: 0 5px 15px rgba(7, 64, 47, 0.18);
+}
+
+.gdc-welcome-brand {
+  color: #987638;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+}
+
+.gdc-welcome-heading {
+  color: #0a4936;
+  font-size: clamp(25px, 6vw, 31px);
+  font-weight: 900;
+  line-height: 1.25;
+}
+
+.gdc-welcome-message {
+  max-width: 340px;
+  color: #354b40;
+  font-size: clamp(16px, 4vw, 19px);
+  font-weight: 650;
+  line-height: 1.9;
+}
+
+.gdc-welcome-hint {
+  margin-top: 4px;
+  color: #8c7447;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.gdc-welcome-layer.is-closing {
+  animation: gdcWelcomeFadeOut 180ms ease-in both;
+  pointer-events: none;
+}
+
+.gdc-welcome-layer.is-closing .gdc-welcome-card {
+  animation: gdcWelcomeCardOut 180ms ease-in both;
+}
+
+@keyframes gdcWelcomeFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes gdcWelcomeFadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes gdcWelcomeCardIn {
+  from { opacity: 0; transform: translateY(12px) scale(.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes gdcWelcomeCardOut {
+  to { opacity: 0; transform: translateY(8px) scale(.97); }
+}
+
+@media (max-width: 420px) {
+  .gdc-welcome-layer { padding: 17px; }
+  .gdc-welcome-card { min-height: 245px; padding: 29px 20px 24px; border-radius: 23px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gdc-welcome-layer,
+  .gdc-welcome-card,
+  .gdc-welcome-layer.is-closing,
+  .gdc-welcome-layer.is-closing .gdc-welcome-card {
+    animation-duration: 1ms;
+  }
+}
