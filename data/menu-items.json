@@ -462,7 +462,7 @@
     "id": "499edad8-5497-439a-a13e-06165bd6b494",
     "category_id": "abd9d90b-ce03-467d-9f7b-91fa10866a47",
     "name": "قراقيش ساده",
-    "description": "دقيق شوفان \nدقيق حبه كامله \nزيت نباتي",
+    "description": "دقيق شوفان \nدقيق حبه كامله \n",
     "price": 160,
     "price_display": null,
     "image_url": "images/items/item-028.jpg",
@@ -946,7 +946,7 @@
     "is_active": true,
     "created_at": "2026-11-15 13:37:53.284663+00",
     "updated_at": "2026-11-15 17:50:54.228+00",
-    "ingredients": "دقيق شوفان \nدقيق حبه كامله \nعجوة \nزيت نباتي",
+    "ingredients": "دقيق شوفان \nدقيق حبه كامله \nعجوة \n",
     "sizes": null,
     "extras": null,
     "allergen_notes": "القطعه لا تتعدى 55 سعره حرريه"
@@ -980,7 +980,7 @@
     "is_active": true,
     "created_at": "2026-10-24 19:30:40.676014+00",
     "updated_at": "2026-11-14 21:34:01.607+00",
-    "ingredients": "دقيق حبه كامله \nرايب \nزيت نباتي \nميكس جبن \nفلفل أخضر \nطماطم \nزيتون",
+    "ingredients": "دقيق حبه كامله \nرايب \nميكس جبن \nفلفل أخضر \nطماطم \nزيتون",
     "sizes": null,
     "extras": null,
     "allergen_notes": null
@@ -1099,7 +1099,7 @@
     "is_active": true,
     "created_at": "2026-11-15 13:38:32.461077+00",
     "updated_at": "2026-11-16 13:52:50.527+00",
-    "ingredients": "دقيق شوفان \nدقيق حبه كامله \nزيت نباتي \nجبنه",
+    "ingredients": "دقيق شوفان \nدقيق حبه كامله \nجبنه",
     "sizes": null,
     "extras": null,
     "allergen_notes": null
